@@ -31,7 +31,7 @@ function contar(ate) {
 function mostrar(g) {
   grupo = g; const saida = dados.saida[posicao], n = saida[g], menor = saida[0];
   contar(n); campo.mudar(n); $('#quem').textContent = NOMES[posicao];
-  $('#compara').textContent = g === 0 ? 'É o grupo de menor risco.' : `Cada X é um que sai. No grupo de menor risco, ${menor === 0 ? 'nenhum' : `são\u00a0${menor}`}.`;
+  $('#compara').textContent = g === 0 ? 'É o grupo de menor risco.' : `Cada X é um deles. No grupo de menor risco, ${menor === 0 ? 'nenhum' : `são\u00a0${menor}`}.`;
   alca.setAttribute('aria-valuenow', g + 1); alca.setAttribute('aria-valuetext', `Grupo ${g + 1} de 5, do menor ao maior risco: ${n} em 100`);
   if (g === 4 && palco.classList.contains('mexeu')) { palco.classList.add('chegou'); $('#convite').textContent = 'Agora troque a posição'; }
 }
@@ -70,7 +70,7 @@ let largura = innerWidth, altura = innerHeight;
 addEventListener('resize', () => { // no celular, a barra do navegador muda só a altura: não redesenha por isso
   if (innerWidth === largura && Math.abs(innerHeight - altura) < 120) return; largura = innerWidth; altura = innerHeight; campo.medir();
 });
-if (!parado()) espera = [setTimeout(() => { ir(1, 700); }, 1300), setTimeout(() => mostrar(1), 1700), setTimeout(() => ir(0, 700), 4100), setTimeout(() => mostrar(0), 4500)];
+if (!parado()) espera = [setTimeout(() => { ir(1, 700); }, 1300), setTimeout(() => mostrar(1), 1600), setTimeout(() => ir(0, 700), 4100), setTimeout(() => mostrar(0), 4120)];
 addEventListener('scroll', () => { if (espera.length && scrollY > 80) { espera.forEach(clearTimeout); espera = []; } }, { passive: true });
 
 criarSinais($('#risco'), $('#raias'), dados.sinais, parado);
@@ -81,5 +81,5 @@ let cliente = false; const corredor = criarCorredor($('#corredor'), parado);
 $('#trocar').addEventListener('click', () => {
   cliente = !cliente; const partes = [$('#sujeito'), $('#acao')], textos = cliente ? ['cliente', 'cancelar'] : ['jogador', 'deixar a liga'];
   partes.forEach((p, i) => { p.classList.add('vira'); setTimeout(() => { p.textContent = textos[i]; p.classList.remove('vira'); }, parado() ? 0 : 280 + i * 90); });
-  $('#trocar').textContent = cliente ? 'Trocar cliente por jogador' : 'Trocar jogador por cliente'; corredor.sair(cliente);
+  $('#trocar').textContent = cliente ? 'Trocar cliente por jogador' : 'Trocar jogador por cliente'; corredor.trocar(cliente);
 });

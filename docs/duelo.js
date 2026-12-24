@@ -12,7 +12,7 @@ export function criarDuelo(mesa, veredito, duelos) {
   let i = 0, voce = 0, modelo = 0;
 
   function cartao(d, j, lado) {
-    const linhas = [['Idade', j.idade], ['Temporadas', j.anos], ['Jogos fora', j.fora], ['Tempo em campo', j.campo + '%']];
+    const linhas = [['Idade', j.idade], ['Ano na liga', j.anos + 'º'], ['Jogos sem registro', j.fora], ['Tempo em campo quando jogou', j.campo + '%']];
     return `<button type="button" class="cartao" data-lado="${lado}"><h3>${POSICAO[d.posicao]} ${'AB'[lado]}</h3><div class="aposta"></div><dl>${linhas.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><span class="acao">Este saiu primeiro</span></button>`;
   }
 
@@ -28,14 +28,14 @@ export function criarDuelo(mesa, veredito, duelos) {
     const eu = lado === certo, ele = aposta === certo; voce += eu; modelo += ele; i++;
     mesa.querySelectorAll('.cartao').forEach((b, k) => {
       const j = d.par[k]; b.disabled = true; b.classList.add(k === certo ? 'saiu' : 'ficou'); b.querySelector('h3').textContent = j.nome;
-      b.querySelector('.aposta').innerHTML = (k === lado ? '<span>Sua aposta</span>' : '') + (k === aposta ? '<span class="modelo">Aposta do modelo</span>' : '');
+      b.querySelector('.aposta').innerHTML = (k === lado ? '<span><i>Sua aposta</i><u>Você</u></span>' : '') + (k === aposta ? '<span class="modelo"><i>Aposta do modelo</i><u>Modelo</u></span>' : '');
       b.querySelector('.acao').textContent = j.ultima ? `Última temporada: ${j.ultima}` : 'Ainda jogava em 2024';
     });
     const frase = eu && ele ? 'Você acertou. O modelo também.' : eu ? 'Você ganhou do modelo.' : ele ? 'O modelo acertou. Você,\u00a0não.' : 'Você e o modelo erraram.';
     const resumo = i === 3 || i === duelos.length;
     veredito.innerHTML = `<div><strong>${frase}</strong><p>Você: ${vez(voce)}. Modelo: ${vez(modelo)}.</p>`
       + (i < duelos.length ? `<button type="button" class="botao">${resumo ? 'Mais duelos' : 'Próximo duelo'}</button>` : '') + '</div>'
-      + (resumo ? `<div>${bolas(70)}<p class="fechado">Em cada 100 pares como estes, o modelo acerta a ordem de cerca de 70. No cara ou coroa, seriam 50.</p></div>` : '');
+      + (resumo ? `<div>${bolas(70)}<p class="fechado">Em cada 100 pares comparáveis, o modelo acerta a ordem de cerca de 70. No cara ou coroa, seriam 50.</p></div>` : '');
     if (resumo) veredito.scrollIntoView({ block: 'nearest' });
     veredito.querySelector('button')?.addEventListener('click', () => { abrir(); mesa.querySelector('button').focus({ preventScroll: true }); mesa.scrollIntoView({ block: 'center' }); });
   }

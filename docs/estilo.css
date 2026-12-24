@@ -16,7 +16,7 @@ a { color: inherit; text-underline-offset: 4px; }
 .palco { position: relative; height: 100vh; height: 100svh; min-height: 600px; max-height: 1200px; overflow: hidden; background: var(--noite) url(estadio.webp) no-repeat; user-select: none; -webkit-user-select: none; }
 .palco > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .topo { position: absolute; inset: 0 var(--margem) auto; padding-top: min(5.2vh, 52px); display: flex; justify-content: space-between; gap: 48px; }
-.pergunta { max-width: 660px; }
+.pergunta { max-width: min(54vw, 820px); }
 .autor { font-size: 18px; margin-bottom: min(1.8vh, 18px); }
 h1 { font-size: clamp(36px, min(5.3vw, 8.9vh), 82px); }
 .apoio { margin-top: min(1.8vh, 18px); font-size: clamp(18px, 1.6vw, 23px); color: var(--palha); }
@@ -82,6 +82,7 @@ h1 { font-size: clamp(36px, min(5.3vw, 8.9vh), 82px); }
 .veredito .botao { margin-top: 16px; }
 .aposta { display: flex; flex-wrap: wrap; gap: 6px; min-height: 36px; margin-top: 10px; }
 .aposta span { padding: 4px 10px 5px; border-radius: 3px; font-size: 17px; font-weight: 700; line-height: 1.2; background: var(--tinta); color: var(--creme); }
+.aposta i { font-style: normal; } .aposta u { display: none; }
 .aposta .modelo { background: none; color: var(--tinta); box-shadow: inset 0 0 0 2px var(--tinta); }
 .emenda { display: block; width: 100%; height: 74px; margin: -37px 0; position: relative; z-index: 1; }
 .fim { padding: clamp(64px, 12vh, 130px) var(--margem) 40px; background-position: 70% 60%; }
@@ -119,15 +120,20 @@ footer a + a { margin-left: 28px; }
   .raia, .raia.direita { padding: 16px var(--margem); justify-content: flex-start; align-items: flex-start; text-align: left; }
   .raia b { max-width: none; font-size: 20px; }
   .raia em { font-size: 17px; }
-  .raia { gap: 7px; }
-  .mesa { gap: 8px; padding: 0 12px; }
+  .pergunta { max-width: none; }
+  .raia { gap: 7px; } .raia.foi em { max-width: 310px; }
+  .mesa { gap: 10px; padding: 0 20px; }
   .contra { display: none; }
   .mesa { grid-template-columns: 1fr 1fr; align-items: stretch; }
   .veredito { grid-template-columns: 1fr; padding-left: 20px; }
-  .corredor { display: none; }
-  .aposta { min-height: 0; } .cartao:disabled .aposta { min-height: 72px; align-content: flex-start; } .aposta span { font-size: 16px; padding: 4px 8px 5px; }
+  .corredor { width: 190px; height: 200px; bottom: 215px; right: 0; }
+  .fim .botao { max-width: 170px; line-height: 1.15; }
+  footer { margin-top: 90px; }
+  .aposta { min-height: 0; } .cartao:disabled .aposta { min-height: 30px; } .aposta i { display: none; } .aposta u { display: inline; text-decoration: none; } .aposta span { font-size: 16px; padding: 3px 9px 5px; }
+  .cartao { padding: 14px 12px; } .cartao dl { font-size: 16.5px; }
   .cartao h3 { min-height: 2.1em; }
   .cartao .acao { padding: 10px 6px 11px; }
   footer a { display: block; padding: 8px 0; } footer a + a { margin-left: 0; }
 }
+@media (max-width: 759px) and (max-height: 640px) { .compara, .apoio { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }

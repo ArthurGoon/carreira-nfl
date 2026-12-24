@@ -15,12 +15,12 @@ function embaralhar(n, semente) {
 
 export function criarCampo(palco, tela, bola, parado) {
   const c = tela.getContext('2d'), ordem = embaralhar(100, 41);
-  let W, H, k, menor = 1, topo, dpr, folhas, jogadores = [], saem = 0, rodando = 0;
+  let W, H, k, estreito = false, menor = 1, topo, dpr, folhas, jogadores = [], saem = 0, rodando = 0;
   const projetar = (x, z) => [W / 2 + k * FOCO * x / z, topo + k * (HORIZONTE + FOCO * ALTO / z), k * FOCO / z];
 
   function medir() {
     W = palco.clientWidth; H = palco.clientHeight; dpr = Math.min(2, devicePixelRatio || 1);
-    const estreito = W < 760, beira = Math.round(H * (estreito ? 0.475 : 0.5));
+    estreito = W < 760; const beira = Math.round(H * (estreito ? 0.475 : 0.5));
     k = Math.max(W / LARGURA, (H - beira) / (ALTURA - BEIRA), beira / BEIRA); topo = beira - BEIRA * k;
     palco.style.backgroundSize = `${LARGURA * k}px ${ALTURA * k}px`;
     palco.style.backgroundPosition = `${W / 2 - LARGURA * k / 2}px ${topo}px`;
@@ -37,7 +37,7 @@ export function criarCampo(palco, tela, bola, parado) {
     folhas = criarFolhas(Math.ceil(k * FOCO / perto * JOGADOR * dpr));
     // a bola fica logo abaixo da última fila e a costura sempre cabe na tela
     const yBola = projetar(0, perto)[1] + (estreito ? 10 : 2), sobra = H - yBola;
-    const larguraBola = estreito ? (Math.min(W, 520) - 92) / 0.5514 : Math.min(0.88 * W, 1500, sobra / 0.205);
+    const larguraBola = estreito ? (Math.min(W, 520) - 92) / 0.5514 : Math.min(0.88 * W, 1500, sobra / 0.22);
     const alturaBola = larguraBola * 0.34;
     bola.style.cssText = `width:${larguraBola}px;height:${sobra}px;top:${yBola}px;left:${(W - larguraBola) / 2}px;--h:${alturaBola}px`;
     pintar(performance.now());
@@ -51,7 +51,7 @@ export function criarCampo(palco, tela, bola, parado) {
 
   function marca(j, forca) {
     const [sx, sy, e] = projetar(j.x, j.z), l = e * 0.44 * menor, a = l / 1.6;
-    c.globalAlpha = forca * (j.z > 60 ? 0.78 : 1); c.strokeStyle = '#f7c52d'; c.lineWidth = Math.max(2, e * 0.13 * menor); c.lineCap = 'round'; c.beginPath();
+    c.globalAlpha = forca * (j.z > 60 ? 0.78 : 1); c.strokeStyle = '#f7c52d'; c.lineWidth = Math.max(estreito ? 3 : 2.5, e * 0.13 * menor); c.lineCap = 'round'; c.beginPath();
     for (const s of [1, -1]) { c.moveTo(sx - l, sy - s * a); c.lineTo(sx + l, sy + s * a); }
     c.stroke(); c.globalAlpha = 1;
   }

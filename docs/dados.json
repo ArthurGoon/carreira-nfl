@@ -39,50 +39,50 @@
  },
  "duelos": [
   {
-   "temporada": 2020,
+   "temporada": 2019,
    "posicao": "RB",
    "par": [
     {
-     "nome": "J.K. Dobbins",
-     "idade": 21,
-     "anos": 1,
-     "fora": 4,
-     "campo": 49,
+     "nome": "Saquon Barkley",
+     "idade": 22,
+     "anos": 2,
+     "fora": 3,
+     "campo": 83,
      "ultima": null,
-     "risco": 0.6573
+     "risco": 0.5367
     },
     {
-     "nome": "Artavis Pierce",
-     "idade": 24,
-     "anos": 1,
-     "fora": 13,
-     "campo": 5,
-     "ultima": 2020,
-     "risco": 1.116
+     "nome": "Adrian Peterson",
+     "idade": 34,
+     "anos": 13,
+     "fora": 1,
+     "campo": 46,
+     "ultima": 2021,
+     "risco": 1.28
     }
    ]
   },
   {
-   "temporada": 2019,
+   "temporada": 2020,
    "posicao": "WR",
    "par": [
     {
-     "nome": "Olamide Zaccheaus",
-     "idade": 22,
-     "anos": 1,
-     "fora": 13,
-     "campo": 17,
+     "nome": "Marquise Brown",
+     "idade": 23,
+     "anos": 2,
+     "fora": 0,
+     "campo": 78,
      "ultima": null,
-     "risco": 0.8315
+     "risco": 0.4493
     },
     {
-     "nome": "Cody Latimer",
-     "idade": 26,
-     "anos": 6,
+     "nome": "Emmanuel Sanders",
+     "idade": 33,
+     "anos": 11,
      "fora": 3,
-     "campo": 39,
-     "ultima": 2019,
-     "risco": 1.222
+     "campo": 62,
+     "ultima": 2021,
+     "risco": 0.8366
     }
    ]
   },
@@ -91,13 +91,13 @@
    "posicao": "QB",
    "par": [
     {
-     "nome": "Mitchell Trubisky",
-     "idade": 25,
-     "anos": 3,
-     "fora": 4,
-     "campo": 92,
+     "nome": "Tyrod Taylor",
+     "idade": 30,
+     "anos": 9,
+     "fora": 12,
+     "campo": 12,
      "ultima": null,
-     "risco": 2.068
+     "risco": 5.303
     },
     {
      "nome": "Philip Rivers",
@@ -112,25 +112,49 @@
   },
   {
    "temporada": 2021,
+   "posicao": "RB",
+   "par": [
+    {
+     "nome": "Derrick Henry",
+     "idade": 27,
+     "anos": 6,
+     "fora": 9,
+     "campo": 71,
+     "ultima": null,
+     "risco": 0.7392
+    },
+    {
+     "nome": "David Johnson",
+     "idade": 29,
+     "anos": 7,
+     "fora": 6,
+     "campo": 42,
+     "ultima": 2022,
+     "risco": 1.112
+    }
+   ]
+  },
+  {
+   "temporada": 2021,
    "posicao": "QB",
    "par": [
     {
-     "nome": "Mike Glennon",
-     "idade": 31,
-     "anos": 9,
-     "fora": 11,
-     "campo": 79,
-     "ultima": 2021,
-     "risco": 8.906
+     "nome": "Marcus Mariota",
+     "idade": 27,
+     "anos": 7,
+     "fora": 12,
+     "campo": 3,
+     "ultima": null,
+     "risco": 7.086
     },
     {
-     "nome": "Josh Johnson",
-     "idade": 35,
-     "anos": 14,
-     "fora": 15,
-     "campo": 82,
-     "ultima": null,
-     "risco": 8.596
+     "nome": "Ben Roethlisberger",
+     "idade": 39,
+     "anos": 18,
+     "fora": 2,
+     "campo": 99,
+     "ultima": 2021,
+     "risco": 4.784
     }
    ]
   },
@@ -139,46 +163,94 @@
    "posicao": "QB",
    "par": [
     {
-     "nome": "Blake Bortles",
-     "idade": 27,
-     "anos": 6,
-     "fora": 14,
-     "campo": 4,
-     "ultima": 2019,
-     "risco": 7.19
+     "nome": "Patrick Mahomes",
+     "idade": 23,
+     "anos": 3,
+     "fora": 2,
+     "campo": 94,
+     "ultima": null,
+     "risco": 1.179
     },
     {
-     "nome": "Josh Allen",
-     "idade": 23,
-     "anos": 2,
-     "fora": 0,
-     "campo": 93,
-     "ultima": null,
-     "risco": 3.96
+     "nome": "Cam Newton",
+     "idade": 30,
+     "anos": 9,
+     "fora": 14,
+     "campo": 100,
+     "ultima": 2021,
+     "risco": 4.71
     }
    ]
   },
   {
-   "temporada": 2018,
+   "temporada": 2020,
    "posicao": "WR",
    "par": [
     {
-     "nome": "Trey Quinn",
-     "idade": 22,
-     "anos": 1,
-     "fora": 15,
-     "campo": 73,
-     "ultima": 2019,
-     "risco": 1.267
+     "nome": "Larry Fitzgerald",
+     "idade": 37,
+     "anos": 17,
+     "fora": 4,
+     "campo": 80,
+     "ultima": 2020,
+     "risco": 1.338
     },
     {
-     "nome": "Tyrell Williams",
-     "idade": 26,
-     "anos": 4,
-     "fora": 1,
+     "nome": "A.J. Brown",
+     "idade": 23,
+     "anos": 2,
+     "fora": 2,
      "campo": 81,
+     "ultima": null,
+     "risco": 0.5651
+    }
+   ]
+  },
+  {
+   "temporada": 2020,
+   "posicao": "QB",
+   "par": [
+    {
+     "nome": "Derek Carr",
+     "idade": 29,
+     "anos": 7,
+     "fora": 0,
+     "campo": 93,
+     "ultima": null,
+     "risco": 0.6583
+    },
+    {
+     "nome": "Ryan Fitzpatrick",
+     "idade": 37,
+     "anos": 16,
+     "fora": 7,
+     "campo": 84,
      "ultima": 2021,
-     "risco": 0.5502
+     "risco": 4.076
+    }
+   ]
+  },
+  {
+   "temporada": 2019,
+   "posicao": "WR",
+   "par": [
+    {
+     "nome": "Trent Sherfield",
+     "idade": 23,
+     "anos": 2,
+     "fora": 9,
+     "campo": 51,
+     "ultima": null,
+     "risco": 0.8744
+    },
+    {
+     "nome": "Justin Hardy",
+     "idade": 27,
+     "anos": 5,
+     "fora": 5,
+     "campo": 19,
+     "ultima": 2019,
+     "risco": 0.9523
     }
    ]
   },
@@ -187,94 +259,22 @@
    "posicao": "RB",
    "par": [
     {
-     "nome": "Phillip Lindsay",
-     "idade": 26,
-     "anos": 3,
-     "fora": 5,
-     "campo": 38,
-     "ultima": 2021,
-     "risco": 0.7454
-    },
-    {
-     "nome": "Alexander Mattison",
-     "idade": 22,
-     "anos": 2,
-     "fora": 3,
-     "campo": 27,
-     "ultima": null,
-     "risco": 0.9543
-    }
-   ]
-  },
-  {
-   "temporada": 2021,
-   "posicao": "QB",
-   "par": [
-    {
-     "nome": "Andy Dalton",
-     "idade": 33,
-     "anos": 11,
-     "fora": 9,
-     "campo": 75,
-     "ultima": null,
-     "risco": 6.264
-    },
-    {
-     "nome": "Sam Ehlinger",
-     "idade": 22,
-     "anos": 1,
-     "fora": 14,
-     "campo": 9,
-     "ultima": 2022,
-     "risco": 8.047
-    }
-   ]
-  },
-  {
-   "temporada": 2021,
-   "posicao": "WR",
-   "par": [
-    {
-     "nome": "Tre'Quan Smith",
-     "idade": 25,
+     "nome": "D'Onta Foreman",
+     "idade": 24,
      "anos": 4,
-     "fora": 9,
-     "campo": 78,
-     "ultima": 2022,
-     "risco": 0.9119
-    },
-    {
-     "nome": "Marvin Jones",
-     "idade": 31,
-     "anos": 10,
-     "fora": 0,
-     "campo": 90,
-     "ultima": 2023,
-     "risco": 0.981
-    }
-   ]
-  },
-  {
-   "temporada": 2021,
-   "posicao": "RB",
-   "par": [
-    {
-     "nome": "Jermar Jefferson",
-     "idade": 21,
-     "anos": 1,
      "fora": 14,
-     "campo": 8,
-     "ultima": 2021,
-     "risco": 1.259
+     "campo": 4,
+     "ultima": null,
+     "risco": 1.88
     },
     {
-     "nome": "Austin Ekeler",
+     "nome": "Todd Gurley",
      "idade": 26,
-     "anos": 5,
-     "fora": 3,
-     "campo": 63,
-     "ultima": null,
-     "risco": 0.5618
+     "anos": 6,
+     "fora": 2,
+     "campo": 50,
+     "ultima": 2020,
+     "risco": 0.6717
     }
    ]
   }

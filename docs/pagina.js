@@ -19,7 +19,7 @@ deitado(); matchMedia('(orientation: landscape)').addEventListener('change', dei
 const palco = $('#palco'), rolo = $('#rolo'), abertura = $('#abertura'), bola = $('#bola'), alca = $('#alca');
 const mundo = criarMundo(palco, { chao: $('#chao'), estadio: $('#estadio'), grama: $('#grama'), tela: $('#tela') });
 const risco = criarRisco(mundo, bola, parado), cox = criarCox(dados.cox);
-const temporada = criarTemporada(mundo, $('#temporada'), cox, parado, trocarPosicao);
+const temporada = criarTemporada(mundo, $('#temporada'), cox, dados.perfis, parado, trocarPosicao);
 const historia = [risco, temporada, criarAnos(mundo, $('#anos'), dados.anos, parado), criarDuelo(mundo, $('#duelo'), dados.duelos, parado), criarFecho(mundo, $('#fecho'), parado)];
 for (const cena of [...historia, criarPassagem(mundo, historia)]) mundo.entrar(cena);
 
@@ -46,7 +46,7 @@ function contar(ate) {
 function mostrar(g, conta = true) {
   grupo = g; const saida = dados.saida[posicao], n = saida[g], menor = saida[0];
   if (conta) contar(n); risco.mudar(n); $('#quem').textContent = NOMES[posicao]; $('#metade').textContent = `${NOMES[posicao]} sai em até ${METADE[posicao]} anos`;
-  $('#compara').textContent = g === 0 ? 'É o grupo de menor risco.' : `Cada X é um deles. No grupo de menor risco, ${menor === 0 ? 'nenhum' : `são\u00a0${menor}`}.`;
+  $('#compara').textContent = g === 0 ? 'Grupo de menor risco, de 2020 a 2022. Cada X é um deles.' : `Cada X é um deles. No grupo de menor risco, ${menor === 0 ? 'nenhum' : `são\u00a0${menor}`}.`;
   alca.setAttribute('aria-valuenow', g + 1); alca.setAttribute('aria-valuetext', `Grupo ${g + 1} de 5, do menor ao maior risco: ${n} em 100`);
   if (g === 4 && palco.classList.contains('mexeu')) { palco.classList.add('chegou'); $('#convite').textContent = 'Agora troque a posição'; }
 }

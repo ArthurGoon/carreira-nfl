@@ -38,7 +38,7 @@ FORA = {"Dwayne Haskins", "Henry Ruggs", "Antonio Brown", "Demaryius Thomas", "A
 def pares_validos(pr, modelo):
     """Todos os pares que podem virar duelo: a sai primeiro, b fica mais."""
     pr = pr[~pr.jogador.isin(FORA)].assign(
-        soma=[sum(extrair.pesos(j, modelo).values()) for j in pr[~pr.jogador.isin(FORA)].itertuples()])
+        soma=[sum(extrair.pesos_duelo(j, modelo).values()) for j in pr[~pr.jogador.isin(FORA)].itertuples()])
     colunas = ["posicao", "temporada", "jogador", "tempo", "saiu", "risco", "soma", "age", "games_missed"]
     m = pr[colunas].merge(pr[colunas], on=["posicao", "temporada"], suffixes=("_a", "_b"))
     conferido = m.jogador_a.isin(CONFERIDOS) & (m.saiu_a == 1) & ((m.saiu_b == 0) | m.jogador_b.isin(CONFERIDOS))

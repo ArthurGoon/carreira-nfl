@@ -8,12 +8,14 @@ export const entre = (a, b, t) => a + (b - a) * t;
 export const prende = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 export const suave = (a, b, t) => { const f = prende((t - a) / (b - a)); return f * f * (3 - 2 * f); };
 
+const PEQUENA = matchMedia('(max-width: 759px), (max-width: 1000px) and (orientation: portrait)'); // o mesmo corte do CSS
+
 export function criarMundo(palco, { chao, estadio, grama, tela }) {
-  const c = tela.getContext('2d'), m = { c, W: 0, H: 0, k: 1, topo: 0, estreito: false, cam: null };
+  const c = tela.getContext('2d'), m = { c, W: 0, H: 0, k: 1, topo: 0, estreito: PEQUENA.matches, cam: null };
   let dpr = 1, vistas = [], sujo = true, rodando = 0; const cenas = [];
 
   function medir() {
-    const W = m.W = palco.clientWidth, H = m.H = palco.clientHeight; m.estreito = matchMedia('(max-width: 759px), (max-width: 1000px) and (orientation: portrait)').matches; dpr = Math.min(2, devicePixelRatio || 1);
+    const W = m.W = palco.clientWidth, H = m.H = palco.clientHeight; m.estreito = PEQUENA.matches; dpr = Math.min(2, devicePixelRatio || 1);
     const beira = Math.round(H * (m.estreito ? 0.475 : 0.5));
     const k = m.k = Math.max(W / LARGURA, (H - beira) / (ALTURA - BEIRA), beira / BEIRA); m.topo = beira - BEIRA * k; m.beira = beira;
     tela.width = W * dpr; tela.height = H * dpr; m.dpr = dpr;
@@ -49,8 +51,9 @@ export function criarMundo(palco, { chao, estadio, grama, tela }) {
     chao.style.visibility = p > 0 ? 'visible' : 'hidden';
     grama.style.opacity = 1 - suave(0, 0.1, p);
     const fundo = m.projetar(0, 82), antes = m.k * FOCO / 82;
-    estadio.style.transform = `translate(${v.sx - m.W / 2}px, ${fundo[1] - (m.topo + m.k * (HORIZONTE + FOCO * ALTO / 82))}px) scale(${prende(fundo[2] / antes, m.W / (LARGURA * m.k), 3)})`;
-    estadio.style.transformOrigin = '50% 100%'; estadio.style.opacity = 1 - suave(0.35, 0.8, p);
+    const aumento = prende(fundo[2] / antes, m.W / (LARGURA * m.k), 3), sobra = Math.max(0, LARGURA * m.k * aumento - m.W) / 2;
+    estadio.style.transform = `translate(${prende(v.sx - m.W / 2, -sobra, sobra)}px, ${fundo[1] - (m.topo + m.k * (HORIZONTE + FOCO * ALTO / 82))}px) scale(${aumento})`;
+    estadio.style.transformOrigin = '50% 100%'; estadio.style.opacity = 1 - 0.3 * suave(0.35, 0.9, p); // continua atrás do cabeçalho, mais escura
   }
 
   let onde = 0;

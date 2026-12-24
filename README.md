@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/ArthurGoon/carreira-nfl/actions/workflows/ci.yml/badge.svg)](https://github.com/ArthurGoon/carreira-nfl/actions/workflows/ci.yml)
 
-O que, numa temporada, aproxima um jogador do fim da carreira? Meu trabalho de conclusão em Estatística mediu isso em 1.151 jogadores, de 2012 a 2024. Aqui o modelo roda no navegador e você mexe nele.
+O que, numa temporada, acompanha o fim da carreira de um jogador? Meu trabalho de conclusão em Estatística mediu isso em 1.151 jogadores, de 2012 a 2024. Aqui o modelo roda no navegador e você mexe nele.
 
 [![Cem corredores no campo: no maior risco, 75 correm para o túnel. A câmera sobe, e um jogador anda pelo campo conforme mudam os jogos perdidos, as jardas por corrida e o lugar no elenco](docs/painel.gif)](https://arthurgoon.github.io/carreira-nfl/)
 
@@ -14,14 +14,14 @@ Monte a temporada de um jogador e veja o risco levá-lo pelo campo, na direção
 
 **O que pesa em cada posição.** Mudança no risco de sair, com os outros sinais iguais (modelo de Cox):
 
-| Posição | Sinal que mais pesa | Efeito |
+| Posição | Sinal em destaque | Efeito |
 |---|---|---:|
-| Running back (corre) | perder cinco jogos a mais na temporada | 55% mais risco |
+| Running back (corre) | perder cerca de cinco jogos a mais na temporada | 55% mais risco |
 | Quarterback (lança) | nota de passe de 106, contra 85 da média | 35% menos risco |
 | Wide receiver (recebe) | ser alvo de 25% dos passes, em vez de 20% | metade do risco |
 
-- **Três modelos, a mesma resposta.** Nove associações se repetem no Cox (peso médio), no Aalen (peso de cada ano) e no Cox-Aalen (os dois juntos). São associações, não causas.
-- **O peso não passa com o tempo.** No running back, os cinco jogos a mais somam cerca de 10 pontos percentuais ao risco de cada ano, até o 9º.
+- **Três modelos, a mesma resposta.** Nove associações vão no mesmo sentido no Cox (peso médio), no Aalen (peso de cada ano) e no Cox-Aalen (os dois juntos), com os mesmos dados. São associações, não causas: parte dos sinais pode já refletir a saída.
+- **Perder jogos pesa ao longo da carreira.** Entre os running backs, cerca de cinco jogos perdidos a mais acompanham, em média, 10 saídas a mais em cada 100 jogadores por ano, do 2º ao 9º. Em proporção do risco, o efeito enfraquece com a carreira.
 - **O modelo acerta a ordem, não a data.** Em cada 100 pares comparáveis, aponta quem sai primeiro em cerca de 70 (C de Harrell entre 0,704 e 0,709); só com os anos de carreira, seriam de 56 a 62. Em anos, erra por mais de um em 48% a 60% dos casos.
 
 **Quem está perto de sair.** Jogadores divididos em cinco grupos de risco:
@@ -39,9 +39,9 @@ O primeiro recorte soma quem não volta na temporada seguinte e quem joga essa t
 São os resultados do meu trabalho de conclusão em Estatística na UFSCar, com dados de 2012 a 2024: **[tese, dados e código dos modelos](https://github.com/ArthurGoon/TCC_NFL)**. Esta página não treina nada. `dados/extrair.py` copia os arquivos de resultado da tese e os testes conferem cada número.
 
 - **Grupos de risco:** os jogadores de cada temporada de 2020 a 2022 são divididos em cinco grupos de tamanho parecido, pelo risco que o modelo principal da posição lhes deu sem ter visto o que aconteceu depois. O modelo é Random Survival Forest no quarterback e Cox penalizado no running back e no wide receiver.
-- **Monte a temporada:** risco relativo = exp(soma de beta × (valor − média) / desvio), com os coeficientes, as médias e os desvios do Cox da tese. Cada controle vai do percentil 5 ao 95 da base, e a fatia de passes do quarterback leva junto a participação no ataque. Os sinais que não aparecem ficam na média. Um jogo conta como perdido por lesão, banco, corte ou falta de registro na base.
-- **Ano a ano:** coeficientes acumulados do modelo de Aalen para jogos perdidos, com faixa de 95%.
-- **Duelos:** pares da mesma posição e temporada, de 2018 a 2021, em que os sinais mostrados apontam para o mesmo lado da aposta do modelo de previsão. O sorteio se repete até ele acertar 7 em 10, a taxa em todos os pares. O duelo de Philip Rivers, um erro discutido na tese, entrou de propósito. A última temporada de quem saiu foi conferida fora da base.
+- **Monte a temporada:** risco relativo = exp(soma de beta × (valor − média) / desvio), com os coeficientes, as médias e os desvios do Cox da tese. Cada controle vai do percentil 5 ao 95 da base, menos a fatia de passes do quarterback, que começa em 7% (percentil 25) e leva junto a participação no ataque típica daquela fatia. No running back e no wide receiver, a fatia tem um teto que cai com os jogos perdidos, como na base. O titular e o reserva são as medianas de temporadas reais (`dados/perfis.csv`). Os sinais que não aparecem ficam na média. Um jogo conta como perdido por lesão, banco, corte ou falta de registro na base.
+- **Ano a ano:** acréscimo de cada ano no modelo de Aalen para jogos perdidos; a média tem faixa de 95%. A partir do 6º ano, nenhum ano sozinho se separa de zero.
+- **Duelos:** pares da mesma posição e temporada, de 2018 a 2021, em que os sinais mostrados apontam para o mesmo lado da aposta do modelo de previsão. O sorteio se repete até ele acertar 7 em 10, a taxa em todos os pares. As barras são os pesos do Cox; a aposta vem do modelo de previsão, que usa mais sinais, como os anos de carreira. A idade fica fora das barras porque no Cox ela é a de entrada na liga. O duelo de Philip Rivers, um erro discutido na tese, entrou de propósito; ele voltou a jogar em dezembro de 2025, depois do fim da base.
 
 ## Como rodar
 
@@ -69,10 +69,10 @@ python -m pytest testes
 <details>
 <summary>English summary</summary>
 
-What in a season brings an NFL player closer to the end of his career? An interactive page built on my undergraduate thesis in Statistics (UFSCar, 1,151 players, 2012 to 2024). The thesis Cox model runs in the browser.
+What in a season goes with the end of an NFL career? An interactive page built on my undergraduate thesis in Statistics (UFSCar, 1,151 players, 2012 to 2024). The thesis Cox model runs in the browser.
 
-- For running backs, five more missed games go with 55% more risk of leaving. For quarterbacks, a passer rating of 106 instead of 85 goes with 35% less. For wide receivers, 25% of team targets instead of 20% goes with half the risk.
-- Nine associations hold in all three models (Cox, Aalen and Cox-Aalen). They are associations, not causes.
+- For running backs, about five more missed games go with 55% more risk of leaving. For quarterbacks, a passer rating of 106 instead of 85 goes with 35% less. For wide receivers, 25% of team targets instead of 20% goes with half the risk.
+- Nine associations point the same way in all three models (Cox, Aalen and Cox-Aalen). They are associations, not causes.
 - In the highest-risk fifth, 75 of every 100 running backs play at most one more season, against 10 in the lowest-risk fifth. For quarterbacks it is 52 against 0, and for wide receivers 74 against 7.
 - For any two comparable players, the model gets who leaves first right about 70% of the time (Harrell's C from 0.704 to 0.709).
 - It ranks players better than it dates their exit: 48% to 60% of the predictions in years miss by more than one year.

@@ -1,6 +1,6 @@
 // Desenha o jogador: parado de frente, correndo de costas (sai), de frente (volta) e de lado.
 // Os quadros são desenhados uma vez e depois só copiados, para o campo inteiro andar a 60 quadros por segundo.
-const CREME = '#f6ead0', SOMBRA = '#cbb48c', COURO = '#8f3d1f', FUNDO = '#54200f', PELE = '#7d4d32', TINTA = '#2a120a';
+let CREME = '#f6ead0', SOMBRA = '#cbb48c', COURO = '#8f3d1f', FUNDO = '#54200f'; const PELE = '#7d4d32', TINTA = '#2a120a';
 // o primeiro não tem número: vai nas fileiras do fundo, onde ele não se lê
 const NUMEROS = ['', '20', '33', '7', '44', '28', '15'];
 export const QUADROS = 8;
@@ -73,14 +73,19 @@ function deLado(c, passo) {
   c.lineWidth = 0.017; c.beginPath(); c.moveTo(0.04, 0.035); c.lineTo(0.15, 0.035); c.lineTo(0.142, 0.1); c.lineTo(0.045, 0.085); c.moveTo(0.13, -0.02); c.lineTo(0.15, 0.035); c.stroke(); c.restore();
 }
 
-export const folhaDeFrente = (altura, camisa) => folha(altura, (c, p) => deFrente(c, p, false, camisa));
-
 function folha(altura, desenhar) {
   const lado = Math.ceil(altura * 1.2), passos = [null, ...Array.from({ length: QUADROS }, (_, i) => i / QUADROS)];
   const tela = document.createElement('canvas'); tela.width = lado * passos.length; tela.height = lado;
   const c = tela.getContext('2d');
   passos.forEach((p, i) => { c.save(); c.translate(lado * (i + 0.5), altura * 1.08); c.scale(altura, altura); desenhar(c, p); c.restore(); });
   return { tela, lado, altura };
+}
+
+// o adversário do duelo: camisa ferrugem, calça e capacete claros
+export function criarVisitante(altura) {
+  const casa = [CREME, SOMBRA, COURO, FUNDO]; [CREME, SOMBRA, COURO, FUNDO] = ['#b5522a', '#7c3318', '#f6ead0', '#cbb48c'];
+  const f = folha(altura, (c, p) => deFrente(c, p, false, '28')), v = { frente: NUMEROS.map(() => f), lado: folha(altura, deLado) };
+  [CREME, SOMBRA, COURO, FUNDO] = casa; return v;
 }
 
 export function criarFolhas(altura) {

@@ -51,7 +51,7 @@
       </div>
       <div class="placar" aria-live="polite">
         <div class="conta"><b id="numero">10</b><div><p>em 100 <span id="quem">corredores</span> jogam no máximo mais uma temporada</p>
-        <p class="compara" id="compara">É o grupo de menor risco.</p></div></div>
+        <p class="compara" id="compara">Grupo de menor risco, de 2020 a 2022. Cada X é um deles.</p></div></div>
       </div>
     </div>
     <button type="button" class="segue" data-ir="1">Por quê?</button>
@@ -60,40 +60,44 @@
   <section class="cena" id="temporada" aria-labelledby="t2">
     <div class="cabeca">
       <div class="pergunta">
-        <h2 id="t2" tabindex="-1">No corredor, pesa ficar fora</h2>
-        <p class="apoio">Arraste os sinais de uma temporada. As setas se somam e levam o jogador na direção do túnel.</p>
+        <h2 id="t2" tabindex="-1">Perder jogos pesa contra o corredor</h2>
+        <p class="apoio">Arraste os sinais. Os pesos se multiplicam e levam o jogador para perto ou longe da saída.</p>
         <div class="posicoes" role="group" aria-label="Posição dos jogadores">
-        <button type="button" data-posicao="QB" aria-pressed="false">Lança<small>quarterback</small></button>
+        <span>Troque a posição</span><button type="button" data-posicao="QB" aria-pressed="false">Lança<small>quarterback</small></button>
         <button type="button" data-posicao="RB" aria-pressed="true">Corre<small>running back</small></button>
         <button type="button" data-posicao="WR" aria-pressed="false">Recebe<small>wide receiver</small></button>
       </div>
       </div>
       <div class="placar" aria-live="polite">
-        <div class="conta"><b class="vezes">1,0</b><div><p><span class="palavra">vez</span> o risco de sair de um <span class="quem">corredor</span> médio</p>
+        <div class="conta"><b class="vezes">1,0</b><div><p><span class="palavra">vez</span> o risco médio de um <span class="quem">corredor</span> deixar a NFL</p>
         <p class="compara nota">Todos os sinais na média.</p></div></div>
+        <p class="legenda"><span class="firme">resultado firme</span><span class="leve">ainda incerto</span><span class="so">É associação, não causa.</span></p>
       </div>
     </div>
     <div class="sinais"></div>
     <div class="rodape">
-      <p class="legenda"><span class="so">É associação, não causa.</span><span class="firme">firme nos três modelos</span><span class="leve">a acompanhar</span></p>
-      <button type="button" class="zerar">Voltar à média</button>
+      <div class="perfis" role="group" aria-label="Comece por um jogador"><span class="rotulo">Compare</span>
+        <button type="button" data-perfil="titular" aria-pressed="false"><span>Titular sempre em campo</span></button>
+        <button type="button" data-perfil="medio" aria-pressed="false"><span>Médio</span></button>
+        <button type="button" data-perfil="reserva" aria-pressed="false"><span>Reserva que perdeu jogos</span></button>
+      </div>
       <button type="button" class="segue" data-ir="2">E com os anos?</button>
     </div>
   </section>
   <section class="cena" id="anos" aria-labelledby="t3">
     <div class="cabeca">
       <div class="pergunta">
-        <h2 id="t3" tabindex="-1">Ficar fora pesa todo ano</h2>
-        <p class="apoio">Num corredor, perder cinco jogos a mais soma cerca de 10 pontos ao risco de cada ano. Arraste a carreira.</p>
+        <h2 id="t3" tabindex="-1">Perder jogos pesa em todos os anos</h2>
+        <p class="apoio">Corredores com cinco jogos perdidos a mais: cada X é um que deixa a NFL a mais, naquele ano de carreira.</p>
       </div>
       <div class="placar" aria-live="polite">
-        <div class="conta"><b class="vezes">0</b><div><p class="frase">pontos no ano de estreia</p><p class="compara nota">A conta começa no 2º ano.</p></div></div>
+        <div class="conta"><b class="vezes">–</b><div><p class="frase">sem conta no ano de estreia</p><p class="compara nota">O modelo começa no 2º ano.</p></div></div>
       </div>
     </div>
     <div class="puxador" role="slider" tabindex="0" aria-label="Ano de carreira" aria-valuemin="1" aria-valuemax="9"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M23 20 11 32l12 12M41 20l12 12-12 12"/></svg></div>
     <p class="jogada">1º ano de carreira</p>
     <div class="rodape">
-      <p class="legenda"><span><b>Por que três modelos:</b> um mede o peso médio, outro o peso de cada ano, o terceiro junta os dois. Nove sinais deram igual nos três.</span><span class="faixa">incerteza da soma</span></p>
+      <p class="legenda"><span><b>Por que três modelos?</b> Um mede o peso médio, outro o de cada ano, o terceiro junta os dois. Nove sinais vão no mesmo sentido nos três.</span><span class="faixa">incerteza da média</span></p>
       <button type="button" class="segue" data-ir="3">Agora aposte</button>
     </div>
   </section>
@@ -111,7 +115,7 @@
     <div class="lado"><div class="ficha"><h3></h3><p class="quem"></p><p class="marcas"></p><button type="button" class="aposta">Este saiu primeiro</button></div><div class="fatos"></div></div>
     <div class="lado"><div class="ficha"><h3></h3><p class="quem"></p><p class="marcas"></p><button type="button" class="aposta">Este saiu primeiro</button></div><div class="fatos"></div></div>
     <div class="rodape">
-      <p class="legenda"><span class="so">Barra: quanto o sinal pesa. Tracejado: a soma deles.</span></p>
+      <p class="legenda"><span class="so">Barras: pesos do Cox. A aposta vem do modelo de previsão, que usa mais sinais.</span></p>
       <button type="button" class="outro zerar">Outro duelo</button>
       <button type="button" class="segue" data-ir="4">O que ele acerta?</button>
     </div>
@@ -121,10 +125,10 @@
     <div class="cabeca">
       <div class="pergunta">
         <h2 id="t5" tabindex="-1">O modelo acerta a ordem, não a data</h2>
-        <p class="apoio">Serve para avaliar um elenco, acompanhando ausências e papel no time. Ele mostra por quem começar.</p>
+        <p class="apoio">Serve para avaliar um elenco: mostra quem acompanhar primeiro, pelas ausências e pelo papel no time.</p>
       </div>
       <div class="placar">
-        <div class="conta"><b>70</b><div><p>em 100 pares, ele aponta quem sai primeiro</p><p class="compara">De cada dez previsões em anos, cinco ou seis erram por mais de um ano.</p></div></div>
+        <div class="conta"><b>70</b><div><p>em 100 pares, ele aponta quem sai primeiro</p><p class="compara">Em que ano? Erra por mais de um ano em 5 ou 6 de cada 10 previsões.</p></div></div>
       </div>
     </div>
     <div class="rodape">

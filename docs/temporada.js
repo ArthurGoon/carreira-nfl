@@ -6,7 +6,12 @@ import { prende, suave } from './mundo.js';
 import { emCena } from './passagem.js';
 
 const DOBRO = Math.log(2), LIMITE = Math.log(10), GENTE = { QB: 'lançador', RB: 'corredor', WR: 'recebedor' };
-const TITULO = { RB: 'No corredor, pesa ficar\u00a0fora', QB: 'No lançador, pesa passar\u00a0bem', WR: 'No recebedor, pesa ser o\u00a0alvo' };
+const TITULO = { RB: 'Perder jogos pesa contra o\u00a0corredor', QB: 'Passar muito e bem segura o\u00a0lançador', WR: 'Ser o alvo segura o\u00a0recebedor' };
+const PERFIL = { // [botão, na frase]
+  QB: { titular: ['Titular absoluto', 'titular'], reserva: ['Reserva que quase não lança', 'reserva'] },
+  RB: { titular: ['Titular sempre em campo', 'titular'], reserva: ['Reserva que perdeu jogos', 'reserva'] },
+  WR: { titular: ['Alvo principal', 'alvo principal'], reserva: ['Reserva que perdeu jogos', 'reserva'] },
+};
 export const AMARELO = '#f7c52d', GIZ = '#fbf0dc';
 
 // régua comum às cenas 2 e 4: de log-risco para jardas, e o desenho dela no gramado
@@ -19,7 +24,7 @@ export function criarRegua(m, largas = 15) {
     c.save(); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = GIZ;
     const [, , e] = m.projetar(0, zNumeros), corpo = prende(e * 3.1, 25, 46);
     for (const [v, texto] of [[-2, '¼'], [-1, '½'], [0, '1'], [1, '2'], [2, '4'], [3, '8']]) {
-      const [x, y] = m.projetar(v * r.jardas(), zNumeros); c.globalAlpha = forca * 0.8; c.font = `700 ${corpo}px Bonum, serif`; c.fillText(m.estreito ? texto : texto + '×', x, y);
+      const [x, y] = m.projetar(v * r.jardas(), zNumeros); c.globalAlpha = forca * 0.8; c.font = `700 ${corpo}px Bonum, serif`; const t = m.estreito ? texto : texto + '×'; c.strokeStyle = '#2b6137'; c.lineWidth = corpo * 0.42; c.lineJoin = 'round'; c.globalAlpha = forca; c.strokeText(t, x, y); c.fillText(t, x, y);
     }
     if (m.estreito) for (const s of [-1, 1]) { // no celular a ponta do campo fica fora da tela: a faixa entra por cima
       const [x] = m.projetar(s * 17.4, zMeio), g = c.createLinearGradient(x, 0, s < 0 ? 0 : m.W, 0), cor = s < 0 ? '5,20,10' : '214,120,40';
@@ -38,21 +43,22 @@ export function criarRegua(m, largas = 15) {
       const falta = alvo - aqui, passo = Math.sign(falta) * Math.min(Math.abs(falta), dt * (0.0007 + Math.abs(falta) * 0.0035)); aqui += passo; return Math.abs(falta) > 0.004;
     } };
   };
-  r.jogador = (c, folhas, x, y, alto, anda, paraTras, agora) => {
+  r.jogador = (c, folhas, x, y, alto, anda, paraTras, agora, camisa = 3, foge = false) => {
     c.save(); c.fillStyle = 'rgba(4,20,9,.5)'; c.beginPath(); c.ellipse(x, y, alto * 0.28, alto * 0.06, 0, 0, 7); c.fill(); c.restore();
-    if (anda) carimbar(c, folhas.lado, Math.floor(agora / 55) % QUADROS, x, y, alto, paraTras); else carimbar(c, folhas.frente[3], null, x, y, alto);
+    if (anda) carimbar(c, folhas.lado, Math.floor(agora / 55) % QUADROS, x, y, alto, paraTras); else if (foge) carimbar(c, folhas.lado, 1, x, y, alto); else carimbar(c, folhas.frente[camisa], null, x, y, alto);
   };
   return r;
 }
 
-export function criarTemporada(m, no, cox, parado, aoTrocar) {
-  const $ = s => no.querySelector(s), regua = criarRegua(m), boneco = regua.boneco(), folha = $('.sinais');
-  let p = 'RB', estado = cox.media(p), estados = {}, linhas = [], folhas, altoJogador = 100, zNumeros, zPista, zMeio, vista, visto = false, mexeu = false, demo = 0;
+export function criarTemporada(m, no, cox, perfis, parado, aoTrocar) {
+  const $ = s => no.querySelector(s), regua = criarRegua(m), boneco = regua.boneco(), folha = $('.sinais'), botoes = [...no.querySelectorAll('[data-perfil]')];
+  let p = 'RB', perfil = null, estado = cox.media(p), estados = {}, linhas = [], folhas, altoJogador = 100, zNumeros, zPista, zMeio, vista, visto = false, mexeu = false, demo = 0;
 
   function montar() {
     folha.innerHTML = SINAIS[p].map((s, i) => `<div class="sinal${s.firme ? '' : ' leve'}" data-i="${i}"><p class="jogada"><span></span> <b></b></p><div class="puxador" role="slider" tabindex="0" aria-label="${s.rotulo}" aria-valuemin="${Math.min(s.de, s.ate)}" aria-valuemax="${Math.max(s.de, s.ate)}"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M23 20 11 32l12 12M41 20l12 12-12 12"/></svg></div></div>`).join('');
     linhas = SINAIS[p].map((s, i) => ({ s, no: folha.children[i], punho: folha.children[i].querySelector('.puxador'), fala: folha.children[i].querySelector('.jogada') }));
-    linhas.forEach(ligar); $('h2').textContent = TITULO[p]; $('.quem').textContent = GENTE[p];
+    linhas.forEach(ligar); $('h2').textContent = TITULO[p]; no.querySelectorAll('.quem').forEach(n => { n.textContent = GENTE[p]; });
+    for (const b of botoes) if (b.dataset.perfil !== 'medio') b.querySelector('span').textContent = PERFIL[p][b.dataset.perfil][0];
     if (vista) arrumar();
   }
 
@@ -82,22 +88,31 @@ export function criarTemporada(m, no, cox, parado, aoTrocar) {
       const [texto, efeito] = l.fala.children; texto.textContent = l.s.texto(v); efeito.textContent = Math.abs(w) < 0.02 ? 'na média' : porcento(w);
       l.fala.className = `jogada ${Math.abs(w) < 0.02 ? '' : w > 0 ? 'mais' : 'menos'}`;
       const largo = l.fala.offsetWidth, meia = largo / 2 + 10; // no celular a fala fica em cima do punho; na tela larga, do lado de fora da seta
-      const lado = w < 0 && x - 34 - largo > 8 ? x - 34 - largo : x + 34;
-      l.fala.style.transform = m.estreito ? `translate(${prende(x, meia, m.W - meia) - largo / 2}px, ${y - 22}px) translateY(-100%)` : `translate(${lado}px, ${y}px) translateY(-52%)`;
+      const cabe = x - 34 - largo > m.W * 0.075, lado = w < 0 ? cabe ? x - 34 - largo : m.W * 0.075 : x + 34, sobe = w < 0 && !cabe;
+      l.fala.style.transform = m.estreito ? `translate(${prende(x, meia, m.W - meia) - largo / 2}px, ${y - l.punho.offsetHeight / 2}px) translateY(-100%)` : `translate(${lado}px, ${sobe ? y - 27 : y}px) translateY(${sobe ? -100 : -52}%)`;
       l.punho.setAttribute('aria-valuenow', +v.toFixed(3)); l.punho.setAttribute('aria-valuetext', `${l.s.texto(v)}: ${porcento(w)} de risco`);
     }
     const r = cox.risco(p, estado), q = Math.abs(Math.log(r)) < 0.03 ? 1 : r; $('.vezes').textContent = vezes(q);
     $('.palavra').textContent = q > 1 && q < 1.95 || q === 1 || q < 1 ? 'vez' : 'vezes';
-    $('.nota').textContent = q === 1 ? 'Todos os sinais na média.' : q >= 10 || q < 0.1 ? 'Além disso, a base quase não mostra.' : q >= 1.95 ? 'Corre para o túnel.' : `${Math.round(Math.abs(q - 1) * 100)}% ${q > 1 ? 'mais' : 'menos'} risco.`;
+    $('.nota').textContent = perfil ? comparar(r) : q === 1 ? 'Todos os sinais na média.' : q < 0.1 ? 'Menos de um décimo.' : q >= 1.95 ? 'Cada peso multiplica o anterior.' : `${Math.round(Math.abs(q - 1) * 100)}% ${q > 1 ? 'mais' : 'menos'} risco.`;
     m.pedir();
   }
+
+  const outro = () => perfil === 'titular' ? 'reserva' : 'titular', riscoDe = q => cox.risco(p, cox.perfil(p, perfis[p][q]));
+  const inteiro = v => v >= 9.5 ? Math.round(v) : vezes(v);
+  function comparar(r) { // a pergunta da tese: o que muda de um jogador para o outro
+    const q = riscoDe(outro()), nome = PERFIL[p][outro()][1]; if (Math.abs(Math.log(r / q)) < 0.05) return `O mesmo risco do ${nome}.`;
+    return r > q ? `${inteiro(r / q)} vezes o risco do ${nome}.` : `No ${nome}, ${inteiro(q / r)} vezes maior.`;
+  }
+  function partir(q) { assumir(); perfil = q === 'medio' ? null : q; estado = perfil ? cox.perfil(p, perfis[p][q]) : cox.media(p); marcar(q); escrever(); }
+  const marcar = q => botoes.forEach(b => b.setAttribute('aria-pressed', b.dataset.perfil === q));
 
   function achar(s, w) { // o valor que tem aquele peso, na grade de cada sinal
     let a = 0, b = 1; for (let i = 0; i < 24; i++) { const t = (a + b) / 2; if (cox.peso(p, s, s.de + (s.ate - s.de) * t) < w) a = t; else b = t; }
     return arredondar(s, s.de + (s.ate - s.de) * a);
   }
   const arredondar = (s, v) => Math.round(v / s.passo) * s.passo;
-  function por(s, v) { estado = cox.mudar(p, estado, s, v); escrever(); }
+  function por(s, v) { marcar(''); estado = cox.mudar(p, estado, s, v); escrever(); }
   function assumir() { cancelAnimationFrame(demo); demo = 0; mexeu = true; no.classList.add('mexeu'); }
 
   function ligar(l) {
@@ -135,18 +150,23 @@ export function criarTemporada(m, no, cox, parado, aoTrocar) {
       c.beginPath(); for (const x of [xa, xb]) { c.moveTo(x, y - 9); c.lineTo(x, y + 9); } c.stroke();
       seta(c, l, y, x0, x1, forca); c.globalAlpha = forca; c.fillStyle = GIZ; c.beginPath(); c.arc(x0, y, 6, 0, 7); c.fill();
     }
-    // o jogador vai para onde as setas somadas mandam
+    if (perfil && emCena(pos, 1)) { // o outro jogador fica no lugar dele, para comparar
+      const q = riscoDe(outro()), [x, y] = m.projetar(regua.x(prende(Math.log(q), -LIMITE, LIMITE)), zPista), texto = `${PERFIL[p][outro()][1]} ${vezes(q)}×`;
+      c.globalAlpha = 0.5; carimbar(c, folhas.frente[1], null, prende(x, 40, m.W - 40), y, altoJogador * 0.86); c.globalAlpha = 1; c.font = `700 ${m.estreito ? 16 : 20}px Heros, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+      const L = c.measureText(texto).width, tx = prende(x, L / 2 + 14, m.W - L / 2 - 14), ty = y - altoJogador * 0.86 - 10; c.fillStyle = 'rgba(13,38,21,.82)'; c.fillRect(tx - L / 2 - 7, ty - 19, L + 14, 26); c.fillStyle = GIZ; c.fillText(texto, tx, ty);
+    }
+    // o jogador vai para onde os pesos juntos mandam
     const alvo = prende(Math.log(cox.risco(p, estado)), -LIMITE, LIMITE), anda = boneco.andar(alvo, agora, parado());
     const [x0, y] = m.projetar(0, zPista), x = prende(m.projetar(regua.x(boneco.w), zPista)[0], 40, m.W - 40), corAqui = boneco.w > 0 ? AMARELO : GIZ;
     c.globalAlpha = forca * 0.9; c.strokeStyle = corAqui; c.lineWidth = 5; c.setLineDash([15, 10]); c.beginPath(); c.moveTo(x0, y + 5); c.lineTo(x, y + 5); c.stroke(); c.setLineDash([]);
     c.fillStyle = GIZ; c.beginPath(); c.arc(x0, y + 5, 7, 0, 7); c.fill(); c.globalAlpha = forca;
-    if (emCena(pos, 1)) regua.jogador(c, folhas, x, y, altoJogador, anda, alvo < boneco.w, agora); c.globalAlpha = 1;
+    if (emCena(pos, 1)) regua.jogador(c, folhas, x, y, altoJogador, anda, alvo < boneco.w, agora, 3, boneco.w > 0.6); c.globalAlpha = 1;
     return anda;
   }
 
-  function trocar(q) { if (q === p) return; cancelAnimationFrame(demo); demo = 0; estados[p] = estado; p = q; estado = estados[q] || cox.media(q); montar(); medir(); }
+  function trocar(q) { if (q === p) return; cancelAnimationFrame(demo); demo = 0; estados[p] = estado; p = q; if (perfil) estado = cox.perfil(p, perfis[p][perfil]); else estado = estados[q] || cox.media(q); montar(); medir(); }
   no.querySelectorAll('[data-posicao]').forEach(b => b.addEventListener('click', () => { assumir(); aoTrocar(b.dataset.posicao); }));
-  $('.zerar').addEventListener('click', () => { assumir(); estado = cox.media(p); escrever(); });
+  botoes.forEach(b => b.addEventListener('click', () => partir(b.dataset.perfil)));
   montar();
   return { n: 1, medir, vista: () => vista, pintar, trocar, heroi: () => { const [x, y] = m.naVista(vista, regua.x(boneco.w), zPista); return { x: prende(x, 40, m.W - 40), y, alto: altoJogador }; } };
 }

@@ -21,6 +21,11 @@ DO_JOGADOR = ["games_missed", "depth_team", "observed_career_lag_ypc", "team_rus
 SINAIS = {"QB": ["passer_rating", "team_pass_attempts_share", "offense_pct", "observed_career_lag_td_pct"],
           "RB": ["games_missed", "team_rushing_yards_share", "depth_team", "observed_career_lag_ypc"],
           "WR": ["team_targets_share", "age", "games_missed", "height"]}
+# os dois jogadores que a cena 2 compara: a mediana de cada sinal entre as temporadas assim
+PERFIS = {"QB": {"titular": "team_pass_attempts_share >= .9", "reserva": "team_pass_attempts_share <= .15"},
+          "RB": {"titular": "depth_team == 1 and games_missed <= 1", "reserva": "depth_team >= 2 and games_missed >= 8"},
+          "WR": {"titular": "team_targets_share >= .2 and games_missed <= 1",
+                 "reserva": "team_targets_share <= .05 and games_missed >= 8"}}
 PRINCIPAL = {"QB": "rsf", "RB": "cox", "WR": "cox"}  # modelo de maior C em cada posição
 # (temporada, posição, jogador, jogador): pares sorteados por sortear.py e fixados aqui
 DUELOS = json.loads((AQUI / "duelos.json").read_text()) if (AQUI / "duelos.json").exists() else []
@@ -43,6 +48,14 @@ def copiar(tese: Path):
         z = pd.read_csv(tese / f"Inferência/Modelagem de COX/resultados/schoenfeld_input_{r.posicao}.csv")[r.covariavel]
         # o Cox recebeu (valor - media) / dp; a média sai daqui porque inclui os faltantes preenchidos
         faixas.append([(cru - r.dp * z).median(), cru.quantile(0.05), cru.quantile(0.95)])
+    perfis = []
+    for p in PERFIS:
+        cru = pd.read_csv(tese / f"Inferência/Preparação Modelagem/resultados/df_cox_{p}.csv")
+        for perfil, regra in PERFIS[p].items():
+            g = cru.query(regra)
+            perfis += [[p, perfil, len(g), s, g[s].median()] for s in SINAIS[p]]
+    pd.DataFrame(perfis, columns=["posicao", "perfil", "temporadas", "covariavel", "mediana"]).to_csv(
+        AQUI / "perfis.csv", index=False)
     sinais[["media", "p5", "p95"]] = faixas
     sinais.to_csv(AQUI / "sinais.csv", index=False)
     aalen = tese / "Inferência/Modelagem de Aalen/resultados"
@@ -57,8 +70,9 @@ def copiar(tese: Path):
     vida = retrato.drop_duplicates("player_id")
     print("jogadores", len(vida), "de", retrato.season.min(), "a", retrato.season.max())
     q = retrato[retrato.posicao == "QB"]
-    print("QB, inclinação da participação sobre a fatia de passes:",
-          round(np.polyfit(q.team_pass_attempts_share, q.offense_pct, 1)[0], 4))
+    q = q[q.team_pass_attempts_share >= 0.07]  # o alcance do controle da página
+    print("QB, participação = a * fatia de passes + b:",
+          np.polyfit(q.team_pass_attempts_share, q.offense_pct, 1).round(3).tolist())
     for p, fatia in (("RB", "team_rushing_yards_share"), ("WR", "team_targets_share")):
         g = retrato[retrato.posicao == p]
         print(p, "p95 da fatia por jogos perdidos:", g.groupby("games_missed")[fatia].quantile(0.95).round(2).to_dict())
@@ -102,9 +116,14 @@ def pesos(linha, modelo):
     return w
 
 
+def pesos_duelo(linha, modelo):
+    # no Cox, a idade é a de entrada na liga, e o modelo que aposta não a usa: ela fica só na ficha
+    return {k: v for k, v in pesos(linha, modelo).items() if k != "age"}
+
+
 def cartao(linha, modelo):
     fim = int(linha.temporada + round(linha.tempo))
-    w = pesos(linha, modelo)
+    w = pesos_duelo(linha, modelo)
     valores = {k: None if pd.isna(getattr(linha, k)) else round(float(getattr(linha, k)), 4) for k in w}
     return {"nome": linha.jogador, "idade": int(linha.age), "anos": int(linha.years_exp) + 1, "valores": valores,
             "pesos": {k: round(v, 3) for k, v in w.items()},
@@ -128,7 +147,10 @@ def montar():
     faixa = 1.96 * np.sqrt(anos.variancia)
     aalen = [{"ano": int(a), "soma": round(100 * s, 1), "faixa": round(100 * f, 1)}
              for a, s, f in zip(anos.ano, anos.soma, faixa, strict=True)]
-    return {"saida": saida, "cox": modelo, "anos": aalen, "c": c, "erra_mais_de_um_ano": erra, "duelos": duelos}
+    perfis = {p: {n: h.set_index("covariavel").mediana.round(4).to_dict() for n, h in g.groupby("perfil")}
+              for p, g in pd.read_csv(AQUI / "perfis.csv").groupby("posicao")}
+    return {"saida": saida, "cox": modelo, "perfis": perfis, "anos": aalen, "c": c, "erra_mais_de_um_ano": erra,
+            "duelos": duelos}
 
 
 if __name__ == "__main__":

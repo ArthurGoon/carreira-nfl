@@ -74,7 +74,10 @@ def test_pagina_faz_a_mesma_conta():
             if d["posicao"] == "QB":  # na página, a participação do lançador é estimada pela fatia de passes
                 continue
             estado = json.dumps(j["valores"])
-            assert abs(math.log(no_node(f"cox.risco('{d['posicao']}', {estado})")) - sum(j["pesos"].values())) < 0.01
+            fora = (f"- cox.peso('WR', SINAIS.WR[1], {j['idade']})" if d["posicao"] == "WR" else "")
+            if d["posicao"] == "WR":
+                estado = json.dumps({**j["valores"], "age": j["idade"]})
+            assert abs(no_node(f"Math.log(cox.risco('{d['posicao']}', {estado})) {fora}") - sum(j["pesos"].values())) < 0.01
 
 
 def test_media_vale_um_e_extremos_ficam_na_base():
@@ -98,7 +101,7 @@ def test_quem_perde_a_temporada_nao_concentra_a_bola():
 
 def test_nove_sinais_firmes():
     firmes = no_node("Object.values(SINAIS).flat().filter(s => s.firme).map(s => s.junto ? 2 : 1)")
-    assert sum(firmes) == 9 and "Nove sinais deram igual nos três" in HTML
+    assert sum(firmes) == 9 and "Nove sinais vão no mesmo sentido nos três" in HTML
 
 
 def test_peso_ano_a_ano():
@@ -106,14 +109,30 @@ def test_peso_ano_a_ano():
     assert [a["ano"] for a in DADOS["anos"]] == list(range(1, 10)) and soma[0] == 0
     assert soma == sorted(soma)
     assert 9 <= soma[-1] / 8 <= 11  # a tese lê como cerca de 10 pontos por ano
-    assert "cerca de 10 pontos" in HTML
 
 
 def test_ordem_e_prazo():
     assert DADOS["c"] == {"QB": 0.709, "RB": 0.704, "WR": 0.704}
     erra = DADOS["erra_mais_de_um_ano"].values()
     assert 47 <= min(erra) and max(erra) <= 63
-    assert "cinco ou seis erram por mais de um ano" in HTML
+    assert "mais de um ano em 5 ou 6 de cada 10" in HTML
+
+
+def test_lancador_quase_sem_passes():
+    # participação = 0,369 * fatia + 0,633, a reta da base acima de 7% dos passes
+    c = DADOS["cox"]["QB"]
+    f, o = c["team_pass_attempts_share"], c["offense_pct"]
+    w = (f["beta"] / f["dp"] + 0.369 * o["beta"] / o["dp"]) * (0.07 - f["media"])
+    assert abs(no_node("cox.peso('QB', SINAIS.QB[0], .07)") - w) < 0.01
+
+
+def test_perfis_sao_medianas_da_base_e_ficam_na_escala():
+    q = pd.read_csv(RAIZ / "dados/perfis.csv")
+    assert (q.temporadas > 150).all()
+    r = no_node("Object.fromEntries(Object.entries(D.perfis).map(([p, g]) => [p, Object.fromEntries("
+                "Object.entries(g).map(([n, v]) => [n, cox.risco(p, cox.perfil(p, v))]))]))")
+    for p in r:
+        assert 0.05 < r[p]["titular"] < 0.4 and 2 < r[p]["reserva"] < 7, (p, r[p])
 
 
 def test_so_nfl():

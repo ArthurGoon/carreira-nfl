@@ -61,7 +61,7 @@ export function criarRisco(m, bola, parado) {
       c.globalAlpha = some; if (vaga) { marca(j, prende((f - 0.08) * 6)); continue; }
       const [sx, sy, e] = m.projetar(x, z), sai = j.fora > j.de, quadro = andando ? Math.floor(agora / 48 + j.vez) % QUADROS : null;
       if (f > 0.86) c.globalAlpha = some * (1 - f) / 0.14;
-      carimbar(c, (andando && sai ? folhas.costas : folhas.frente)[z > 58 ? 0 : 1 + j.vez % (folhas.frente.length - 1)], quadro, sx, sy, e * JOGADOR * menor);
+      carimbar(c, (andando && sai ? folhas.costas : folhas.frente)[z > 58 ? 0 : 1 + j.vez % (folhas.frente.length - 1)], quadro, sx, sy, e * JOGADOR * menor * (0.95 + j.vez % 7 * 0.016));
     }
     c.globalAlpha = 1; return vivos;
   }

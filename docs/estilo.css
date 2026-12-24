@@ -88,7 +88,7 @@ h1 { font-size: clamp(36px, min(5.3vw, 8.9vh), 82px); }
 #anos .conta b, #fecho .conta b { font-size: clamp(76px, min(12vw, 18vh), 176px); min-width: 1.35em; }
 #anos .puxador, #anos .jogada { position: absolute; top: 0; left: 0; } #anos .puxador { background: var(--amarelo); }
 #anos .legenda { flex: 1; flex-wrap: nowrap; align-items: center; line-height: 1.25; max-width: 60em; }
-.legenda .faixa { flex: none; } .legenda .faixa::before { content: ''; display: inline-block; width: 26px; height: 17px; background: rgba(251, 240, 220, .3); margin-right: 8px; vertical-align: -3px; }
+.legenda .faixa { flex: none; } .legenda .faixa::before { content: ''; display: inline-block; width: 26px; height: 17px; background: #4c8a4a; margin-right: 8px; vertical-align: -3px; }
 .pontos { flex: none; display: flex; gap: 22px; text-align: center; font-size: clamp(17px, 1.4vw, 21px); }
 #duelo .pontos b { display: block; font-size: clamp(60px, min(8vw, 12vh), 118px); min-width: 0; text-align: center; margin-bottom: 12px; }
 #duelo .placar { flex-basis: min(44vw, 640px); }

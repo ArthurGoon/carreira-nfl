@@ -53,7 +53,7 @@ export function criarCox(modelo) {
   return cox;
 }
 
-export const vezes = r => r >= 10 ? '10+' : r < 0.1 ? '0,1' : virgula(r, r < 0.5 ? 2 : 1);
+export const vezes = r => r >= 10 ? '10+' : virgula(r, r < 0.5 ? 2 : 1);
 // o efeito de um sinal como multiplicador: ×1,63 aumenta o risco em 63%
 export const fator = w => virgula(Math.exp(w), 2);
 // o valor sozinho, para as pontas do trilho

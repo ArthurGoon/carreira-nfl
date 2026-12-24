@@ -60,7 +60,7 @@ export function criarDuelo(m, no, duelos, parado) {
     });
     $('#voce').textContent = voce; $('#modelo').textContent = modelo; no.classList.add('aberto');
     $('.frase').textContent = eu && ele ? 'Você acertou. O modelo também.' : eu ? 'Você ganhou do modelo.' : ele ? 'O modelo acertou. Você, não.' : 'Você e o modelo erraram.';
-    $('.nota').textContent = `Maior diferença entre os sinais: ${contra(texto(d, a, pesou), texto(d, b, pesou))}.`;
+    $('.nota').textContent = `O que mais separou os dois: ${contra(texto(d, a, pesou), texto(d, b, pesou))}.`;
     i = (i + 1) % duelos.length; $('.outro').textContent = i ? 'Outro duelo' : 'Recomeçar'; medirDepois();
   }
   const medirDepois = () => requestAnimationFrame(arrumar);

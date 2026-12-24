@@ -25,7 +25,7 @@ export function criarAnos(m, no, anos, parado) {
     punho.setAttribute('aria-valuenow', ano); punho.setAttribute('aria-valuetext', `${ano}º ano: ${ano > 1 ? `mais ${Math.round(degrau(ano))} saídas em cada 100` : 'sem conta, o modelo começa no 2º'}`);
     fala.textContent = `${ano}º ano de carreira`; $('.vezes').textContent = ano > 1 ? `+${Math.round(degrau(ano))}` : '–';
     $('.frase').textContent = ano > 1 ? `saídas extras em 100 corredores, no ${ano}º ano` : 'sem conta no ano de estreia'; const q = media(ano);
-    $('.nota').textContent = ano > 1 ? `Em média, ${Math.round(q.valor)} extras por ano, entre ${Math.round(q.valor - q.faixa)} e ${Math.round(q.valor + q.faixa)}.` : 'O modelo começa no 2º ano.'; m.pedir();
+    $('.nota').textContent = ano > 1 ? `Média: ${Math.round(q.valor)} por ano (pode ser de ${Math.round(q.valor - q.faixa)} a ${Math.round(q.valor + q.faixa)}).` : 'O modelo começa no 2º ano.'; m.pedir();
   }
   function por(a) { const novo = prende(Math.round(a), 1, ultimo); if (novo !== ano) { ano = novo; escrever(); } }
   const anoEm = e => 5 + (e.clientX - no.getBoundingClientRect().left - naTela(5)) / (naTela(6) - naTela(5));

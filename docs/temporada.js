@@ -53,7 +53,7 @@ export function criarRegua(m, largas = 15) {
 
 export function criarTemporada(m, no, cox, perfis, parado, aoTrocar) {
   const $ = s => no.querySelector(s), regua = criarRegua(m), boneco = regua.boneco(), folha = $('.sinais'), botoes = [...no.querySelectorAll('[data-perfil]')];
-  let p = 'RB', perfil = null, estado = cox.media(p), estados = {}, linhas = [], folhas, altoJogador = 100, zNumeros, zPista, zMeio, vista, visto = false, mexeu = false, demo = 0;
+  let p = 'RB', perfil = null, inteiro = false, estado = cox.media(p), estados = {}, linhas = [], folhas, altoJogador = 100, zNumeros, zPista, zMeio, vista, visto = false, mexeu = false, demo = 0;
 
   function montar() {
     folha.innerHTML = SINAIS[p].map((s, i) => `<div class="sinal${s.firme ? '' : ' leve'}" data-i="${i}"><p class="jogada"><span></span> <b></b></p><div class="puxador" role="slider" tabindex="0" aria-label="${s.rotulo}" aria-valuemin="${Math.min(s.de, s.ate)}" aria-valuemax="${Math.max(s.de, s.ate)}"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M23 20 11 32l12 12M41 20l12 12-12 12"/></svg></div></div>`).join('');
@@ -95,15 +95,15 @@ export function criarTemporada(m, no, cox, perfis, parado, aoTrocar) {
     }
     const r = cox.risco(p, estado), q = Math.abs(Math.log(r)) < 0.03 ? 1 : r; $('.vezes').textContent = vezes(q);
     $('.palavra').textContent = q > 1 && q < 1.95 || q === 1 || q < 1 ? 'vez' : 'vezes';
-    $('.nota').textContent = perfil ? naBase() : r > RARO[p] ? 'Raro: menos de 3 em 100 temporadas chegam aqui.' : q === 1 ? 'Todos os sinais na média.' : menosOuMais(q);
+    $('.nota').textContent = perfil && inteiro ? naBase() : r > RARO[p] ? 'Raro: poucas temporadas reais chegam aqui.' : q === 1 ? 'Todos os sinais na média.' : menosOuMais(q);
     m.pedir();
   }
 
   const outro = () => perfil === 'titular' ? 'reserva' : 'titular', riscoDe = q => cox.risco(p, cox.perfil(p, perfis[p][q]));
   const menosOuMais = q => `${Math.round(Math.abs(q - 1) * 100)}% ${q > 1 ? 'mais' : 'menos'} risco que o ${GENTE[p]} médio.`;
   // o que aconteceu de verdade com temporadas assim
-  const naBase = () => { const { titular: t, reserva: r } = perfis[p]; return `Saíram ${r.sairam} em 100 reservas assim e ${t.sairam} em 100 titulares.`; };
-  function partir(q) { assumir(); perfil = q === 'medio' ? null : q; estado = perfil ? cox.perfil(p, perfis[p][q]) : cox.media(p); marcar(q); escrever(); }
+  const naBase = () => { const { titular: t, reserva: r } = perfis[p]; return `No fim do ano, saíram ${r.sairam} em 100 reservas e ${t.sairam} em 100 titulares.`; };
+  function partir(q) { assumir(); inteiro = true; perfil = q === 'medio' ? null : q; estado = perfil ? cox.perfil(p, perfis[p][q]) : cox.media(p); marcar(q); escrever(); }
   const marcar = q => botoes.forEach(b => b.setAttribute('aria-pressed', b.dataset.perfil === q));
 
   function achar(s, w) { // o valor que tem aquele peso, na grade de cada sinal
@@ -111,7 +111,7 @@ export function criarTemporada(m, no, cox, perfis, parado, aoTrocar) {
     return arredondar(s, s.de + (s.ate - s.de) * a);
   }
   const arredondar = (s, v) => Math.round(v / s.passo) * s.passo;
-  function por(s, v) { marcar(''); estado = cox.mudar(p, estado, s, v); escrever(); }
+  function por(s, v) { marcar(''); inteiro = false; estado = cox.mudar(p, estado, s, v); escrever(); }
   function assumir() { cancelAnimationFrame(demo); demo = 0; mexeu = true; no.classList.add('mexeu'); }
 
   function ligar(l) {
@@ -159,7 +159,7 @@ export function criarTemporada(m, no, cox, perfis, parado, aoTrocar) {
     const mexidos = linhas.filter(l => Math.abs(l.w) >= 0.02);
     if (!m.estreito && mexidos.length > 1 && emCena(pos, 1)) { // a conta, do outro lado do meio de campo
       const [x, y] = m.projetar(0, zPista), lado = boneco.w > 0 ? -1 : 1; c.globalAlpha = 1; c.textAlign = lado < 0 ? 'right' : 'left'; c.textBaseline = 'middle'; c.fillStyle = GIZ; c.font = '700 21px Heros, sans-serif'; c.shadowColor = 'rgba(4,20,9,.9)'; c.shadowBlur = 6;
-      c.fillText(`${mexidos.map(l => fator(l.w)).join(' × ')} = ${vezes(cox.risco(p, estado))}`, x + lado * 20, y + 4); c.shadowBlur = 0;
+      c.fillText(`${mexidos.map(l => fator(l.w)).join(' × ')} ≈ ${vezes(cox.risco(p, estado))}`, x + lado * 20, y + 4); c.shadowBlur = 0;
     }
     // o jogador vai para onde os pesos juntos mandam
     const alvo = prende(Math.log(cox.risco(p, estado)), -LIMITE, LIMITE), anda = boneco.andar(alvo, agora, parado());

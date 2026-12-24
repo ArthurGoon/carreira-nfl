@@ -34,17 +34,20 @@ export function criarDuelo(m, no, duelos, parado) {
   function medir() {
     const cima = $('.cabeca').offsetHeight + (m.estreito ? 8 : 14); vista = regua.vista(cima); vista.sx = m.W * (m.estreito ? 0.42 : 0.57);
     const fundo = Math.min(cima + 50 * vista.s, m.H - $('.rodape').offsetHeight - 4), tira = m.estreito ? 30 : 44, cada = (fundo - cima - tira) / 2;
-    zNumeros = m.zEm(vista, cima + tira * 0.6); zMeio = m.zEm(vista, (cima + fundo) / 2); alto = prende(cada * (m.estreito ? 0.36 : 0.42), 44, 118); grande = prende((cada - (m.estreito ? 40 : 0)) * 0.84, 60, 230);
+    zNumeros = m.zEm(vista, cima + tira * 0.6); zMeio = m.zEm(vista, (cima + fundo) / 2); alto = prende(Math.min(cada * (m.estreito ? 0.36 : 0.42), cada - 138), 44, 118); grande = prende((cada - (m.estreito ? 40 : 0)) * 0.84, 60, 230);
     folhas = [criarFolhas(Math.ceil(grande * m.dpr)), criarVisitante(Math.ceil(grande * m.dpr))];
-    faixas = [0, 1].map(k => { const topo = cima + tira + cada * k, chao = topo + cada - 12, cabeca = m.estreito ? 44 : 4; return { topo, chao, z: m.zEm(vista, chao), linha: n => topo + cabeca + (cada - alto - 26 - cabeca) * (n + 0.5) / SINAIS[duelos[i].posicao].length }; });
+    faixas = [0, 1].map(k => { const topo = cima + tira + cada * k, chao = topo + cada - 12, cabeca = m.estreito ? 44 : 4; return { topo, chao, z: m.zEm(vista, chao), linha: n => {
+      const q = SINAIS[duelos[resposta ? resposta.i : i].posicao].length; if (resposta) return topo + cabeca + (cada - alto - 26 - cabeca) * (n + 0.5) / q;
+      const livre = cada - 20 - cabeca, passo = Math.min(livre / q, m.estreito ? 28 : 38); return topo + cabeca + (livre - passo * q) * (m.estreito ? 0.2 : 0.5) + passo * (n + 0.5); // antes da resposta, os fatos ocupam a altura do jogador
+    } }; });
     lados.forEach((l, k) => { l.style.top = `${faixas[k].topo}px`; l.style.height = `${cada}px`; }); arrumar();
   }
 
   function arrumar() { // cada fato fica na linha do seu sinal; depois da resposta, vai para a ponta da seta
-    const d = duelos[resposta ? resposta.i : i], x0 = vista.sx;
+    const d = duelos[resposta ? resposta.i : i], x0 = vista.sx, livre = $('.ficha').offsetLeft + $('.ficha').offsetWidth + 6;
     lados.forEach((l, k) => l.querySelectorAll('.jogada').forEach((f, n) => {
       const s = SINAIS[d.posicao][n], w = d.par[k].pesos[s.nome], y = faixas[k].linha(n) - faixas[k].topo, x = x0 + regua.x(w) * vista.s, L = f.offsetWidth;
-      const px = !resposta ? x0 - recuo() + grande * 0.4 + 10 : m.estreito ? Math.max(x0, x) + 9 : w < 0 ? (x - 10 - L > 330 ? x - 10 - L : x0 + 12) : x + 10;
+      const px = !resposta ? x0 - recuo() + grande * 0.4 + 10 : m.estreito ? Math.max(x0, x) + 9 : w < 0 ? (x - 10 - L > livre ? x - 10 - L : x0 + 12) : x + 10;
       f.style.transform = `translate(${Math.max(4, Math.min(px, m.W - L - 4))}px, ${y}px) translateY(-50%)`;
     })); m.pedir();
   }

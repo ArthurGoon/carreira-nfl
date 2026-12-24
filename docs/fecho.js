@@ -33,7 +33,7 @@ export function criarFecho(m, no, parado) {
       sombra(); c.fillStyle = q.forte ? AMARELO : GIZ; c.font = `700 ${g * 1.25}px Bonum, serif`; c.fillText(q.valor, px, y - alto * 0.62); c.fillStyle = GIZ; c.font = corpoNome; c.fillText(nome, px, y - alto * 0.62 + g * 1.05 + 5); c.shadowBlur = 0; c.textAlign = 'center';
     });
     { // o que falta: acertar todos os pares
-      const [x, y] = m.projetar(xDe(100), linhas[2]); c.globalAlpha = forca; c.textAlign = 'right'; c.fillStyle = GIZ; c.shadowColor = 'rgba(4,20,9,.9)'; c.shadowBlur = 7; c.font = `700 ${m.estreito ? 15 : 22}px Heros, sans-serif`; c.fillText('todos os pares', x - 10, y); c.shadowBlur = 0; c.globalAlpha = forca * 0.45; c.strokeStyle = AMARELO; c.lineWidth = 4; c.setLineDash([4, 13]); const [x7] = m.projetar(xDe(foi), linhas[2]); c.beginPath(); c.moveTo(x7, y + 3); c.lineTo(x, y + 3); c.stroke(); c.setLineDash([]);
+      const [x, y] = m.projetar(xDe(100), linhas[2]); c.globalAlpha = forca; c.textAlign = 'right'; c.fillStyle = GIZ; c.shadowColor = 'rgba(4,20,9,.9)'; c.shadowBlur = 7; c.font = `700 ${m.estreito ? 15 : 22}px Heros, sans-serif`; if (!m.estreito) c.fillText('todos os pares', x - 10, y); c.shadowBlur = 0; c.globalAlpha = forca * 0.45; c.strokeStyle = AMARELO; c.lineWidth = 4; c.setLineDash([4, 13]); const [x7] = m.projetar(xDe(foi), linhas[2]); c.beginPath(); c.moveTo(x7, y + 3); c.lineTo(x, y + 3); c.stroke(); c.setLineDash([]);
     }
     c.restore(); return vivo;
   }

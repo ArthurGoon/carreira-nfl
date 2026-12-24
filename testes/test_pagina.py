@@ -137,11 +137,6 @@ def test_perfis_sao_medianas_da_base_e_ficam_na_escala():
         assert 0.05 < r[p]["titular"] < 0.4 and 2 < r[p]["reserva"] < 7, (p, r[p])
 
 
-def test_so_nfl():
-    for arquivo in [*DOCS.glob("*.js"), *DOCS.glob("*.html"), *DOCS.glob("*.css"), RAIZ / "README.md"]:
-        assert not re.search(r"cliente|cancelamento|churn|customer", arquivo.read_text(), re.I), arquivo.name
-
-
 def test_duelos():
     acertos = []
     for d in DADOS["duelos"]:

@@ -73,27 +73,6 @@ function deLado(c, passo) {
   c.lineWidth = 0.017; c.beginPath(); c.moveTo(0.04, 0.035); c.lineTo(0.15, 0.035); c.lineTo(0.142, 0.1); c.lineTo(0.045, 0.085); c.moveTo(0.13, -0.02); c.lineTo(0.15, 0.035); c.stroke(); c.restore();
 }
 
-// O cliente do fecho, com o celular na mão, no mesmo traço dos jogadores.
-function cliente(c, passo) {
-  const anda = passo !== null, f = anda ? Math.sin(passo * 2 * Math.PI) * 0.13 : 0;
-  for (const [s, cor] of [[-1, '#1b482c'], [1, '#2a6a42']]) {
-    const x = s * (anda ? f : 0.055); membro(c, s * 0.03, -0.44, x * 1.2, -0.24, x * 1.6, -0.06, 0.13, cor);
-    c.fillStyle = TINTA; c.beginPath(); c.ellipse(x * 1.6 + 0.035, -0.025, 0.08, 0.034, 0, 0, 7); c.fill();
-  }
-  membro(c, 0.06, -0.72, 0.13, -0.56, 0.22, -0.63, 0.085, SOMBRA);
-  c.fillStyle = CREME; c.beginPath(); c.moveTo(-0.15, -0.72); c.bezierCurveTo(-0.14, -0.82, -0.05, -0.83, 0, -0.83); c.bezierCurveTo(0.09, -0.83, 0.14, -0.79, 0.14, -0.7);
-  c.lineTo(0.12, -0.4); c.lineTo(-0.13, -0.4); c.closePath(); c.fill();
-  c.fillStyle = SOMBRA; c.globalAlpha = 0.6; c.beginPath(); c.moveTo(-0.15, -0.72); c.quadraticCurveTo(-0.05, -0.6, -0.03, -0.4); c.lineTo(-0.13, -0.4); c.closePath(); c.fill(); c.globalAlpha = 1;
-  membro(c, 0.02, -0.84, 0.022, -0.82, 0.025, -0.8, 0.075, PELE);
-  c.save(); c.translate(0.245, -0.655); c.rotate(-0.28); c.fillStyle = TINTA; c.beginPath(); c.roundRect(-0.035, -0.08, 0.07, 0.135, 0.012); c.fill(); c.fillStyle = '#f7c52d'; c.fillRect(-0.035, -0.066, 0.024, 0.104); c.restore();
-  membro(c, 0, -0.71, 0.045, -0.545, 0.215, -0.625, 0.062, PELE); // antebraço e mão
-  c.fillStyle = PELE; c.beginPath(); c.ellipse(0.225, -0.632, 0.042, 0.034, -0.5, 0, 7); c.fill();
-  membro(c, -0.012, -0.72, -0.002, -0.68, 0.018, -0.625, 0.098, SOMBRA); membro(c, 0, -0.725, 0.006, -0.685, 0.024, -0.63, 0.092, CREME); // manga curta
-  c.fillStyle = PELE; c.beginPath(); c.ellipse(0.04, -0.915, 0.075, 0.088, 0.1, 0, 7); c.fill(); c.beginPath(); c.ellipse(0.115, -0.9, 0.018, 0.015, 0.3, 0, 7); c.fill();
-  c.fillStyle = TINTA; c.beginPath(); c.moveTo(0.1, -0.965); c.bezierCurveTo(0.09, -1.04, -0.04, -1.04, -0.06, -0.95); c.bezierCurveTo(-0.075, -0.9, -0.05, -0.85, -0.015, -0.85); c.bezierCurveTo(0, -0.9, 0.02, -0.945, 0.1, -0.965); c.fill();
-  c.beginPath(); c.arc(0.082, -0.915, 0.008, 0, 7); c.fill();
-}
-export const folhaDoCliente = altura => folha(altura, cliente);
 export const folhaDeFrente = (altura, camisa) => folha(altura, (c, p) => deFrente(c, p, false, camisa));
 
 function folha(altura, desenhar) {

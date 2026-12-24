@@ -2,15 +2,24 @@ import { criarMundo, suave } from './mundo.js';
 import { criarRisco } from './risco.js';
 import { criarCox } from './cox.js';
 import { criarTemporada } from './temporada.js';
+import { criarAnos } from './anos.js';
+import { criarDuelo } from './duelo.js';
+import { criarFecho } from './fecho.js';
 
 const $ = s => document.querySelector(s), dados = await (await fetch('dados.json')).json(); await document.fonts.ready;
 const quieto = matchMedia('(prefers-reduced-motion: reduce)'), parado = () => quieto.matches;
 const NOMES = { QB: 'lançadores', RB: 'corredores', WR: 'recebedores' }, METADE = { QB: 7, RB: 5, WR: 5 }; // mediana de experiência até a saída
+// celular deitado: a cena inteira encolhe para caber, em vez de cortar
+const janela = $('meta[name=viewport]'), deitado = () => {
+  const [a, b] = [screen.width, screen.height].sort((x, y) => x - y); if (!matchMedia('(pointer: coarse)').matches || a > 559) return;
+  janela.content = matchMedia('(orientation: landscape)').matches ? `width=${Math.round(b / a * 680)}` : 'width=device-width, initial-scale=1';
+};
+deitado(); matchMedia('(orientation: landscape)').addEventListener('change', deitado);
 const palco = $('#palco'), rolo = $('#rolo'), abertura = $('#abertura'), bola = $('#bola'), alca = $('#alca');
 const mundo = criarMundo(palco, { chao: $('#chao'), estadio: $('#estadio'), grama: $('#grama'), tela: $('#tela') });
 const risco = criarRisco(mundo, bola, parado), cox = criarCox(dados.cox);
 const temporada = criarTemporada(mundo, $('#temporada'), cox, parado, trocarPosicao);
-for (const cena of [risco, temporada]) mundo.entrar(cena);
+for (const cena of [risco, temporada, criarAnos(mundo, $('#anos'), dados.anos, parado), criarDuelo(mundo, $('#duelo'), dados.duelos, parado), criarFecho(mundo, $('#fecho'), parado)]) mundo.entrar(cena);
 
 // cena 1: a alça anda pela costura da bola e cada ponto é um grupo de risco
 let posicao = 'RB', grupo = 0, u = 0, mostrado = 10, contagem = 0, demo = 0;

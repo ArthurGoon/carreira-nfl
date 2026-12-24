@@ -9,12 +9,12 @@ const TITULO = { RB: 'No corredor, pesa ficar\u00a0fora', QB: 'No lançador, pes
 export const AMARELO = '#f7c52d', GIZ = '#fbf0dc';
 
 // régua comum às cenas 2 e 4: de log-risco para jardas, e o desenho dela no gramado
-export function criarRegua(m) {
-  const r = { jardas: () => m.estreito ? 5 : 15 }; // jardas para dobrar o risco
+export function criarRegua(m, largas = 15) {
+  const r = { jardas: () => m.estreito ? 5 : largas }; // jardas para dobrar o risco
   r.x = w => w / DOBRO * r.jardas();
   r.w = (X, z) => { const [a] = m.projetar(0, z), [b] = m.projetar(10, z); return (X - a) / (b - a) * 10 / r.jardas() * DOBRO; };
   r.vista = topo => m.deCima({ s: m.estreito ? m.W / 39 : m.W / 116, topo });
-  r.pintar = (c, forca, zNumeros, zMeio) => {
+  r.pintar = (c, forca, zNumeros, zMeio, esquerda = true) => {
     c.save(); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = GIZ;
     const [, , e] = m.projetar(0, zNumeros), corpo = prende(e * 3.1, 25, 46);
     for (const [v, texto] of [[-2, '¼'], [-1, '½'], [0, '1'], [1, '2'], [2, '4'], [3, '8']]) {
@@ -24,7 +24,7 @@ export function criarRegua(m) {
       const [x] = m.projetar(s * 17.4, zMeio), g = c.createLinearGradient(x, 0, s < 0 ? 0 : m.W, 0), cor = s < 0 ? '5,20,10' : '214,120,40';
       g.addColorStop(0, `rgba(${cor},0)`); g.addColorStop(1, `rgba(${cor},.75)`); c.globalAlpha = forca; c.fillStyle = g;
       const [, a] = m.projetar(0, 79), [, b] = m.projetar(0, 26); c.fillRect(Math.min(x, s < 0 ? 0 : m.W), a, Math.abs((s < 0 ? 0 : m.W) - x), b - a);
-    } else for (const [x0, texto, giro] of [[-55, 'MENOS RISCO', -1], [55, 'MAIS RISCO', 1]]) {
+    } else for (const [x0, texto, giro] of [[-55, 'MENOS RISCO', -1], [55, 'MAIS RISCO', 1]].slice(esquerda ? 0 : 1)) {
       const [x, y, q] = m.projetar(x0, zMeio); c.globalAlpha = forca * 0.92; c.save(); c.translate(x, y); c.rotate(giro * Math.PI / 2); c.font = `700 ${Math.min(q * 4, 50)}px Bonum, serif`; c.fillStyle = GIZ; c.fillText(texto, 0, 0); c.restore();
     }
     c.restore();

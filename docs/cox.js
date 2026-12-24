@@ -15,7 +15,7 @@ export const SINAIS = {
     // abaixo de 7% (percentil 25) está quem quase não entrou em campo, e ali as duas medidas deixam de andar juntas
     { nome: 'team_pass_attempts_share', de: 1, ate: 0.07, passo: 0.01, firme: true, junto: { nome: 'offense_pct', inclina: 0.6763, teto: 1 }, texto: v => `${Math.round(v * 100)}% dos passes do time`, rotulo: 'Parte dos passes do time que ele lançou' },
     { nome: 'passer_rating', de: 115, ate: 41, passo: 1, firme: true, texto: v => `nota de passe ${Math.round(v)}`, rotulo: 'Nota de passe, de 0 a 158' },
-    { nome: 'observed_career_lag_td_pct', de: 0.063, ate: 0.024, passo: 0.001, texto: v => `touchdown em ${virgula(v * 100)}% dos passes`, rotulo: 'Passes que viraram touchdown na carreira' },
+    { nome: 'observed_career_lag_td_pct', de: 0.063, ate: 0.024, passo: 0.001, texto: v => `${virgula(v * 100)}% de touchdowns`, rotulo: 'Passes que viraram touchdown na carreira' },
   ],
   WR: [
     { nome: 'team_targets_share', de: 0.28, ate: 0.01, passo: 0.01, firme: true, texto: v => `alvo de ${Math.round(v * 100)}% dos passes`, rotulo: 'Parte dos passes do time lançados para ele' },

@@ -127,7 +127,7 @@ def montar():
     anos = pd.read_csv(AQUI / "anos.csv")
     faixa = 1.96 * np.sqrt(anos.variancia)
     aalen = [{"ano": int(a), "soma": round(100 * s, 1), "faixa": round(100 * f, 1)}
-             for a, s, f in zip(anos.ano, anos.soma, faixa)]
+             for a, s, f in zip(anos.ano, anos.soma, faixa, strict=True)]
     return {"saida": saida, "cox": modelo, "anos": aalen, "c": c, "erra_mais_de_um_ano": erra, "duelos": duelos}
 
 

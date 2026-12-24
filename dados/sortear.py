@@ -14,10 +14,9 @@ fora da base, que às vezes perde o último ano de reservas com um ou dois jogos
 import json
 from pathlib import Path
 
+import extrair
 import numpy as np
 import pandas as pd
-
-import extrair
 
 AQUI = Path(__file__).resolve().parent
 QUANTOS = {"QB": 4, "RB": 3, "WR": 3}
@@ -32,8 +31,8 @@ CONFERIDOS = {
 # mortes, processos, casos de saúde, base em conflito (Hardy) e quem trocou de posição (Patterson)
 FORA = {"Dwayne Haskins", "Henry Ruggs", "Antonio Brown", "Demaryius Thomas", "Alex Smith", "Taysom Hill",
         "Kareem Hunt", "Joe Mixon", "Deshaun Watson", "Tyreek Hill", "Robert Foster", "Ryan Shazier", "Josh Gordon",
-        "Calvin Ridley", "Damar Hamlin", "Andrew Luck", "Doug Baldwin", "Jameis Winston", "Cody Latimer", "Justin Hardy", "Cordarrelle Patterson",
-        "Rashee Rice", "Zay Jones", "Alvin Kamara", "Jordan Addison"}
+        "Calvin Ridley", "Damar Hamlin", "Andrew Luck", "Doug Baldwin", "Jameis Winston", "Cody Latimer",
+        "Justin Hardy", "Cordarrelle Patterson", "Rashee Rice", "Zay Jones", "Alvin Kamara", "Jordan Addison"}
 
 
 def pares_validos(pr, modelo):

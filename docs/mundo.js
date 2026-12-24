@@ -13,7 +13,7 @@ export function criarMundo(palco, { chao, estadio, grama, tela }) {
   let dpr = 1, vistas = [], sujo = true, rodando = 0; const cenas = [];
 
   function medir() {
-    const W = m.W = palco.clientWidth, H = m.H = palco.clientHeight; m.estreito = W < 760; dpr = Math.min(2, devicePixelRatio || 1);
+    const W = m.W = palco.clientWidth, H = m.H = palco.clientHeight; m.estreito = matchMedia('(max-width: 759px), (max-width: 1000px) and (orientation: portrait)').matches; dpr = Math.min(2, devicePixelRatio || 1);
     const beira = Math.round(H * (m.estreito ? 0.475 : 0.5));
     const k = m.k = Math.max(W / LARGURA, (H - beira) / (ALTURA - BEIRA), beira / BEIRA); m.topo = beira - BEIRA * k; m.beira = beira;
     tela.width = W * dpr; tela.height = H * dpr; m.dpr = dpr;

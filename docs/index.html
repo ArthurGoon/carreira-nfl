@@ -80,6 +80,59 @@
       <button type="button" class="segue" data-ir="2">E com os anos?</button>
     </div>
   </section>
+  <section class="cena" id="anos" aria-labelledby="t3">
+    <div class="cabeca">
+      <div class="pergunta">
+        <h2 id="t3" tabindex="-1">Ficar fora pesa todo ano</h2>
+        <p class="apoio">Num corredor, perder cinco jogos a mais soma cerca de 10 pontos ao risco de cada ano. Arraste a carreira.</p>
+      </div>
+      <div class="placar" aria-live="polite">
+        <div class="conta"><b class="vezes">0</b><div><p class="frase">pontos no ano de estreia</p><p class="compara nota">A conta começa no 2º ano.</p></div></div>
+      </div>
+    </div>
+    <div class="puxador" role="slider" tabindex="0" aria-label="Ano de carreira" aria-valuemin="1" aria-valuemax="9"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M23 20 11 32l12 12M41 20l12 12-12 12"/></svg></div>
+    <p class="jogada">1º ano de carreira</p>
+    <div class="rodape">
+      <p class="legenda"><span><b>Por que três modelos:</b> um mede o peso médio, outro o peso de cada ano, o terceiro junta os dois. Nove sinais deram igual nos três.</span><span class="faixa">incerteza da soma</span></p>
+      <button type="button" class="segue" data-ir="3">Agora aposte</button>
+    </div>
+  </section>
+
+  <section class="cena" id="duelo" aria-labelledby="t4">
+    <div class="cabeca">
+      <div class="pergunta">
+        <h2 id="t4" tabindex="-1">Tente ganhar do modelo</h2>
+        <p class="apoio">Dois jogadores reais, na mesma temporada. Escolha quem deixou a liga primeiro.</p>
+      </div>
+      <div class="placar" aria-live="polite">
+        <div class="conta"><p class="pontos"><span><b id="voce">0</b>você</span><span><b id="modelo">0</b>modelo</span></p><div><p class="frase"></p><p class="compara nota"></p></div></div>
+      </div>
+    </div>
+    <div class="lado"><div class="ficha"><h3></h3><p class="quem"></p><p class="marcas"></p><button type="button" class="aposta">Este saiu primeiro</button></div><div class="fatos"></div></div>
+    <div class="lado"><div class="ficha"><h3></h3><p class="quem"></p><p class="marcas"></p><button type="button" class="aposta">Este saiu primeiro</button></div><div class="fatos"></div></div>
+    <div class="rodape">
+      <p class="legenda"><span class="so">Barra: quanto o sinal pesa. Tracejado: a soma deles.</span></p>
+      <button type="button" class="outro zerar">Outro duelo</button>
+      <button type="button" class="segue" data-ir="4">O que ele acerta?</button>
+    </div>
+  </section>
+
+  <section class="cena" id="fecho" aria-labelledby="t5">
+    <div class="cabeca">
+      <div class="pergunta">
+        <h2 id="t5" tabindex="-1">O modelo acerta a ordem, não a data</h2>
+        <p class="apoio">Serve para avaliar um elenco, acompanhando ausências e papel no time. Ele mostra por quem começar.</p>
+      </div>
+      <div class="placar">
+        <div class="conta"><b>70</b><div><p>em 100 pares, ele aponta quem sai primeiro</p><p class="compara">De cada dez previsões em anos, cinco ou seis erram por mais de um ano.</p></div></div>
+      </div>
+    </div>
+    <div class="rodape">
+      <p class="legenda"><span><b>Arthur Gon.</b> Trabalho de conclusão em Estatística, UFSCar.</span></p>
+      <a class="codigo" href="https://github.com/ArthurGoon/carreira-nfl">Código desta página</a>
+      <a class="tese" href="https://github.com/ArthurGoon/TCC_NFL">Abrir a tese completa</a>
+    </div>
+  </section>
 </div>
 </main>
 <script type="module" src="pagina.js"></script>

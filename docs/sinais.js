@@ -3,7 +3,7 @@ import { criarFolhas, carimbar, QUADROS } from './jogador.js';
 
 const TEXTOS = {
   RB: 'Em média, risco 55% maior que o de um corredor igual em todo o resto.',
-  QB: 'Nota de passe 106, contra 85 da média: risco 35% menor.',
+  QB: 'Nota de passe 106 (vai até 158), contra 85 da média: risco 35% menor.',
   WR: 'Com 25% dos passes do time em vez de 20%, cerca de metade do risco, em\u00a0média.',
 };
 const LINHAS = ['RB', 'QB', 'WR'];
@@ -38,7 +38,7 @@ export function criarSinais(caixa, tela, sinais, parado) {
     W = caixa.clientWidth; MEIA = W < 760 ? 70 : 63; H = caixa.clientHeight; dpr = Math.min(2, devicePixelRatio || 1); tela.width = W * dpr; tela.height = H * dpr;
     folhas = criarFolhas(Math.ceil(alturaJogador() * dpr)); gramado(); pintar(performance.now());
   }
-  const alturaJogador = () => Math.min(H / 3 * (W < 760 ? 0.42 : 0.66), 118);
+  const alturaJogador = () => Math.min(H / 3 * (W < 760 ? 0.38 : 0.66), 118);
 
   function pintar(agora) {
     c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(fundo, 0, 0); c.setTransform(dpr, 0, 0, dpr, 0, 0); let vivos = false;
@@ -55,7 +55,7 @@ export function criarSinais(caixa, tela, sinais, parado) {
       if (f > 0) {
         const corpo = Math.min(W * 0.075, 50), lado = fim > 0 ? -1 : 1; c.font = `700 ${corpo}px Bonum, serif`; c.textAlign = lado > 0 ? 'left' : 'right'; c.textBaseline = 'alphabetic';
         const texto = (fim > 0 ? '+' : '\u2212') + Math.abs(Math.round(v)) + '%'; c.fillStyle = cor; c.shadowColor = 'rgba(8,30,14,.9)'; c.shadowBlur = 8;
-        c.fillText(texto, x + lado * a * 0.36, base - (W < 760 ? 12 : a * 0.16)); c.shadowBlur = 0;
+        c.fillText(texto, x + lado * (a * 0.36 + (W < 760 ? 8 : 16)), base - (W < 760 ? 14 : a * 0.18)); c.shadowBlur = 0;
       }
     });
     return vivos;

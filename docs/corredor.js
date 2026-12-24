@@ -4,6 +4,8 @@ import { criarFolhas, folhaDoCliente, carimbar, QUADROS } from './jogador.js';
 export function criarCorredor(tela, parado) {
   let c, W, H, folhas, lugar = 0, de = 0, alvo = 0, t0 = -1e9, rodando = 0;
   function figura(folha, quadro, x, espelho) {
+    const luz = c.createRadialGradient(0, 0, 0, 0, 0, 1); luz.addColorStop(0, 'rgba(255,196,110,.42)'); luz.addColorStop(1, 'rgba(255,196,110,0)');
+    c.save(); c.translate(x, H * 0.93); c.scale(H * 0.52, H * 0.07); c.fillStyle = luz; c.beginPath(); c.arc(0, 0, 1, 0, 7); c.fill(); c.restore();
     c.fillStyle = 'rgba(20,6,2,.45)'; c.beginPath(); c.ellipse(x, H * 0.95, H * 0.24, H * 0.035, 0, 0, 7); c.fill();
     carimbar(c, folha, quadro, x, H * 0.95, H * 0.86, espelho);
   }

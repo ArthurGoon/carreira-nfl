@@ -1,4 +1,4 @@
-// O campo da primeira cena: 100 jogadores, os que saem correm para o túnel e deixam um X de giz.
+// O campo da primeira cena: 100 jogadores, os que saem correm para o túnel e deixam um X na vaga.
 import { criarFolhas, carimbar, QUADROS } from './jogador.js';
 
 // Mesma câmera de arte/gramado.py, na imagem de 2400 x 1350.
@@ -25,7 +25,7 @@ export function criarCampo(palco, tela, bola, parado) {
     palco.style.backgroundSize = `${LARGURA * k}px ${ALTURA * k}px`;
     palco.style.backgroundPosition = `${W / 2 - LARGURA * k / 2}px ${topo}px`;
     tela.width = W * dpr; tela.height = H * dpr;
-    const colunas = estreito ? 10 : 20; menor = estreito ? 0.74 : 1;
+    const colunas = estreito ? 10 : 20; menor = estreito ? 0.66 : 1;
     const linhas = 100 / colunas, perto = estreito ? 46.5 : 49, longe = estreito ? 77 : 74;
     const largura = estreito ? Math.min(0.88 * W, 400) / (k * FOCO / perto) : Math.min(0.94 * W, 1500) / (k * FOCO / perto);
     const antes = jogadores;
@@ -49,11 +49,11 @@ export function criarCampo(palco, tela, bola, parado) {
     return { f: j.de + (j.fora - j.de) * t, andando: t < 1 && j.de !== j.fora };
   }
 
-  function marca(j, forca) {
-    const [sx, sy, e] = projetar(j.x, j.z), l = e * 0.44 * menor, a = l / 1.6;
-    c.globalAlpha = forca * (j.z > 60 ? 0.78 : 1); c.strokeStyle = '#f7c52d'; c.lineWidth = Math.max(estreito ? 3 : 2.5, e * 0.13 * menor); c.lineCap = 'round'; c.beginPath();
+  function marca(j, forca) { // em pé, na altura do peito de quem saiu, para a fila da frente não cobrir
+    const [sx, chao, e] = projetar(j.x, j.z), l = e * 0.46 * menor, a = l * 0.86, sy = chao - e * 0.86 * menor;
+    c.globalAlpha = forca; c.lineCap = 'round'; c.beginPath();
     for (const s of [1, -1]) { c.moveTo(sx - l, sy - s * a); c.lineTo(sx + l, sy + s * a); }
-    c.stroke(); c.globalAlpha = 1;
+    const traco = Math.max(2.5, e * 0.17 * menor); c.strokeStyle = 'rgba(6,26,12,.6)'; c.lineWidth = traco + 3; c.stroke(); c.strokeStyle = '#f7c52d'; c.lineWidth = traco; c.stroke(); c.globalAlpha = 1;
   }
 
   function pintar(agora) {
@@ -61,14 +61,15 @@ export function criarCampo(palco, tela, bola, parado) {
     let vivos = false; const fila = [];
     for (const j of jogadores) {
       const { f, andando } = situacao(j, agora); vivos ||= andando || agora < j.t0;
-      if (f > 0) marca(j, Math.min(1, Math.max(0, f - 0.08) * 6));
+      if (f > 0) fila.push([j.z, 0, f, false, j, true]);
       if (f < 1) { const z = j.z + (TUNEL - j.z) * f, x = j.x * (1 - f); fila.push([z, x, f, andando, j]); }
     }
     fila.sort((a, b) => b[0] - a[0]);
     c.fillStyle = 'rgba(4,14,7,.5)'; c.beginPath();
-    for (const [z, x] of fila) { const [sx, sy, e] = projetar(x, z); c.moveTo(sx + e * 0.62 * menor, sy); c.ellipse(sx + e * 0.12 * menor, sy, e * 0.5 * menor, e * 0.13 * menor, 0, 0, 7); }
+    for (const [z, x, , , , vaga] of fila) { if (vaga) continue; const [sx, sy, e] = projetar(x, z); c.moveTo(sx + e * 0.62 * menor, sy); c.ellipse(sx + e * 0.12 * menor, sy, e * 0.5 * menor, e * 0.13 * menor, 0, 0, 7); }
     c.fill();
-    for (const [z, x, f, andando, j] of fila) {
+    for (const [z, x, f, andando, j, vaga] of fila) {
+      if (vaga) { marca(j, Math.min(1, Math.max(0, f - 0.08) * 6)); continue; }
       const [sx, sy, e] = projetar(x, z), sai = j.fora > j.de;
       const quadro = andando ? Math.floor(agora / 48 + j.vez) % QUADROS : null;
       if (f > 0.86) c.globalAlpha = (1 - f) / 0.14;

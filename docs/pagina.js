@@ -28,24 +28,30 @@ function contar(ate) {
   contagem = requestAnimationFrame(passo);
 }
 
-function mostrar(g) {
+function mostrar(g, conta = true) {
   grupo = g; const saida = dados.saida[posicao], n = saida[g], menor = saida[0];
-  contar(n); campo.mudar(n); $('#quem').textContent = NOMES[posicao];
+  if (conta) contar(n); campo.mudar(n); $('#quem').textContent = NOMES[posicao];
   $('#compara').textContent = g === 0 ? 'É o grupo de menor risco.' : `Cada X é um deles. No grupo de menor risco, ${menor === 0 ? 'nenhum' : `são\u00a0${menor}`}.`;
   alca.setAttribute('aria-valuenow', g + 1); alca.setAttribute('aria-valuetext', `Grupo ${g + 1} de 5, do menor ao maior risco: ${n} em 100`);
   if (g === 4 && palco.classList.contains('mexeu')) { palco.classList.add('chegou'); $('#convite').textContent = 'Agora troque a posição'; }
 }
 
-function ir(valor, ms = 220) { // leva a alça até um ponto da costura
+function ir(valor, ms = 220, segue = false) { // leva a alça até um ponto da costura; na demonstração, o número segue a alça
   cancelAnimationFrame(demo); const de = u, t0 = performance.now();
   if (parado() || !ms) return porAlca(valor);
-  const passo = t => { const f = Math.min(1, Math.max(0, (t - t0) / ms)); porAlca(de + (valor - de) * f * f * (3 - 2 * f)); if (f < 1) demo = requestAnimationFrame(passo); };
+  const passo = t => { const f = Math.min(1, Math.max(0, (t - t0) / ms)); porAlca(de + (valor - de) * f * f * (3 - 2 * f)); if (segue) seguir(); if (f < 1) demo = requestAnimationFrame(passo); };
   demo = requestAnimationFrame(passo);
+}
+
+function seguir() {
+  const v = dados.saida[posicao], i = Math.min(3, Math.floor(u)); cancelAnimationFrame(contagem);
+  mostrado = Math.round(v[i] + (v[i + 1] - v[i]) * (u - i)); $('#numero').textContent = mostrado;
 }
 
 let espera = [];
 function assumir() { // o primeiro gesto da pessoa encerra a demonstração
-  espera.forEach(clearTimeout); espera = []; cancelAnimationFrame(demo); palco.classList.add('mexeu');
+  const demonstrando = espera.length; espera.forEach(clearTimeout); espera = []; cancelAnimationFrame(demo); palco.classList.add('mexeu');
+  if (demonstrando) mostrar(Math.round(u));
 }
 
 const lugar = e => { const r = bola.getBoundingClientRect(); return ((e.clientX - r.left) / r.width - 0.2243) / 0.5514 * 4; };
@@ -70,8 +76,8 @@ let largura = innerWidth, altura = innerHeight;
 addEventListener('resize', () => { // no celular, a barra do navegador muda só a altura: não redesenha por isso
   if (innerWidth === largura && Math.abs(innerHeight - altura) < 120) return; largura = innerWidth; altura = innerHeight; campo.medir();
 });
-if (!parado()) espera = [setTimeout(() => { ir(1, 700); }, 1300), setTimeout(() => mostrar(1), 1600), setTimeout(() => ir(0, 700), 4100), setTimeout(() => mostrar(0), 4120)];
-addEventListener('scroll', () => { if (espera.length && scrollY > 80) { espera.forEach(clearTimeout); espera = []; } }, { passive: true });
+if (!parado()) espera = [setTimeout(() => ir(1, 700, true), 1300), setTimeout(() => mostrar(1, false), 1600), setTimeout(() => ir(0, 700, true), 4100), setTimeout(() => campo.mudar(dados.saida.RB[0]), 4120), setTimeout(() => mostrar(0), 4820)];
+addEventListener('scroll', () => { if (espera.length && scrollY > 80) { espera.forEach(clearTimeout); espera = []; ir(0, 200); mostrar(0); } }, { passive: true });
 
 criarSinais($('#risco'), $('#raias'), dados.sinais, parado);
 criarDuelo($('#mesa'), $('#veredito'), dados.duelos);

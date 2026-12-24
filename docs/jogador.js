@@ -86,13 +86,15 @@ function cliente(c, passo) {
   c.fillStyle = SOMBRA; c.globalAlpha = 0.6; c.beginPath(); c.moveTo(-0.15, -0.72); c.quadraticCurveTo(-0.05, -0.6, -0.03, -0.4); c.lineTo(-0.13, -0.4); c.closePath(); c.fill(); c.globalAlpha = 1;
   membro(c, 0.02, -0.84, 0.022, -0.82, 0.025, -0.8, 0.075, PELE);
   c.save(); c.translate(0.245, -0.655); c.rotate(-0.28); c.fillStyle = TINTA; c.beginPath(); c.roundRect(-0.035, -0.08, 0.07, 0.135, 0.012); c.fill(); c.fillStyle = '#f7c52d'; c.fillRect(-0.035, -0.066, 0.024, 0.104); c.restore();
-  membro(c, -0.05, -0.7, -0.015, -0.52, 0.2, -0.6, 0.066, PELE); membro(c, -0.055, -0.71, -0.025, -0.55, 0.075, -0.555, 0.1, CREME);
-  c.strokeStyle = SOMBRA; c.lineWidth = 0.014; c.beginPath(); c.moveTo(-0.075, -0.52); c.quadraticCurveTo(-0.01, -0.485, 0.09, -0.505); c.stroke();
+  membro(c, 0, -0.71, 0.045, -0.545, 0.215, -0.625, 0.062, PELE); // antebraço e mão
+  c.fillStyle = PELE; c.beginPath(); c.ellipse(0.225, -0.632, 0.042, 0.034, -0.5, 0, 7); c.fill();
+  membro(c, -0.012, -0.72, -0.002, -0.68, 0.018, -0.625, 0.098, SOMBRA); membro(c, 0, -0.725, 0.006, -0.685, 0.024, -0.63, 0.092, CREME); // manga curta
   c.fillStyle = PELE; c.beginPath(); c.ellipse(0.04, -0.915, 0.075, 0.088, 0.1, 0, 7); c.fill(); c.beginPath(); c.ellipse(0.115, -0.9, 0.018, 0.015, 0.3, 0, 7); c.fill();
   c.fillStyle = TINTA; c.beginPath(); c.moveTo(0.1, -0.965); c.bezierCurveTo(0.09, -1.04, -0.04, -1.04, -0.06, -0.95); c.bezierCurveTo(-0.075, -0.9, -0.05, -0.85, -0.015, -0.85); c.bezierCurveTo(0, -0.9, 0.02, -0.945, 0.1, -0.965); c.fill();
   c.beginPath(); c.arc(0.082, -0.915, 0.008, 0, 7); c.fill();
 }
 export const folhaDoCliente = altura => folha(altura, cliente);
+export const folhaDeFrente = (altura, camisa) => folha(altura, (c, p) => deFrente(c, p, false, camisa));
 
 function folha(altura, desenhar) {
   const lado = Math.ceil(altura * 1.2), passos = [null, ...Array.from({ length: QUADROS }, (_, i) => i / QUADROS)];

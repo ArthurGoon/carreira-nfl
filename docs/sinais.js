@@ -2,8 +2,8 @@
 import { criarFolhas, carimbar, QUADROS } from './jogador.js';
 
 const TEXTOS = {
-  RB: 'Risco 55% maior.',
-  QB: 'Risco 35% menor, com 21 pontos a mais na nota do passe (passer rating).',
+  RB: 'Risco 55% maior que o de um corredor igual que não perdeu esses jogos.',
+  QB: 'Risco 35% menor com nota de passe 106. A média é\u00a085.',
   WR: 'Cerca de metade do risco, com 5 pontos percentuais a mais dos passes do time.',
 };
 const LINHAS = ['RB', 'QB', 'WR'];
@@ -21,7 +21,7 @@ export function criarSinais(caixa, tela, sinais, parado) {
     g.fillStyle = '#17452a'; g.fillRect(0, 0, xDe(-50), H); g.fillStyle = '#7c3218'; g.fillRect(xDe(50), 0, W - xDe(50), H);
     let s = 5; const sorte = () => (s = (s * 16807) % 2147483647) / 2147483647;
     for (let i = 0; i < W * H / 26; i++) { g.fillStyle = sorte() > 0.5 ? 'rgba(255,255,220,.045)' : 'rgba(0,20,5,.09)'; g.fillRect(sorte() * W, sorte() * H, 1.5, 3.5); }
-    const l = g.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, W * 0.62); l.addColorStop(0, 'rgba(0,0,0,0)'); l.addColorStop(1, 'rgba(0,10,4,.5)');
+    const l = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.4, W / 2, H / 2, Math.hypot(W, H) * 0.56); l.addColorStop(0, 'rgba(0,0,0,0)'); l.addColorStop(1, 'rgba(0,10,4,.5)');
     g.fillStyle = l; g.fillRect(0, 0, W, H);
     g.fillStyle = 'rgba(251,240,220,.42)';
     for (let v = -50; v <= 50; v += 10) g.fillRect(xDe(v) - (v ? 1 : 3), 0, v ? 2 : 6, H);

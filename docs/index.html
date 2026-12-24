@@ -30,17 +30,17 @@
       <p class="autor"><a href="https://github.com/ArthurGoon">Arthur Gon</a></p>
       <h1 id="t1">Quem está perto de deixar a NFL?</h1>
       <p class="apoio">Um modelo agrupou jogadores de futebol americano por risco.</p>
+      <div class="posicoes" id="posicoes" role="group" aria-label="Posição dos jogadores">
+        <span id="convite">Troque a posição</span>
+        <button type="button" data-posicao="QB" aria-pressed="false">Lança<small>quarterback</small></button>
+        <button type="button" data-posicao="RB" aria-pressed="true">Corre<small>running back</small></button>
+        <button type="button" data-posicao="WR" aria-pressed="false">Recebe<small>wide receiver</small></button>
+      </div>
     </div>
     <div class="placar" aria-live="polite">
       <div class="conta"><b id="numero">10</b><div><p>em 100 <span id="quem">corredores</span> jogam no máximo mais uma temporada</p>
       <p class="compara" id="compara">É o grupo de menor risco.</p></div></div>
     </div>
-  </div>
-  <div class="posicoes" id="posicoes" role="group" aria-label="Posição dos jogadores">
-    <span id="convite">Troque a posição</span>
-    <button type="button" data-posicao="QB" aria-pressed="false">Lança<small>quarterback</small></button>
-    <button type="button" data-posicao="RB" aria-pressed="true">Corre<small>running back</small></button>
-    <button type="button" data-posicao="WR" aria-pressed="false">Recebe<small>wide receiver</small></button>
   </div>
   <div class="bola" id="bola">
     <img src="bola.webp" alt="" width="2000" height="1000" draggable="false">
@@ -55,14 +55,14 @@
 <section class="sinais" id="sinais" aria-labelledby="t2">
   <div class="fala">
     <h2 id="t2">O sinal de alerta muda com a posição</h2>
-    <p>No meio do campo, um jogador igual, sem o sinal. Cada jarda corrida é 1% de risco, em média.</p>
+    <p>O centro é o risco de um jogador igual, sem o sinal. Para a direita, risco maior. Para a esquerda, menor. Cada jarda vale 1%.</p>
   </div>
   <p class="sentido" aria-hidden="true"><span>← menos risco</span><span>mais risco →</span></p>
   <div class="risco" id="risco">
     <canvas id="raias" aria-hidden="true"></canvas>
-    <button type="button" class="raia direita" data-sinal="RB"><b>Corredor que ficou fora de cinco jogos a mais</b><em>Ver para onde ele corre</em></button>
-    <button type="button" class="raia" data-sinal="QB"><b>Lançador com passe mais eficiente que a média</b><em>Ver para onde ele corre</em></button>
-    <button type="button" class="raia" data-sinal="WR"><b>Recebedor mais procurado pelo time</b><em>Ver para onde ele corre</em></button>
+    <button type="button" class="raia direita" data-sinal="RB"><b>Corredor que ficou fora de mais cinco jogos</b><em>Ver o risco dele</em></button>
+    <button type="button" class="raia" data-sinal="QB"><b>Lançador com passe mais eficiente que a média</b><em>Ver o risco dele</em></button>
+    <button type="button" class="raia" data-sinal="WR"><b>Recebedor mais procurado pelo time</b><em>Ver o risco dele</em></button>
   </div>
 </section>
 
@@ -79,10 +79,11 @@
 
 <section class="fim" id="fim" aria-labelledby="t4">
   <h2 id="t4">Ele acerta mais a ordem do que o prazo</h2>
-  <p class="limite">Em anos, a previsão erra por mais de um em cinco a seis de cada dez casos. O valor está em saber quem olhar primeiro.</p>
+  <p class="limite">De cada dez previsões em anos, cinco ou seis erram por mais de um ano. O valor está em saber quem olhar primeiro.</p>
   <p class="troca" id="troca" aria-live="polite">Qual <span class="costurado" id="sujeito">jogador</span> está perto de <span class="costurado" id="acao">deixar a liga</span>?</p>
+  <p class="ponte">O mesmo tipo de modelo prevê cancelamento de clientes.</p>
   <button type="button" class="botao" id="trocar">Trocar jogador por cliente</button>
-  <p class="ponte" id="ponte">É o mesmo tipo de modelo usado para prever cancelamento de clientes.</p>
+  <canvas class="corredor" id="corredor" aria-hidden="true"></canvas>
   <footer>
     <p><b>Arthur Gon</b>. Trabalho de conclusão em Estatística, UFSCar. Temporadas de 2012 a 2024.</p>
     <p><a href="https://github.com/ArthurGoon/TCC_NFL">Tese, dados e código</a><a href="https://github.com/ArthurGoon/carreira-nfl">Código desta página</a></p>

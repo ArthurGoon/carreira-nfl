@@ -15,7 +15,7 @@ function embaralhar(n, semente) {
 
 export function criarCampo(palco, tela, bola, parado) {
   const c = tela.getContext('2d'), ordem = embaralhar(100, 41);
-  let W, H, k, topo, dpr, folhas, jogadores = [], saem = 0, rodando = 0;
+  let W, H, k, menor = 1, topo, dpr, folhas, jogadores = [], saem = 0, rodando = 0;
   const projetar = (x, z) => [W / 2 + k * FOCO * x / z, topo + k * (HORIZONTE + FOCO * ALTO / z), k * FOCO / z];
 
   function medir() {
@@ -25,7 +25,8 @@ export function criarCampo(palco, tela, bola, parado) {
     palco.style.backgroundSize = `${LARGURA * k}px ${ALTURA * k}px`;
     palco.style.backgroundPosition = `${W / 2 - LARGURA * k / 2}px ${topo}px`;
     tela.width = W * dpr; tela.height = H * dpr;
-    const colunas = estreito ? 10 : 20, linhas = 100 / colunas, perto = estreito ? 48 : 49, longe = 74;
+    const colunas = estreito ? 10 : 20; menor = estreito ? 0.74 : 1;
+    const linhas = 100 / colunas, perto = estreito ? 46.5 : 49, longe = estreito ? 77 : 74;
     const largura = estreito ? Math.min(0.88 * W, 400) / (k * FOCO / perto) : Math.min(0.94 * W, 1500) / (k * FOCO / perto);
     const antes = jogadores;
     jogadores = Array.from({ length: 100 }, (_, i) => {
@@ -49,9 +50,9 @@ export function criarCampo(palco, tela, bola, parado) {
   }
 
   function marca(j, forca) {
-    const [, , e] = projetar(j.x, j.z), r = 0.42;
-    c.globalAlpha = forca; c.strokeStyle = '#f7c52d'; c.lineWidth = Math.max(2, e * 0.13); c.lineCap = 'round'; c.beginPath();
-    for (const s of [1, -1]) { const a = projetar(j.x - r, j.z - s * r * 3.4), b = projetar(j.x + r, j.z + s * r * 3.4); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); }
+    const [sx, sy, e] = projetar(j.x, j.z), l = e * 0.44 * menor, a = l / 1.6;
+    c.globalAlpha = forca * (j.z > 60 ? 0.78 : 1); c.strokeStyle = '#f7c52d'; c.lineWidth = Math.max(2, e * 0.13 * menor); c.lineCap = 'round'; c.beginPath();
+    for (const s of [1, -1]) { c.moveTo(sx - l, sy - s * a); c.lineTo(sx + l, sy + s * a); }
     c.stroke(); c.globalAlpha = 1;
   }
 
@@ -60,18 +61,18 @@ export function criarCampo(palco, tela, bola, parado) {
     let vivos = false; const fila = [];
     for (const j of jogadores) {
       const { f, andando } = situacao(j, agora); vivos ||= andando || agora < j.t0;
-      if (f > 0) marca(j, Math.min(1, f * 4));
+      if (f > 0) marca(j, Math.min(1, Math.max(0, f - 0.08) * 6));
       if (f < 1) { const z = j.z + (TUNEL - j.z) * f, x = j.x * (1 - f); fila.push([z, x, f, andando, j]); }
     }
     fila.sort((a, b) => b[0] - a[0]);
     c.fillStyle = 'rgba(4,14,7,.5)'; c.beginPath();
-    for (const [z, x] of fila) { const [sx, sy, e] = projetar(x, z); c.moveTo(sx + e * 0.62, sy); c.ellipse(sx + e * 0.12, sy, e * 0.5, e * 0.13, 0, 0, 7); }
+    for (const [z, x] of fila) { const [sx, sy, e] = projetar(x, z); c.moveTo(sx + e * 0.62 * menor, sy); c.ellipse(sx + e * 0.12 * menor, sy, e * 0.5 * menor, e * 0.13 * menor, 0, 0, 7); }
     c.fill();
     for (const [z, x, f, andando, j] of fila) {
       const [sx, sy, e] = projetar(x, z), sai = j.fora > j.de;
       const quadro = andando ? Math.floor(agora / 48 + j.vez) % QUADROS : null;
       if (f > 0.86) c.globalAlpha = (1 - f) / 0.14;
-      carimbar(c, (andando && sai ? folhas.costas : folhas.frente)[j.vez % folhas.frente.length], quadro, sx, sy, e * JOGADOR);
+      carimbar(c, (andando && sai ? folhas.costas : folhas.frente)[z > 58 ? 0 : 1 + j.vez % (folhas.frente.length - 1)], quadro, sx, sy, e * JOGADOR * menor);
       c.globalAlpha = 1;
     }
     return vivos;

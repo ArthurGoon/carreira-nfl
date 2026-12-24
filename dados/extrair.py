@@ -24,7 +24,7 @@ def copiar(tese: Path):
     q = pd.read_csv(leitura / "landmark_quintis.csv")
     q[q.w == 1].to_csv(AQUI / "saida_por_grupo.csv", index=False)
     dp = pd.read_csv(leitura / "dp_covariaveis.csv")
-    dp = dp[dp.em_cox_final][["posicao", "covariavel", "dp_cru", "cox_HR_por_DP", "cox_HR_por_unidade"]]
+    dp = dp[dp.em_cox_final][["posicao", "covariavel", "media_crua", "dp_cru", "cox_HR_por_DP", "cox_HR_por_unidade"]]
     hr = pd.concat(pd.read_csv(tese / f"Inferência/Modelagem de COX/resultados/cox_hr_{p}.csv").assign(posicao=p)
                    for p in PRINCIPAL)
     hr = hr.rename(columns={"covariate": "covariavel"})

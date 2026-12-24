@@ -1,7 +1,8 @@
 // Desenha o jogador: parado de frente, correndo de costas (sai), de frente (volta) e de lado.
 // Os quadros são desenhados uma vez e depois só copiados, para o campo inteiro andar a 60 quadros por segundo.
 const CREME = '#f6ead0', SOMBRA = '#cbb48c', COURO = '#8f3d1f', FUNDO = '#54200f', PELE = '#7d4d32', TINTA = '#2a120a';
-const NUMEROS = ['20', '33', '7', '44', '28', '15'];
+// o primeiro não tem número: vai nas fileiras do fundo, onde ele não se lê
+const NUMEROS = ['', '20', '33', '7', '44', '28', '15'];
 export const QUADROS = 8;
 
 function membro(c, x0, y0, x1, y1, x2, y2, largura, cor) {

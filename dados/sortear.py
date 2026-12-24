@@ -2,7 +2,10 @@
 
 Os pares têm a mesma posição e a mesma temporada, e só um deles sai primeiro.
 O sorteio é refeito até o modelo acertar 7 dos 10, a taxa dele em todos os
-pares, e até incluir Philip Rivers em 2019, o erro discutido na tese.
+pares. O quarto lançador é sempre Philip Rivers em 2019, o erro discutido na tese.
+
+Quem deixa a liga em cada par sai de CONFERIDOS: a última temporada foi checada
+fora da base, que às vezes perde o último ano de reservas com um ou dois jogos.
 """
 
 import json
@@ -13,10 +16,19 @@ import pandas as pd
 
 AQUI = Path(__file__).resolve().parent
 QUANTOS = {"QB": 4, "RB": 3, "WR": 3}
+CONFERIDOS = {
+    "Drew Brees", "Ben Roethlisberger", "Eli Manning", "Ryan Fitzpatrick", "Matt Ryan", "Cam Newton", "Nick Foles",
+    "Chad Henne", "Matt Schaub", "Blake Bortles", "Mike Glennon", "Philip Rivers",
+    "Frank Gore", "Adrian Peterson", "Mark Ingram", "Todd Gurley", "David Johnson", "Devonta Freeman", "Carlos Hyde",
+    "Latavius Murray", "Dion Lewis", "Jonathan Stewart", "Peyton Barber", "Sony Michel",
+    "Larry Fitzgerald", "Julian Edelman", "Emmanuel Sanders", "Danny Amendola", "Jordy Nelson", "Golden Tate",
+    "Julio Jones", "Randall Cobb", "Jarvis Landry", "T.Y. Hilton", "Ted Ginn", "Justin Hardy",
+}
 # mortes, processos e casos de saúde não viram jogo
 FORA = {"Dwayne Haskins", "Henry Ruggs", "Antonio Brown", "Demaryius Thomas", "Alex Smith", "Taysom Hill",
         "Kareem Hunt", "Joe Mixon", "Deshaun Watson", "Tyreek Hill", "Robert Foster", "Ryan Shazier", "Josh Gordon",
-        "Calvin Ridley", "Damar Hamlin", "Vincent Jackson", "Marion Barber", "Ray Rice", "Andrew Luck", "Doug Baldwin"}
+        "Calvin Ridley", "Damar Hamlin", "Andrew Luck", "Doug Baldwin", "Jameis Winston", "Cody Latimer",
+        "Rashee Rice", "Zay Jones", "Alvin Kamara", "Jordan Addison"}
 
 
 def sortear(pr, rng):
@@ -30,7 +42,7 @@ def sortear(pr, rng):
                 a, b = g[g.jogador == "Philip Rivers"].iloc[0], g.iloc[rng.integers(len(g))]
             if a.tempo > b.tempo:
                 a, b = b, a
-            comparavel = a.saiu and (b.tempo > a.tempo or not b.saiu)
+            comparavel = a.jogador in CONFERIDOS and a.saiu and (not b.saiu or b.jogador in CONFERIDOS) and b.tempo > a.tempo
             diferentes = abs(a.age - b.age) >= 2 and abs(a.games_missed - b.games_missed) >= 2
             if not comparavel or not diferentes or a.jogador in usados or b.jogador in usados:
                 continue

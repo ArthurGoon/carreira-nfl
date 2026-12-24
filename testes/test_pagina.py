@@ -43,7 +43,7 @@ def test_saida_vem_da_contagem_de_jogadores():
 def test_efeitos_dos_sinais():
     assert DADOS["sinais"]["RB"] == 55 and DADOS["sinais"]["QB"] == -35
     assert abs(DADOS["sinais"]["WR"] + 50) <= 2  # a tese lê como "cerca de metade do risco"
-    for trecho in ("55% maior", "35% menor", "Cerca de metade", "106", "5 pontos percentuais"):
+    for trecho in ("55% maior", "35% menor", "cerca de metade", "106", "25% dos passes do time em vez de 20%"):
         assert trecho in SINAIS
 
     s = pd.read_csv(RAIZ / "dados/sinais.csv").set_index(["posicao", "covariavel"]).loc[("QB", "passer_rating")]

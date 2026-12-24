@@ -1,0 +1,282 @@
+{
+ "saida": {
+  "QB": [
+   0,
+   17,
+   18,
+   33,
+   52
+  ],
+  "RB": [
+   10,
+   29,
+   41,
+   62,
+   75
+  ],
+  "WR": [
+   7,
+   22,
+   37,
+   58,
+   74
+  ]
+ },
+ "sinais": {
+  "RB": 55,
+  "QB": -35,
+  "WR": -51
+ },
+ "c": {
+  "QB": 0.709,
+  "RB": 0.704,
+  "WR": 0.704
+ },
+ "erra_mais_de_um_ano": {
+  "QB": 48.0,
+  "RB": 59.5,
+  "WR": 59.7
+ },
+ "duelos": [
+  {
+   "temporada": 2020,
+   "posicao": "RB",
+   "par": [
+    {
+     "nome": "J.K. Dobbins",
+     "idade": 21,
+     "anos": 1,
+     "fora": 4,
+     "campo": 49,
+     "ultima": null,
+     "risco": 0.6573
+    },
+    {
+     "nome": "Artavis Pierce",
+     "idade": 24,
+     "anos": 1,
+     "fora": 13,
+     "campo": 5,
+     "ultima": 2020,
+     "risco": 1.116
+    }
+   ]
+  },
+  {
+   "temporada": 2019,
+   "posicao": "WR",
+   "par": [
+    {
+     "nome": "Olamide Zaccheaus",
+     "idade": 22,
+     "anos": 1,
+     "fora": 13,
+     "campo": 17,
+     "ultima": null,
+     "risco": 0.8315
+    },
+    {
+     "nome": "Cody Latimer",
+     "idade": 26,
+     "anos": 6,
+     "fora": 3,
+     "campo": 39,
+     "ultima": 2019,
+     "risco": 1.222
+    }
+   ]
+  },
+  {
+   "temporada": 2019,
+   "posicao": "QB",
+   "par": [
+    {
+     "nome": "Mitchell Trubisky",
+     "idade": 25,
+     "anos": 3,
+     "fora": 4,
+     "campo": 92,
+     "ultima": null,
+     "risco": 2.068
+    },
+    {
+     "nome": "Philip Rivers",
+     "idade": 37,
+     "anos": 16,
+     "fora": 0,
+     "campo": 98,
+     "ultima": 2020,
+     "risco": 1.175
+    }
+   ]
+  },
+  {
+   "temporada": 2021,
+   "posicao": "QB",
+   "par": [
+    {
+     "nome": "Mike Glennon",
+     "idade": 31,
+     "anos": 9,
+     "fora": 11,
+     "campo": 79,
+     "ultima": 2021,
+     "risco": 8.906
+    },
+    {
+     "nome": "Josh Johnson",
+     "idade": 35,
+     "anos": 14,
+     "fora": 15,
+     "campo": 82,
+     "ultima": null,
+     "risco": 8.596
+    }
+   ]
+  },
+  {
+   "temporada": 2019,
+   "posicao": "QB",
+   "par": [
+    {
+     "nome": "Blake Bortles",
+     "idade": 27,
+     "anos": 6,
+     "fora": 14,
+     "campo": 4,
+     "ultima": 2019,
+     "risco": 7.19
+    },
+    {
+     "nome": "Josh Allen",
+     "idade": 23,
+     "anos": 2,
+     "fora": 0,
+     "campo": 93,
+     "ultima": null,
+     "risco": 3.96
+    }
+   ]
+  },
+  {
+   "temporada": 2018,
+   "posicao": "WR",
+   "par": [
+    {
+     "nome": "Trey Quinn",
+     "idade": 22,
+     "anos": 1,
+     "fora": 15,
+     "campo": 73,
+     "ultima": 2019,
+     "risco": 1.267
+    },
+    {
+     "nome": "Tyrell Williams",
+     "idade": 26,
+     "anos": 4,
+     "fora": 1,
+     "campo": 81,
+     "ultima": 2021,
+     "risco": 0.5502
+    }
+   ]
+  },
+  {
+   "temporada": 2020,
+   "posicao": "RB",
+   "par": [
+    {
+     "nome": "Phillip Lindsay",
+     "idade": 26,
+     "anos": 3,
+     "fora": 5,
+     "campo": 38,
+     "ultima": 2021,
+     "risco": 0.7454
+    },
+    {
+     "nome": "Alexander Mattison",
+     "idade": 22,
+     "anos": 2,
+     "fora": 3,
+     "campo": 27,
+     "ultima": null,
+     "risco": 0.9543
+    }
+   ]
+  },
+  {
+   "temporada": 2021,
+   "posicao": "QB",
+   "par": [
+    {
+     "nome": "Andy Dalton",
+     "idade": 33,
+     "anos": 11,
+     "fora": 9,
+     "campo": 75,
+     "ultima": null,
+     "risco": 6.264
+    },
+    {
+     "nome": "Sam Ehlinger",
+     "idade": 22,
+     "anos": 1,
+     "fora": 14,
+     "campo": 9,
+     "ultima": 2022,
+     "risco": 8.047
+    }
+   ]
+  },
+  {
+   "temporada": 2021,
+   "posicao": "WR",
+   "par": [
+    {
+     "nome": "Tre'Quan Smith",
+     "idade": 25,
+     "anos": 4,
+     "fora": 9,
+     "campo": 78,
+     "ultima": 2022,
+     "risco": 0.9119
+    },
+    {
+     "nome": "Marvin Jones",
+     "idade": 31,
+     "anos": 10,
+     "fora": 0,
+     "campo": 90,
+     "ultima": 2023,
+     "risco": 0.981
+    }
+   ]
+  },
+  {
+   "temporada": 2021,
+   "posicao": "RB",
+   "par": [
+    {
+     "nome": "Jermar Jefferson",
+     "idade": 21,
+     "anos": 1,
+     "fora": 14,
+     "campo": 8,
+     "ultima": 2021,
+     "risco": 1.259
+    },
+    {
+     "nome": "Austin Ekeler",
+     "idade": 26,
+     "anos": 5,
+     "fora": 3,
+     "campo": 63,
+     "ultima": null,
+     "risco": 0.5618
+    }
+   ]
+  }
+ ]
+}

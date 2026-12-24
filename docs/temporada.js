@@ -23,7 +23,7 @@ export function criarRegua(m, largas = 15) {
   r.vista = topo => m.deCima({ s: m.estreito ? m.W / 39 : m.W / 116, topo });
   r.pintar = (c, forca, zNumeros, zMeio, altura, esquerda = true) => {
     c.save(); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = GIZ;
-    const [, , e] = m.projetar(0, zNumeros), corpo = prende(e * 3.1, 25, 46);
+    const [, , e] = m.projetar(0, zNumeros), corpo = prende(e * 3.1, m.baixo ? 19 : 25, 46);
     for (const [v, texto] of [[-2, '¼'], [-1, '½'], [0, '1'], [1, '2'], [2, '4'], [3, '8']]) {
       const [x, y] = m.projetar(v * r.jardas(), zNumeros); c.globalAlpha = forca * 0.8; c.font = `700 ${corpo}px Bonum, serif`; const t = m.estreito ? texto : texto + '×'; c.strokeStyle = '#2b6137'; c.lineWidth = corpo * 0.42; c.lineJoin = 'round'; c.globalAlpha = forca; c.strokeText(t, x, y); c.fillText(t, x, y);
     }
@@ -65,9 +65,9 @@ export function criarTemporada(m, no, cox, perfis, parado, aoTrocar) {
   function medir() {
     const cima = $('.cabeca').offsetHeight + (m.estreito ? 8 : 14); vista = regua.vista(cima);
     const alto = 50 * vista.s, fundo = Math.min(cima + alto, m.H - $('.rodape').offsetHeight - 6);
-    const tira = m.estreito ? 34 : 48, pista = prende((fundo - cima) * 0.26, 96, 180);
+    const tira = m.estreito ? 34 : m.baixo ? 32 : 48, pista = prende((fundo - cima) * 0.26, m.baixo ? 62 : 96, 180);
     zNumeros = m.zEm(vista, cima + tira * 0.62); const passo = (fundo - cima - tira - pista) / 4;
-    medir.y = i => cima + tira + passo * (i + 0.5) * (4 / linhas.length) + (m.estreito ? 14 : 4); medir.pista = fundo - 14; altoJogador = pista - 30;
+    medir.y = i => cima + tira + passo * (i + 0.5) * (4 / linhas.length) + (m.estreito ? 14 : 4); medir.pista = fundo - 14; altoJogador = pista - (m.baixo ? 22 : 30);
     zPista = m.zEm(vista, medir.pista); zMeio = m.zEm(vista, (cima + fundo) / 2); folhas = criarFolhas(Math.ceil(altoJogador * m.dpr)); medir.fundo = fundo; medir.altura = fundo - cima;
     arrumar();
   }
@@ -148,18 +148,18 @@ export function criarTemporada(m, no, cox, perfis, parado, aoTrocar) {
       const [x0, y] = m.projetar(0, l.z), [xa] = m.projetar(regua.x(l.a), l.z), [xb] = m.projetar(regua.x(l.b), l.z), [x1] = m.projetar(regua.x(l.w), l.z);
       c.globalAlpha = forca * 0.75; c.strokeStyle = GIZ; c.lineWidth = 3; c.lineCap = 'butt'; c.setLineDash(l.s.firme ? [] : [7, 8]); c.beginPath(); c.moveTo(xa, y); c.lineTo(xb, y); c.stroke(); c.setLineDash([]);
       c.beginPath(); for (const x of [xa, xb]) { c.moveTo(x, y - 9); c.lineTo(x, y + 9); } c.stroke();
-      c.globalAlpha = forca * 0.9; c.fillStyle = GIZ; c.font = `400 ${m.estreito ? 14 : 18}px Heros, sans-serif`; c.textBaseline = 'middle';
+      c.globalAlpha = forca * 0.9; c.fillStyle = GIZ; c.font = `400 ${m.miudo ? 14 : 18}px Heros, sans-serif`; c.textBaseline = 'middle';
       for (const [x, v, lado] of [[xa, l.s.de, -1], [xb, l.s.ate, 1]]) { if (Math.abs(x + lado * 20 - x1) < 48) continue; const t = ponta(l.s, v), cabe = Math.abs(x + lado * (12 + c.measureText(t).width) - m.W / 2) < beira; const larga = c.measureText(t).width, tx = (lado < 0) === cabe ? x - 8 - larga : x + 8; if (!m.estreito && tx + larga > l.falaDe - 4 && tx < l.falaDe + l.largo + 4) continue; c.textAlign = (lado < 0) === cabe ? 'right' : 'left'; c.fillText(t, x + (cabe ? lado * 8 : -lado * 4), cabe ? y : y + 16); } // até onde dá para arrastar
       seta(c, l, y, x0, x1, forca); c.globalAlpha = forca; c.fillStyle = GIZ; c.beginPath(); c.arc(x0, y, 6, 0, 7); c.fill();
     }
     if (perfil && emCena(pos, 1)) { // o outro jogador fica no lugar dele, para comparar
       const q = riscoDe(outro()), [x, y] = m.projetar(regua.x(prende(Math.log(q), -LIMITE, LIMITE)), zPista), texto = `${PERFIL[p][outro()][1]} ${vezes(q)}×`;
-      c.globalAlpha = 0.5; carimbar(c, folhas.frente[1], null, prende(x, 40, m.W - 40), y, altoJogador * 0.86); c.globalAlpha = 1; c.font = `700 ${m.estreito ? 16 : 20}px Heros, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+      c.globalAlpha = 0.5; carimbar(c, folhas.frente[1], null, prende(x, 40, m.W - 40), y, altoJogador * 0.86); c.globalAlpha = 1; c.font = `700 ${m.estreito ? 16 : m.baixo ? 14 : 20}px Heros, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
       const L = c.measureText(texto).width, folga = m.estreito ? 14 : m.projetar(-52, zPista)[0] + 9, tx = prende(x, L / 2 + folga, m.W - L / 2 - folga), ty = y - altoJogador * 0.86 - 10; c.fillStyle = 'rgba(13,38,21,.82)'; c.fillRect(tx - L / 2 - 7, ty - 19, L + 14, 26); c.fillStyle = GIZ; c.fillText(texto, tx, ty);
     }
     const mexidos = linhas.filter(l => Math.abs(l.w) >= 0.02);
     if (!m.estreito && mexidos.length > 1 && emCena(pos, 1)) { // a conta, do outro lado do meio de campo
-      const [x, y] = m.projetar(0, zPista), lado = cox.risco(p, estado) > 1 ? -1 : 1; c.globalAlpha = 1; c.textAlign = lado < 0 ? 'right' : 'left'; c.textBaseline = 'middle'; c.fillStyle = GIZ; c.font = '700 21px Heros, sans-serif'; c.shadowColor = 'rgba(4,20,9,.9)'; c.shadowBlur = 6;
+      const [x, y] = m.projetar(0, zPista), lado = cox.risco(p, estado) > 1 ? -1 : 1; c.globalAlpha = 1; c.textAlign = lado < 0 ? 'right' : 'left'; c.textBaseline = 'middle'; c.fillStyle = GIZ; c.font = `700 ${m.baixo ? 15 : 21}px Heros, sans-serif`; c.shadowColor = 'rgba(4,20,9,.9)'; c.shadowBlur = 6;
       c.fillText(`${mexidos.map(l => fator(l.w)).join(' × ')} ≈ ${vezes(cox.risco(p, estado))}`, x + lado * 20, y + 4); c.shadowBlur = 0;
     }
     // o jogador vai para onde os pesos juntos mandam

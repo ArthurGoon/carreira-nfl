@@ -34,8 +34,8 @@ export function criarDuelo(m, no, duelos, parado) {
 
   function medir() {
     const cima = $('.cabeca').offsetHeight + (m.estreito ? 8 : 14); vista = regua.vista(cima); vista.sx = m.W * (m.estreito ? 0.42 : 0.57);
-    const fundo = Math.min(cima + 50 * vista.s, m.H - $('.rodape').offsetHeight - 4), tira = m.estreito ? 30 : 44, cada = (fundo - cima - tira) / 2;
-    zNumeros = m.zEm(vista, cima + tira * 0.6); zMeio = m.zEm(vista, (cima + fundo) / 2); medir.altura = fundo - cima; alto = prende(Math.min(cada * (m.estreito ? 0.36 : 0.42), cada - 138), 44, 118); grande = prende((cada - (m.estreito ? 40 : 0)) * 0.84, 60, 230);
+    const fundo = Math.min(cima + 50 * vista.s, m.H - $('.rodape').offsetHeight - 4), tira = m.estreito ? 30 : m.baixo ? 30 : 44, cada = (fundo - cima - tira) / 2;
+    zNumeros = m.zEm(vista, cima + tira * 0.6); zMeio = m.zEm(vista, (cima + fundo) / 2); medir.altura = fundo - cima; alto = prende(Math.min(cada * (m.estreito ? 0.36 : 0.42), cada - 138), m.baixo ? 32 : 44, 118); grande = prende((cada - (m.estreito ? 40 : 0)) * 0.84, 60, 230);
     folhas = [criarFolhas(Math.ceil(grande * m.dpr)), criarVisitante(Math.ceil(grande * m.dpr))];
     faixas = [0, 1].map(k => { const topo = cima + tira + cada * k, chao = topo + cada - 12, cabeca = m.estreito ? 44 : 4; return { topo, chao, z: m.zEm(vista, chao), linha: n => {
       const q = SINAIS[duelos[resposta ? resposta.i : i].posicao].length; if (resposta) return topo + cabeca + (cada - alto - 26 - cabeca) * (n + 0.5) / q;

@@ -118,6 +118,6 @@ document.querySelectorAll('.placar').forEach(no => avisar.observe(no, { childLis
  addEventListener('scroll', rolar, { passive: true });
 let largura = innerWidth, altura = innerHeight;
 addEventListener('resize', () => { // no celular, a barra do navegador muda só a altura: não redesenha por isso
-  if (innerWidth === largura && Math.abs(innerHeight - altura) < 120) return; largura = innerWidth; altura = innerHeight; mundo.medir(); rolar();
+  if (innerWidth === largura && Math.abs(innerHeight - altura) < 120 && mundo.mesmaForma()) return; largura = innerWidth; altura = innerHeight; mundo.medir(); rolar();
 });
 if (!parado() && scrollY < 80) espera = [setTimeout(() => levar(1, 700, true), 1300), setTimeout(() => mostrar(1, false), 1600), setTimeout(() => levar(0, 700, true), 4100), setTimeout(() => risco.mudar(dados.saida.RB[0]), 4120), setTimeout(() => mostrar(0), 4820)];

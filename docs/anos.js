@@ -14,15 +14,15 @@ export function criarAnos(m, no, anos, parado) {
   const media = a => { const q = anos[a - 1]; return { valor: q.soma / (q.ano - 1), faixa: q.faixa / (q.ano - 1) }; };
 
   function medir() {
-    const s = m.estreito ? m.W / 50 : m.W / 100, chaoTela = m.H - $('.rodape').offsetHeight - 4; cima = Math.max($('.cabeca').offsetHeight + (m.estreito ? 10 : 14), chaoTela - 50 * s); vista = m.deCima({ s, topo: cima });
-    const fundo = Math.min(cima + 50 * s, chaoTela); alto = m.estreito ? 74 : prende((fundo - cima) * 0.2, 84, 128);
-    base = fundo - (m.estreito ? 70 : 78); chao = base - alto - (m.estreito ? 40 : 54); escala = (chao - cima - 10) / 19.5; zBase = m.zEm(vista, base); folhas = criarFolhas(Math.ceil(alto * m.dpr)); escrever();
+    const s = m.estreito ? m.W / 50 : m.W / 100, chaoTela = m.H - $('.rodape').offsetHeight - 4; cima = Math.max($('.cabeca').offsetHeight + (m.miudo ? 10 : 14), chaoTela - 50 * s); vista = m.deCima({ s, topo: cima });
+    const fundo = Math.min(cima + 50 * s, chaoTela); alto = m.estreito ? 74 : prende((fundo - cima) * 0.2, m.baixo ? 50 : 84, 128);
+    base = fundo - (m.estreito ? 70 : m.baixo ? 50 : 78); chao = base - alto - (m.estreito ? 40 : m.baixo ? 34 : 54); escala = (chao - cima - 10) / 19.5; zBase = m.zEm(vista, base); folhas = criarFolhas(Math.ceil(alto * m.dpr)); escrever();
   }
   const naTela = a => vista.sx + (a - 5) * passo() * vista.s * ((vista.h * Math.sin(vista.incl) + (52.5 - vista.cz) * Math.cos(vista.incl)) / (vista.h * Math.sin(vista.incl) + (zBase - vista.cz) * Math.cos(vista.incl)));
 
   function escrever() { // tudo o que se lê acompanha o jogador, não o destino dele
     const ano = prende(Math.round(aqui), PRIMEIRO, ultimo), x = naTela(aqui); punho.style.transform = `translate(${x}px, ${base + 8}px)`;
-    const meia = fala.offsetWidth / 2 + 8; fala.style.transform = `translate(${prende(x, meia, m.W - meia)}px, ${base + 35}px) translateX(-50%)`;
+    const meia = fala.offsetWidth / 2 + 8; fala.style.transform = `translate(${prende(x, meia, m.W - meia)}px, ${base + (m.baixo ? 26 : 35)}px) translateX(-50%)`;
     punho.setAttribute('aria-valuenow', ano); punho.setAttribute('aria-valuetext', `${ano}º ano: mais ${Math.round(degrau(ano))} saídas em cada 100`);
     fala.textContent = `${ano}º ano de carreira`; $('.vezes').textContent = `+${Math.round(degrau(ano))}`;
     $('.frase').textContent = `saídas a mais em 100 corredores, no ${ano}º\u00a0ano`; const q = media(ano);
@@ -49,13 +49,13 @@ export function criarAnos(m, no, anos, parado) {
       const a = Math.min(ultimo - 1, Math.floor(ate)), t = prende(ate - a), [p, q] = [media(a), media(a + 1)], v = p.valor + (q.valor - p.valor) * t, f = p.faixa + (q.faixa - p.faixa) * t;
       c.globalAlpha = forca; c.fillStyle = 'rgba(178,236,120,.2)'; c.fillRect(x1, yDe(v + f), x9 - x1, 2 * f * escala);
       c.strokeStyle = GIZ; c.lineWidth = 3; c.setLineDash([14, 9]); c.beginPath(); c.moveTo(x1, yDe(v)); c.lineTo(x9, yDe(v)); c.stroke(); c.setLineDash([]);
-      c.fillStyle = GIZ; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; const lx = x1 + (m.estreito ? 4 : 10);
-      c.font = `700 ${m.estreito ? 14 : 20}px Heros, sans-serif`; c.fillText('média', lx, yDe(v) - 8); c.font = `400 ${m.estreito ? 13.5 : 18}px Heros, sans-serif`; for (const [i, t] of (m.estreito ? ['margem'] : ['margem', 'de erro']).entries()) c.fillText(t, lx, yDe(v) + (m.estreito ? 18 : 24) + i * 20);
+      c.fillStyle = GIZ; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; const lx = x1 + (m.miudo ? 4 : 10);
+      c.font = `700 ${m.miudo ? 14 : 20}px Heros, sans-serif`; c.fillText('média', lx, yDe(v) - 8); c.font = `400 ${m.miudo ? 13.5 : 18}px Heros, sans-serif`; for (const [i, t] of (m.miudo ? ['margem'] : ['margem', 'de erro']).entries()) c.fillText(t, lx, yDe(v) + (m.miudo ? 18 : 24) + i * 20);
     }
     // os anos no chão
     c.globalAlpha = forca; c.strokeStyle = GIZ; c.lineWidth = 5; c.beginPath(); c.moveTo(x1, chao + 3); c.lineTo(x9, chao + 3); c.stroke();
-    const corpo = m.estreito ? 17 : 24; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = GIZ;
-    for (const { ano: a } of anos.slice(1)) { c.fillStyle = a === Math.round(aqui) ? AMARELO : GIZ; c.globalAlpha = forca * (a < ate + 0.5 ? 1 : 0.6); c.font = `700 ${corpo}px Bonum, serif`; c.fillText(`${a}º`, xDe(a), chao + (m.estreito ? 21 : 28)); }
+    const corpo = m.miudo ? 17 : 24; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = GIZ;
+    for (const { ano: a } of anos.slice(1)) { c.fillStyle = a === Math.round(aqui) ? AMARELO : GIZ; c.globalAlpha = forca * (a < ate + 0.5 ? 1 : 0.6); c.font = `700 ${corpo}px Bonum, serif`; c.fillText(`${a}º`, xDe(a), chao + (m.miudo ? 21 : 28)); }
     // um X por saída, em fileiras de dois, sempre a partir do mesmo chão
     const deita = Math.sin(vista.incl), fileira = escala * 2, lado = Math.min(fileira, L * 0.42), r = lado * 0.34; c.lineCap = 'round';
     for (const { ano: a } of anos.slice(1)) {
@@ -65,7 +65,7 @@ export function criarAnos(m, no, anos, parado) {
         c.globalAlpha = forca * g; c.beginPath(); for (const s of [1, -1]) { c.moveTo(px - q, py - s * q * deita); c.lineTo(px + q, py + s * q * deita); }
         c.strokeStyle = 'rgba(6,26,12,.6)'; c.lineWidth = r * 0.62 + 3; c.stroke(); c.strokeStyle = forte ? AMARELO : '#d9a21f'; c.lineWidth = r * 0.62; c.stroke();
       }
-      if (f >= n - 0.01) { c.globalAlpha = forca; c.fillStyle = forte ? AMARELO : GIZ; c.font = `700 ${m.estreito ? 16 : 23}px Bonum, serif`; c.strokeStyle = '#2b6137'; c.lineWidth = 9; c.lineJoin = 'round'; c.strokeText(`+${n}`, x, chao - fileira * Math.ceil(n / 2) - (m.estreito ? 10 : 14)); c.fillText(`+${n}`, x, chao - fileira * Math.ceil(n / 2) - (m.estreito ? 10 : 14)); }
+      if (f >= n - 0.01) { c.globalAlpha = forca; c.fillStyle = forte ? AMARELO : GIZ; c.font = `700 ${m.miudo ? 16 : 23}px Bonum, serif`; c.strokeStyle = '#2b6137'; c.lineWidth = 9; c.lineJoin = 'round'; c.strokeText(`+${n}`, x, chao - fileira * Math.ceil(n / 2) - (m.miudo ? 10 : 14)); c.fillText(`+${n}`, x, chao - fileira * Math.ceil(n / 2) - (m.miudo ? 10 : 14)); }
     }
     c.lineCap = 'butt'; const x = xDe(aqui), y = base; c.globalAlpha = forca;
     if (emCena(pos, 2)) { c.save(); c.fillStyle = 'rgba(4,20,9,.5)'; c.beginPath(); c.ellipse(x, y, alto * 0.28, alto * 0.06, 0, 0, 7); c.fill(); c.restore(); }

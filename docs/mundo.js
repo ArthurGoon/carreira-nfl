@@ -8,14 +8,16 @@ export const entre = (a, b, t) => a + (b - a) * t;
 export const prende = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 export const suave = (a, b, t) => { const f = prende((t - a) / (b - a)); return f * f * (3 - 2 * f); };
 
-const PEQUENA = matchMedia('(max-width: 759px), (max-width: 1000px) and (orientation: portrait)'); // o mesmo corte do CSS
+// os mesmos cortes do CSS: celular em pé, e janela deitada e baixa (zoom de 200% num notebook)
+const PEQUENA = matchMedia('(max-width: 639.9px), (max-width: 759px) and (max-aspect-ratio: 13/10), (max-width: 1000px) and (orientation: portrait)');
+const BAIXA = matchMedia('(min-width: 640px) and (max-height: 520px) and (min-aspect-ratio: 13/10)');
 
 export function criarMundo(palco, { chao, estadio, grama, tela }) {
-  const c = tela.getContext('2d'), m = { c, W: 0, H: 0, k: 1, topo: 0, estreito: PEQUENA.matches, cam: null };
+  const c = tela.getContext('2d'), m = { c, W: 0, H: 0, k: 1, topo: 0, estreito: PEQUENA.matches, baixo: BAIXA.matches, cam: null };
   let dpr = 1, vistas = [], sujo = true, rodando = 0; const cenas = [];
 
   function medir() {
-    const W = m.W = palco.clientWidth, H = m.H = palco.clientHeight; m.estreito = PEQUENA.matches; dpr = Math.min(2, devicePixelRatio || 1);
+    const W = m.W = palco.clientWidth, H = m.H = palco.clientHeight; m.estreito = PEQUENA.matches; m.baixo = BAIXA.matches; m.miudo = m.estreito || m.baixo; dpr = Math.min(2, devicePixelRatio || 1);
     const beira = Math.round(H * (m.estreito ? 0.475 : 0.5));
     const k = m.k = Math.max(W / LARGURA, (H - beira) / (ALTURA - BEIRA), beira / BEIRA); m.topo = beira - BEIRA * k; m.beira = beira;
     tela.width = W * dpr; tela.height = H * dpr; m.dpr = dpr;
@@ -73,5 +75,6 @@ export function criarMundo(palco, { chao, estadio, grama, tela }) {
   }
   m.entrar = cena => { cenas.push(cena); };
   m.medir = medir;
+  m.mesmaForma = () => m.estreito === PEQUENA.matches && m.baixo === BAIXA.matches;
   return m;
 }

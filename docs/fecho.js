@@ -15,8 +15,8 @@ export function criarFecho(m, no, parado) {
   const xDe = v => v - 50;
   function medir() {
     const s = m.estreito ? m.W * 0.82 / 50 : m.W * 0.76 / 50, chaoTela = m.H - $('.rodape').offsetHeight - 18, cima = Math.max($('.cabeca').offsetHeight + (m.estreito ? 12 : 16), chaoTela - 50 * s); vista = m.deCima({ s, topo: cima }); vista.sx = m.W * (m.estreito ? 0.09 : 0.1);
-    const fundo = Math.min(cima + 50 * s, chaoTela), tira = m.estreito ? 30 : 56, cada = (fundo - cima - tira) / 3; zN = m.zEm(vista, cima + tira * 0.6);
-    alto = prende(cada * 0.8, 58, 140); folhas = criarFolhas(Math.ceil(alto * m.dpr)); linhas = CORRIDAS.map((_, i) => m.zEm(vista, cima + tira + cada * (i + 1) - 10));
+    const fundo = Math.min(cima + 50 * s, chaoTela), tira = m.miudo ? 30 : 56, cada = (fundo - cima - tira) / 3; zN = m.zEm(vista, cima + tira * 0.6);
+    alto = prende(cada * 0.8, m.baixo ? 44 : 58, 140); folhas = criarFolhas(Math.ceil(alto * m.dpr)); linhas = CORRIDAS.map((_, i) => m.zEm(vista, cima + tira + cada * (i + 1) - 10));
   }
   function pintar(pos, agora) {
     const forca = suave(3.66, 3.96, pos); if (forca <= 0) { t0 = 0; foi = 50; return false; }
@@ -28,12 +28,12 @@ export function criarFecho(m, no, parado) {
       const z = linhas[i], [x0, y] = m.projetar(0, z), [x] = m.projetar(xDe(50 + (q.ate - 50) * f), z);
       c.globalAlpha = forca; c.strokeStyle = q.forte ? AMARELO : GIZ; c.lineWidth = q.forte ? 9 : 6; c.beginPath(); c.moveTo(x0, y + 3); c.lineTo(x, y + 3); c.stroke();
       c.globalAlpha = forca; const anda = f > 0 && f < 1; if (q.forte) foi = 50 + 20 * f; if (!q.forte || emCena(pos, 4)) carimbar(c, i ? folhas.lado : folhas.frente[1], anda ? Math.floor(agora / 55) % QUADROS : i ? 1 : null, x, y + 2, q.forte ? alto * 1.16 : alto);
-      c.globalAlpha = forca * suave(0.85, 1, f); c.textAlign = 'left'; const px = x + alto * 0.42, g = m.estreito ? (q.forte ? 26 : 19) : q.forte ? 50 : 27, sombra = () => { c.shadowColor = 'rgba(4,20,9,.9)'; c.shadowBlur = 7; };
-      const nome = m.estreito && q.curto || q.nome, corpoNome = `700 ${m.estreito ? 16 : 22}px Heros, sans-serif`; c.font = corpoNome; const largo = c.measureText(nome).width; fimNome = px + largo; c.fillStyle = 'rgba(13,38,21,.82)'; c.beginPath(); c.roundRect(px - 9, y - alto * 0.62 + g * 1.05 + 5 - 16, largo + 18, 31, 4); c.fill();
+      c.globalAlpha = forca * suave(0.85, 1, f); c.textAlign = 'left'; const px = x + alto * 0.42, g = m.miudo ? (q.forte ? 26 : 19) : q.forte ? 50 : 27, sombra = () => { c.shadowColor = 'rgba(4,20,9,.9)'; c.shadowBlur = 7; };
+      const nome = m.estreito && q.curto || q.nome, corpoNome = `700 ${m.miudo ? 16 : 22}px Heros, sans-serif`; c.font = corpoNome; const largo = c.measureText(nome).width; fimNome = px + largo; c.fillStyle = 'rgba(13,38,21,.82)'; c.beginPath(); c.roundRect(px - 9, y - alto * 0.62 + g * 1.05 + 5 - 16, largo + 18, 31, 4); c.fill();
       sombra(); c.fillStyle = q.forte ? AMARELO : GIZ; c.font = `700 ${g * 1.25}px Bonum, serif`; c.fillText(q.valor, px, y - alto * 0.62); c.fillStyle = GIZ; c.font = corpoNome; c.fillText(nome, px, y - alto * 0.62 + g * 1.05 + 5); c.shadowBlur = 0; c.textAlign = 'center';
     });
     { // o que falta: acertar todos os pares
-      const [x, y] = m.projetar(xDe(100), linhas[2]); c.globalAlpha = forca; c.textAlign = 'right'; c.fillStyle = GIZ; c.shadowColor = 'rgba(4,20,9,.9)'; c.shadowBlur = 7; c.font = `700 ${m.estreito ? 15 : 22}px Heros, sans-serif`; if (!m.estreito) c.fillText('todos os pares', x - 10, y - (fimNome + c.measureText('todos os pares').width + 22 > x ? alto * 0.62 : 0)); c.shadowBlur = 0; c.globalAlpha = forca * 0.45; c.strokeStyle = AMARELO; c.lineWidth = 4; c.setLineDash([4, 13]); const [x7] = m.projetar(xDe(foi), linhas[2]); c.beginPath(); c.moveTo(x7, y + 3); c.lineTo(x, y + 3); c.stroke(); c.setLineDash([]);
+      const [x, y] = m.projetar(xDe(100), linhas[2]); c.globalAlpha = forca; c.textAlign = 'right'; c.fillStyle = GIZ; c.shadowColor = 'rgba(4,20,9,.9)'; c.shadowBlur = 7; c.font = `700 ${m.miudo ? 15 : 22}px Heros, sans-serif`; if (!m.estreito) c.fillText('todos os pares', x - 10, y - (fimNome + c.measureText('todos os pares').width + 22 > x ? alto * 0.62 : 0)); c.shadowBlur = 0; c.globalAlpha = forca * 0.45; c.strokeStyle = AMARELO; c.lineWidth = 4; c.setLineDash([4, 13]); const [x7] = m.projetar(xDe(foi), linhas[2]); c.beginPath(); c.moveTo(x7, y + 3); c.lineTo(x, y + 3); c.stroke(); c.setLineDash([]);
     }
     c.restore(); return vivo;
   }

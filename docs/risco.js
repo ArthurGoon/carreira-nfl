@@ -1,6 +1,7 @@
 // Cena 1: 100 jogadores no campo. Os que jogam no máximo mais uma temporada correm para o túnel e deixam um X na vaga.
 import { criarFolhas, carimbar, QUADROS } from './jogador.js';
 import { FOCO, prende, suave } from './mundo.js';
+import { emCena } from './passagem.js';
 
 const JOGADOR = 2.05, CORRIDA = 950, TUNEL = 80.5; // altura em jardas, duração em ms, z do túnel
 
@@ -12,7 +13,7 @@ function embaralhar(n, semente) {
 }
 
 export function criarRisco(m, bola, parado) {
-  const c = m.c, ordem = embaralhar(100, 41); let menor = 1, folhas, jogadores = [], saem = 0;
+  const c = m.c, ordem = embaralhar(100, 41); let menor = 1, folhas, jogadores = [], heroi, saem = 0;
 
   function medir() {
     const { W, H, k, estreito } = m, colunas = estreito ? 10 : 20; menor = estreito ? 0.66 : 1;
@@ -23,6 +24,7 @@ export function criarRisco(m, bola, parado) {
       const y = 1 / longe + (1 / perto - 1 / longe) * t ** 1.12; // linhas a distâncias parecidas na tela
       return { x: ((a + 0.5) / colunas - 0.5) * largura, z: 1 / y, vez: ordem.indexOf(i), fora: antes[i]?.fora ?? 0, de: antes[i]?.de ?? 0, t0: antes[i]?.t0 ?? -1e9 };
     });
+    heroi = jogadores.filter(j => j.z < perto + 0.5 && Math.abs(j.x) < largura / 4).sort((a, b) => b.vez - a.vez)[0]; // o último a sair atravessa a página
     folhas = criarFolhas(Math.ceil(k * FOCO / perto * JOGADOR * m.dpr));
     // a bola fica logo abaixo da última fila e a costura sempre cabe na tela
     const yBola = m.topo + k * (300 + FOCO * 13 / perto) + (estreito ? 10 : 2), sobra = H - yBola;
@@ -46,6 +48,7 @@ export function criarRisco(m, bola, parado) {
     const some = 1 - suave(0.12, 0.5, pos); if (some <= 0) return false;
     let vivos = false; const fila = [];
     for (const j of jogadores) {
+      if (j === heroi && !emCena(pos, 0)) continue;
       const { f, andando } = situacao(j, agora); vivos ||= andando || agora < j.t0;
       if (f > 0) fila.push([j.z, 0, f, false, j, true]);
       if (f < 1) { const z = j.z + (TUNEL - j.z) * f, x = j.x * (1 - f); fila.push([z, x, f, andando, j]); }
@@ -69,5 +72,5 @@ export function criarRisco(m, bola, parado) {
     for (const j of mudam) { j.de = situacao(j, agora).f; j.fora = j.vez < n ? 1 : 0; j.t0 = parado() ? -1e9 : agora + fila++ * 9; }
     saem = n; m.pedir();
   }
-  return { medir, pintar, mudar };
+  return { medir, pintar, mudar, heroi: () => { const [x, y, e] = m.naVista(m.vistaDe(0), heroi.x, heroi.z); return { x, y, alto: e * JOGADOR * menor }; } };
 }

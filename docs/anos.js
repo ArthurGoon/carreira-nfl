@@ -2,6 +2,7 @@
 import { criarFolhas, carimbar, QUADROS } from './jogador.js';
 import { AMARELO, GIZ } from './temporada.js';
 import { prende, suave } from './mundo.js';
+import { emCena } from './passagem.js';
 
 export function criarAnos(m, no, anos, parado) {
   const $ = s => no.querySelector(s), punho = $('.puxador'), fala = $('.jogada'), ultimo = anos.length;
@@ -43,7 +44,7 @@ export function criarAnos(m, no, anos, parado) {
     const c = m.c, L = xDe(3) - xDe(2); c.save(); c.globalAlpha = forca;
     // a incerteza da soma, só até onde a pessoa chegou
     const ate = Math.max(1, aqui), pontos = [...anos.filter(q => q.ano < ate).map(q => [q.ano, q.soma, q.faixa]), [ate, somaEm(ate), anos[Math.round(ate) - 1].faixa]];
-    c.fillStyle = 'rgba(251,240,220,.2)'; c.beginPath(); pontos.forEach(([a, s, f], i) => c[i ? 'lineTo' : 'moveTo'](xDe(a), yDe(s + f))); [...pontos].reverse().forEach(([a, s, f]) => c.lineTo(xDe(a), yDe(s - f))); c.fill();
+    c.save(); c.beginPath(); c.rect(0, cima, m.W, m.H); c.clip(); c.fillStyle = 'rgba(251,240,220,.2)'; c.beginPath(); pontos.forEach(([a, s, f], i) => c[i ? 'lineTo' : 'moveTo'](xDe(a), yDe(s + f))); [...pontos].reverse().forEach(([a, s, f]) => c.lineTo(xDe(a), yDe(s - f))); c.fill(); c.restore();
     // a linha de quem perde o número médio de jogos, e os anos no chão
     c.strokeStyle = GIZ; c.lineWidth = 5; c.beginPath(); c.moveTo(xDe(1), base); c.lineTo(xDe(ultimo) + L * 0.4, base); c.stroke();
     const corpo = m.estreito ? 17 : 24; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = GIZ;
@@ -54,10 +55,12 @@ export function criarAnos(m, no, anos, parado) {
       c.globalAlpha = forca; c.fillStyle = 'rgba(6,26,12,.5)'; c.fillRect(x - meia - 3, y1 - 3, meia * 2 + 6, y0 - y1 + 6); c.fillStyle = a === Math.round(aqui) ? AMARELO : '#cf9a1c'; c.fillRect(x - meia, y1, meia * 2, y0 - y1);
       c.strokeStyle = 'rgba(247,197,45,.55)'; c.lineWidth = 2; c.beginPath(); c.moveTo(x - meia - L * 0.32, y0); c.lineTo(x - meia, y0); c.stroke();
       if (f > 0.9 && y0 - y1 > 17) { c.fillStyle = '#2a120a'; c.font = `700 ${Math.min(m.estreito ? 16 : 24, (y0 - y1) * 0.72)}px Heros, sans-serif`; c.fillText(`+${Math.round(d)}`, x, (y0 + y1) / 2); }
+      else if (f > 0.9 && a !== Math.round(aqui)) { c.fillStyle = AMARELO; c.font = `700 ${m.estreito ? 16 : 21}px Heros, sans-serif`; c.fillText(`+${Math.round(d)}`, x, y1 - 14); }
     }
     const x = xDe(aqui), y = yDe(somaEm(ate)); c.globalAlpha = forca;
+    if (!emCena(pos, 2)) { c.restore(); return anda; }
     if (anda || preso) carimbar(c, folhas.lado, Math.floor(agora / 55) % QUADROS, x, y - 1, alto, ano < aqui); else carimbar(c, folhas.frente[3], null, x, y - 1, alto);
     c.restore(); return anda;
   }
-  return { n: 2, medir, vista: () => vista, pintar };
+  return { n: 2, medir, vista: () => vista, pintar, heroi: () => ({ x: naTela(aqui), y: yDe(somaEm(Math.max(1, aqui))) - 1, alto }) };
 }

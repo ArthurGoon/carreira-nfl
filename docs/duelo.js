@@ -4,6 +4,7 @@ import { criarFolhas } from './jogador.js';
 import { SINAIS, porcento } from './cox.js';
 import { criarRegua, AMARELO, GIZ } from './temporada.js';
 import { prende, suave } from './mundo.js';
+import { emCena } from './passagem.js';
 
 const POSICAO = { QB: 'Lançador', RB: 'Corredor', WR: 'Recebedor' }, SEM = { QB: 'menos de 50 passes antes', RB: 'poucas corridas antes' };
 
@@ -62,6 +63,7 @@ export function criarDuelo(m, no, duelos, parado) {
   lados.forEach((l, k) => l.querySelector('.aposta').addEventListener('click', () => responder(k)));
   $('.outro').addEventListener('click', () => { if (!i) { voce = modelo = 0; $('#voce').textContent = $('#modelo').textContent = 0; } abrir(); lados[0].querySelector('.aposta').focus({ preventScroll: true }); });
 
+  const viaja = () => resposta ? 1 - resposta.certo : 0; // quem ficou na liga segue para a próxima cena
   function pintar(pos, agora) {
     const forca = suave(2.66, 2.96, pos) * (1 - suave(3.04, 3.3, pos)); if (forca <= 0) return false;
     const c = m.c, d = duelos[resposta ? resposta.i : i]; let vivo = false; regua.pintar(c, forca, zNumeros, zMeio, false); c.save();
@@ -77,9 +79,9 @@ export function criarDuelo(m, no, duelos, parado) {
       const [x] = m.projetar(regua.x(bonecos[k].w), q.z), [xr] = m.projetar(regua.x(risco), q.z);
       if (resposta) { c.globalAlpha = forca * 0.9; c.strokeStyle = risco > 0 ? AMARELO : GIZ; c.lineWidth = 4; c.setLineDash([13, 9]); c.beginPath(); c.moveTo(x0, q.chao + 4); c.lineTo(foge ? xr : x, q.chao + 4); c.stroke(); c.setLineDash([]); }
       if (foge) { const l2 = alto * 0.2, y = q.chao - alto * 0.42; c.globalAlpha = forca; c.lineCap = 'round'; for (const [cor, w] of [['rgba(6,26,12,.6)', alto * 0.13], [AMARELO, alto * 0.085]]) { c.strokeStyle = cor; c.lineWidth = w; c.beginPath(); c.moveTo(xr - l2, y - l2); c.lineTo(xr + l2, y + l2); c.moveTo(xr + l2, y - l2); c.lineTo(xr - l2, y + l2); c.stroke(); } c.lineCap = 'butt'; }
-      c.globalAlpha = forca; if (x < m.W + alto) regua.jogador(c, folhas, x, q.chao, alto, anda, alvo < bonecos[k].w, agora);
+      c.globalAlpha = forca; if (x < m.W + alto && (k !== viaja() || emCena(pos, 3))) regua.jogador(c, folhas, x, q.chao, alto, anda, alvo < bonecos[k].w, agora);
     });
     c.restore(); return vivo;
   }
-  abrir(); return { n: 3, medir, vista: () => vista, pintar };
+  abrir(); return { n: 3, medir, vista: () => vista, pintar, heroi: () => { const k = viaja(), [x, y] = m.naVista(vista, regua.x(bonecos[k].w), faixas[k].z); return { x, y, alto }; } };
 }

@@ -35,7 +35,9 @@ export function criarMundo(palco, { chao, estadio, grama, tela }) {
     v.py = v.sy + v.f * (-v.h * cos + (MEIO - v.cz) * sen) / d; return v;
   }
   // devolve [x na tela, y na tela, pixels por jarda] de um ponto do chão
-  m.projetar = (x, z) => { const v = m.cam, w = z - v.cz, d = v.h * v.sen + w * v.cos; return [v.sx + v.f * (x - v.cx) / d, v.py - v.f * (w * v.sen - v.h * v.cos) / d, v.f / d]; };
+  m.projetar = (x, z, v = m.cam) => { const w = z - v.cz, d = v.h * v.sen + w * v.cos; return [v.sx + v.f * (x - v.cx) / d, v.py - v.f * (w * v.sen - v.h * v.cos) / d, v.f / d]; };
+  m.naVista = (vista, x, z) => m.projetar(x, z, camera(vista, vista, 0));
+  m.vistaDe = n => vistas[n];
   // z do chão que aparece na altura Y da tela, na vista de uma cena
   m.zEm = (vista, Y) => { const v = camera(vista, vista, 0), q = (v.py - Y) / v.f; return v.cz + (v.h * v.cos + q * v.h * v.sen) / (v.sen - q * v.cos); };
 

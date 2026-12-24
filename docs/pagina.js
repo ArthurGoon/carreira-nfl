@@ -5,6 +5,7 @@ import { criarTemporada } from './temporada.js';
 import { criarAnos } from './anos.js';
 import { criarDuelo } from './duelo.js';
 import { criarFecho } from './fecho.js';
+import { criarPassagem } from './passagem.js';
 
 const $ = s => document.querySelector(s), dados = await (await fetch('dados.json')).json(); await document.fonts.ready;
 const quieto = matchMedia('(prefers-reduced-motion: reduce)'), parado = () => quieto.matches;
@@ -19,7 +20,8 @@ const palco = $('#palco'), rolo = $('#rolo'), abertura = $('#abertura'), bola = 
 const mundo = criarMundo(palco, { chao: $('#chao'), estadio: $('#estadio'), grama: $('#grama'), tela: $('#tela') });
 const risco = criarRisco(mundo, bola, parado), cox = criarCox(dados.cox);
 const temporada = criarTemporada(mundo, $('#temporada'), cox, parado, trocarPosicao);
-for (const cena of [risco, temporada, criarAnos(mundo, $('#anos'), dados.anos, parado), criarDuelo(mundo, $('#duelo'), dados.duelos, parado), criarFecho(mundo, $('#fecho'), parado)]) mundo.entrar(cena);
+const historia = [risco, temporada, criarAnos(mundo, $('#anos'), dados.anos, parado), criarDuelo(mundo, $('#duelo'), dados.duelos, parado), criarFecho(mundo, $('#fecho'), parado)];
+for (const cena of [...historia, criarPassagem(mundo, historia)]) mundo.entrar(cena);
 
 // cena 1: a alça anda pela costura da bola e cada ponto é um grupo de risco
 let posicao = 'RB', grupo = 0, u = 0, mostrado = 10, contagem = 0, demo = 0;

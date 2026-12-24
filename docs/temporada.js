@@ -3,6 +3,7 @@
 import { criarFolhas, carimbar, QUADROS } from './jogador.js';
 import { SINAIS, vezes, porcento } from './cox.js';
 import { prende, suave } from './mundo.js';
+import { emCena } from './passagem.js';
 
 const DOBRO = Math.log(2), LIMITE = Math.log(10), GENTE = { QB: 'lançador', RB: 'corredor', WR: 'recebedor' };
 const TITULO = { RB: 'No corredor, pesa ficar\u00a0fora', QB: 'No lançador, pesa passar\u00a0bem', WR: 'No recebedor, pesa ser o\u00a0alvo' };
@@ -139,7 +140,7 @@ export function criarTemporada(m, no, cox, parado, aoTrocar) {
     const [x0, y] = m.projetar(0, zPista), x = prende(m.projetar(regua.x(boneco.w), zPista)[0], 40, m.W - 40), corAqui = boneco.w > 0 ? AMARELO : GIZ;
     c.globalAlpha = forca * 0.9; c.strokeStyle = corAqui; c.lineWidth = 5; c.setLineDash([15, 10]); c.beginPath(); c.moveTo(x0, y + 5); c.lineTo(x, y + 5); c.stroke(); c.setLineDash([]);
     c.fillStyle = GIZ; c.beginPath(); c.arc(x0, y + 5, 7, 0, 7); c.fill(); c.globalAlpha = forca;
-    regua.jogador(c, folhas, x, y, altoJogador, anda, alvo < boneco.w, agora); c.globalAlpha = 1;
+    if (emCena(pos, 1)) regua.jogador(c, folhas, x, y, altoJogador, anda, alvo < boneco.w, agora); c.globalAlpha = 1;
     return anda;
   }
 
@@ -147,5 +148,5 @@ export function criarTemporada(m, no, cox, parado, aoTrocar) {
   no.querySelectorAll('[data-posicao]').forEach(b => b.addEventListener('click', () => { assumir(); aoTrocar(b.dataset.posicao); }));
   $('.zerar').addEventListener('click', () => { assumir(); estado = cox.media(p); escrever(); });
   montar();
-  return { n: 1, medir, vista: () => vista, pintar, trocar };
+  return { n: 1, medir, vista: () => vista, pintar, trocar, heroi: () => { const [x, y] = m.naVista(vista, regua.x(boneco.w), zPista); return { x: prende(x, 40, m.W - 40), y, alto: altoJogador }; } };
 }

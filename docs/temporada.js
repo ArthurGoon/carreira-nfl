@@ -1,18 +1,19 @@
 // Cena 2: a pessoa monta a temporada de um jogador e o Cox diz para onde ele vai no campo.
 // A distância é o logaritmo do risco, então as setas somam: cada linha marcada dobra ou corta o risco pela metade.
 import { criarFolhas, carimbar, QUADROS } from './jogador.js';
-import { SINAIS, vezes, porcento } from './cox.js';
+import { SINAIS, vezes, fator, ponta } from './cox.js';
 import { prende, suave } from './mundo.js';
 import { emCena } from './passagem.js';
 
 const DOBRO = Math.log(2), LIMITE = Math.log(10), GENTE = { QB: 'lançador', RB: 'corredor', WR: 'recebedor' };
-const TITULO = { RB: 'Perder jogos pesa contra o\u00a0corredor', QB: 'Passar muito e bem segura o\u00a0lançador', WR: 'Ser o alvo segura o\u00a0recebedor' };
+const RARO = { QB: 10, RB: 6.5, WR: 10 }; // percentis 97 a 99 do risco na base
+const TITULO = { RB: 'Quem perde jogos sai\u00a0antes', QB: 'Quem passa muito e bem fica\u00a0mais', WR: 'Quem é o alvo dos passes fica\u00a0mais' };
 const PERFIL = { // [botão, na frase]
   QB: { titular: ['Titular absoluto', 'titular'], reserva: ['Reserva que quase não lança', 'reserva'] },
   RB: { titular: ['Titular sempre em campo', 'titular'], reserva: ['Reserva que perdeu jogos', 'reserva'] },
-  WR: { titular: ['Alvo principal', 'alvo principal'], reserva: ['Reserva que perdeu jogos', 'reserva'] },
+  WR: { titular: ['Titular, alvo principal', 'titular'], reserva: ['Reserva que perdeu jogos', 'reserva'] },
 };
-export const AMARELO = '#f7c52d', GIZ = '#fbf0dc';
+export const AMARELO = '#f7c52d', GIZ = '#fbf0dc', AZUL = '#a9dcea'; // mais risco, neutro, menos risco
 
 // régua comum às cenas 2 e 4: de log-risco para jardas, e o desenho dela no gramado
 export function criarRegua(m, largas = 15) {
@@ -85,25 +86,23 @@ export function criarTemporada(m, no, cox, perfis, parado, aoTrocar) {
     for (const l of linhas) {
       const v = estado[l.s.nome], w = cox.peso(p, l.s, v), x = naTela(w, l.z), y = medir.y(linhas.indexOf(l));
       l.w = w; l.punho.style.transform = `translate(${x}px, ${y}px)`;
-      const [texto, efeito] = l.fala.children; texto.textContent = l.s.texto(v); efeito.textContent = Math.abs(w) < 0.02 ? 'na média' : porcento(w);
+      const [texto, efeito] = l.fala.children; texto.textContent = l.s.texto(v); efeito.textContent = Math.abs(w) < 0.02 ? 'na média' : `×${fator(w)}`;
       l.fala.className = `jogada ${Math.abs(w) < 0.02 ? '' : w > 0 ? 'mais' : 'menos'}`;
       const largo = l.fala.offsetWidth, meia = largo / 2 + 10; // no celular a fala fica em cima do punho; na tela larga, do lado de fora da seta
       const cabe = x - 34 - largo > m.W * 0.075, lado = w < 0 ? cabe ? x - 34 - largo : m.W * 0.075 : x + 34, sobe = w < 0 && !cabe;
       l.fala.style.transform = m.estreito ? `translate(${prende(x, meia, m.W - meia) - largo / 2}px, ${y - l.punho.offsetHeight / 2}px) translateY(-100%)` : `translate(${lado}px, ${sobe ? y - 27 : y}px) translateY(${sobe ? -100 : -52}%)`;
-      l.punho.setAttribute('aria-valuenow', +v.toFixed(3)); l.punho.setAttribute('aria-valuetext', `${l.s.texto(v)}: ${porcento(w)} de risco`);
+      l.punho.setAttribute('aria-valuenow', +v.toFixed(3)); l.punho.setAttribute('aria-valuetext', `${l.s.texto(v)}: risco vezes ${fator(w)}`);
     }
     const r = cox.risco(p, estado), q = Math.abs(Math.log(r)) < 0.03 ? 1 : r; $('.vezes').textContent = vezes(q);
     $('.palavra').textContent = q > 1 && q < 1.95 || q === 1 || q < 1 ? 'vez' : 'vezes';
-    $('.nota').textContent = perfil ? comparar(r) : q === 1 ? 'Todos os sinais na média.' : q < 0.1 ? 'Menos de um décimo.' : q >= 1.95 ? 'Cada peso multiplica o anterior.' : `${Math.round(Math.abs(q - 1) * 100)}% ${q > 1 ? 'mais' : 'menos'} risco.`;
+    $('.nota').textContent = perfil ? naBase() : r > RARO[p] ? 'Raro: menos de 3 em 100 temporadas chegam aqui.' : q === 1 ? 'Todos os sinais na média.' : menosOuMais(q);
     m.pedir();
   }
 
   const outro = () => perfil === 'titular' ? 'reserva' : 'titular', riscoDe = q => cox.risco(p, cox.perfil(p, perfis[p][q]));
-  const inteiro = v => v >= 9.5 ? Math.round(v) : vezes(v);
-  function comparar(r) { // a pergunta da tese: o que muda de um jogador para o outro
-    const q = riscoDe(outro()), nome = PERFIL[p][outro()][1]; if (Math.abs(Math.log(r / q)) < 0.05) return `O mesmo risco do ${nome}.`;
-    return r > q ? `${inteiro(r / q)} vezes o risco do ${nome}.` : `No ${nome}, ${inteiro(q / r)} vezes maior.`;
-  }
+  const menosOuMais = q => `${Math.round(Math.abs(q - 1) * 100)}% ${q > 1 ? 'mais' : 'menos'} risco que o ${GENTE[p]} médio.`;
+  // o que aconteceu de verdade com temporadas assim
+  const naBase = () => { const { titular: t, reserva: r } = perfis[p]; return `Saíram ${r.sairam} em 100 reservas assim e ${t.sairam} em 100 titulares.`; };
   function partir(q) { assumir(); perfil = q === 'medio' ? null : q; estado = perfil ? cox.perfil(p, perfis[p][q]) : cox.media(p); marcar(q); escrever(); }
   const marcar = q => botoes.forEach(b => b.setAttribute('aria-pressed', b.dataset.perfil === q));
 
@@ -136,7 +135,7 @@ export function criarTemporada(m, no, cox, perfis, parado, aoTrocar) {
   }
 
   function seta(c, l, y, x0, x1, forca) {
-    const cor = l.w > 0 ? AMARELO : GIZ, s = Math.sign(x1 - x0); if (Math.abs(x1 - x0) < 6) return;
+    const cor = l.w > 0 ? AMARELO : AZUL, s = Math.sign(x1 - x0); if (Math.abs(x1 - x0) < 6) return;
     c.globalAlpha = forca; c.strokeStyle = 'rgba(6,26,12,.55)'; c.lineCap = 'butt'; c.lineWidth = 16; c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke();
     c.strokeStyle = cor; c.lineWidth = 11; c.beginPath(); c.moveTo(x0 + s * 2, y); c.lineTo(x1, y); c.stroke();
   }
@@ -148,6 +147,8 @@ export function criarTemporada(m, no, cox, perfis, parado, aoTrocar) {
       const [x0, y] = m.projetar(0, l.z), [xa] = m.projetar(regua.x(l.a), l.z), [xb] = m.projetar(regua.x(l.b), l.z), [x1] = m.projetar(regua.x(l.w), l.z);
       c.globalAlpha = forca * 0.75; c.strokeStyle = GIZ; c.lineWidth = 3; c.lineCap = 'butt'; c.setLineDash(l.s.firme ? [] : [7, 8]); c.beginPath(); c.moveTo(xa, y); c.lineTo(xb, y); c.stroke(); c.setLineDash([]);
       c.beginPath(); for (const x of [xa, xb]) { c.moveTo(x, y - 9); c.lineTo(x, y + 9); } c.stroke();
+      c.globalAlpha = forca * 0.9; c.fillStyle = GIZ; c.font = `400 ${m.estreito ? 14 : 18}px Heros, sans-serif`; c.textBaseline = 'middle';
+      for (const [x, v, lado] of [[xa, l.s.de, -1], [xb, l.s.ate, 1]]) { if (Math.abs(x + lado * 20 - x1) < 48) continue; c.textAlign = lado < 0 ? 'right' : 'left'; c.fillText(ponta(l.s, v), x + lado * 8, y); } // até onde dá para arrastar
       seta(c, l, y, x0, x1, forca); c.globalAlpha = forca; c.fillStyle = GIZ; c.beginPath(); c.arc(x0, y, 6, 0, 7); c.fill();
     }
     if (perfil && emCena(pos, 1)) { // o outro jogador fica no lugar dele, para comparar
@@ -155,9 +156,14 @@ export function criarTemporada(m, no, cox, perfis, parado, aoTrocar) {
       c.globalAlpha = 0.5; carimbar(c, folhas.frente[1], null, prende(x, 40, m.W - 40), y, altoJogador * 0.86); c.globalAlpha = 1; c.font = `700 ${m.estreito ? 16 : 20}px Heros, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
       const L = c.measureText(texto).width, tx = prende(x, L / 2 + 14, m.W - L / 2 - 14), ty = y - altoJogador * 0.86 - 10; c.fillStyle = 'rgba(13,38,21,.82)'; c.fillRect(tx - L / 2 - 7, ty - 19, L + 14, 26); c.fillStyle = GIZ; c.fillText(texto, tx, ty);
     }
+    const mexidos = linhas.filter(l => Math.abs(l.w) >= 0.02);
+    if (!m.estreito && mexidos.length > 1 && emCena(pos, 1)) { // a conta, do outro lado do meio de campo
+      const [x, y] = m.projetar(0, zPista), lado = boneco.w > 0 ? -1 : 1; c.globalAlpha = 1; c.textAlign = lado < 0 ? 'right' : 'left'; c.textBaseline = 'middle'; c.fillStyle = GIZ; c.font = '700 21px Heros, sans-serif'; c.shadowColor = 'rgba(4,20,9,.9)'; c.shadowBlur = 6;
+      c.fillText(`${mexidos.map(l => fator(l.w)).join(' × ')} = ${vezes(cox.risco(p, estado))}`, x + lado * 20, y + 4); c.shadowBlur = 0;
+    }
     // o jogador vai para onde os pesos juntos mandam
     const alvo = prende(Math.log(cox.risco(p, estado)), -LIMITE, LIMITE), anda = boneco.andar(alvo, agora, parado());
-    const [x0, y] = m.projetar(0, zPista), x = prende(m.projetar(regua.x(boneco.w), zPista)[0], 40, m.W - 40), corAqui = boneco.w > 0 ? AMARELO : GIZ;
+    const [x0, y] = m.projetar(0, zPista), x = prende(m.projetar(regua.x(boneco.w), zPista)[0], 40, m.W - 40), corAqui = boneco.w > 0 ? AMARELO : AZUL;
     c.globalAlpha = forca * 0.9; c.strokeStyle = corAqui; c.lineWidth = 5; c.setLineDash([15, 10]); c.beginPath(); c.moveTo(x0, y + 5); c.lineTo(x, y + 5); c.stroke(); c.setLineDash([]);
     c.fillStyle = GIZ; c.beginPath(); c.arc(x0, y + 5, 7, 0, 7); c.fill(); c.globalAlpha = forca;
     if (emCena(pos, 1)) regua.jogador(c, folhas, x, y, altoJogador, anda, alvo < boneco.w, agora, 3, boneco.w > 0.6); c.globalAlpha = 1;

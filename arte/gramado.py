@@ -79,10 +79,15 @@ def main():
     fundo += (np.exp(-(((xx - L / 2) / 900) ** 2) - (subida / 0.4) ** 2))[..., None] * np.array([0.05, 0.036, 0.022])
     # túnel de saída, no meio do fundo
     base = HORIZONTE + FOCO * ALTO / (LONGE + 3)
-    dx, dy = np.abs(xx - L / 2) / 70, (base - yy) / 78
-    vao = (dx < 1) & (dy > -0.05) & (dy < np.sqrt(np.maximum(1 - dx**2 * 0.8, 0)))
-    brilho = np.exp(-(((xx - L / 2) / 60) ** 2) - ((dy - 0.05) / 0.55) ** 2)
-    fundo = np.where(vao[..., None], np.array([0.62, 0.36, 0.15]) * (0.16 + 0.95 * brilho[..., None]), fundo)
+    dx, dy = np.abs(xx - L / 2) / 84, (base - yy) / 96
+    moldura = (dx < 1.16) & (dy > -0.05) & (dy < 1.13)
+    fundo = np.where(moldura[..., None], np.array([0.085, 0.052, 0.034]), fundo)
+    vao = (dx < 1) & (dy > -0.05) & (dy < 1)
+    # paredes que fogem para o fundo iluminado do corredor
+    perto = np.maximum(dx, np.where(dy > 0.45, (dy - 0.45) / 0.55, (0.45 - dy) / 0.5))
+    parede = 0.05 + 0.50 * np.clip(1 - perto, 0, 1) ** 1.3 + 0.16 * (dy < 0.45 - 0.5 * dx) * (1 - dx)
+    dentro = np.where(perto < 0.40, 1.05, parede * (1 - 0.35 * (np.abs(perto - 0.66) < 0.02)))
+    fundo = np.where(vao[..., None], np.array([0.70, 0.43, 0.19]) * dentro[..., None], fundo)
     cor = np.where((campo & (z < LONGE + 3))[..., None], cor, fundo)
     halo = np.exp(-(((xx - L / 2) / 210) ** 2) - ((yy - base + 15) / 90) ** 2)
     cor = cor + halo[..., None] * np.array([0.17, 0.10, 0.045])

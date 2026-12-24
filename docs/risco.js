@@ -53,7 +53,7 @@ export function criarRisco(m, bola, parado) {
       if (f > 0) fila.push([j.z, 0, f, false, j, true]);
       if (f < 1) { const z = j.z + (TUNEL - j.z) * f, x = j.x * (1 - f); fila.push([z, x, f, andando, j]); }
     }
-    fila.sort((a, b) => b[0] - a[0]); c.globalAlpha = some;
+    fila.sort((a, b) => (a[5] ? 1 : 0) - (b[5] ? 1 : 0) || b[0] - a[0]); // os X por último, para nenhum ficar escondido c.globalAlpha = some ** 3;
     c.fillStyle = 'rgba(4,14,7,.5)'; c.beginPath();
     for (const [z, x, , , , vaga] of fila) { if (vaga) continue; const [sx, sy, e] = m.projetar(x, z); c.moveTo(sx + e * 0.62 * menor, sy); c.ellipse(sx + e * 0.12 * menor, sy, e * 0.5 * menor, e * 0.13 * menor, 0, 0, 7); }
     c.fill();

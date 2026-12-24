@@ -6,7 +6,7 @@ import { emCena } from './passagem.js';
 
 const CORRIDAS = [ // de onde até onde cada um acerta a ordem, em pares por 100
   { de: 50, ate: 50, nome: 'cara ou coroa', valor: '50' },
-  { de: 56, ate: 62, nome: 'só com os anos de carreira', curto: 'só anos de carreira', valor: 'de 56 a 62' },
+  { de: 56, ate: 62, nome: 'só com os anos de carreira, conforme a posição', curto: 'só anos de carreira', valor: 'de 56 a 62' },
   { de: 70, ate: 70, nome: 'o modelo, com a temporada inteira', curto: 'o modelo', valor: '70', forte: true },
 ];
 
@@ -22,14 +22,15 @@ export function criarFecho(m, no, parado) {
     const forca = suave(3.66, 3.96, pos); if (forca <= 0) { t0 = 0; foi = 50; return false; }
     if (emCena(pos, 4) && !t0) t0 = agora; const c = m.c; c.save(); c.globalAlpha = forca; c.textBaseline = 'middle'; c.textAlign = 'center'; let vivo = false;
     const [, , e] = m.projetar(0, zN), corpo = prende(e * 2.3, 21, 46); c.fillStyle = GIZ;
-    for (const v of [50, 60, 70, 80, 90, 100]) { const [x, y] = m.projetar(xDe(v), zN); c.globalAlpha = forca * 0.85; c.font = `700 ${corpo}px Bonum, serif`; c.fillText(v, x, y); }
+    for (const v of [50, 60, 70, 80, 90, 100]) { const [x, y] = m.projetar(xDe(v), zN); c.globalAlpha = forca * 0.85; c.font = `700 ${corpo}px Bonum, serif`; c.strokeStyle = '#2b6137'; c.lineWidth = corpo * 0.42; c.lineJoin = 'round'; c.strokeText(v, x, y); c.fillText(v, x, y); }
     CORRIDAS.forEach((q, i) => {
       const f = !t0 ? 0 : parado() ? 1 : prende((agora - t0 - 250 - i * 500) / (300 + (q.ate - 50) * 55)); vivo ||= t0 && f < 1;
       const z = linhas[i], [x0, y] = m.projetar(0, z), [x] = m.projetar(xDe(50 + (q.ate - 50) * f), z);
       c.globalAlpha = forca; c.strokeStyle = q.forte ? AMARELO : GIZ; c.lineWidth = q.forte ? 9 : 6; c.beginPath(); c.moveTo(x0, y + 3); c.lineTo(x, y + 3); c.stroke();
       c.globalAlpha = forca; const anda = f > 0 && f < 1; if (q.forte) foi = 50 + 20 * f; if (!q.forte || emCena(pos, 4)) carimbar(c, i ? folhas.lado : folhas.frente[1], anda ? Math.floor(agora / 55) % QUADROS : i ? 1 : null, x, y + 2, q.forte ? alto * 1.16 : alto);
       c.globalAlpha = forca * suave(0.85, 1, f); c.textAlign = 'left'; const px = x + alto * 0.42, g = m.estreito ? (q.forte ? 26 : 19) : q.forte ? 50 : 27, sombra = () => { c.shadowColor = 'rgba(4,20,9,.9)'; c.shadowBlur = 7; };
-      sombra(); c.fillStyle = q.forte ? AMARELO : GIZ; c.font = `700 ${g * 1.25}px Bonum, serif`; c.fillText(q.valor, px, y - alto * 0.62); c.fillStyle = GIZ; c.font = `700 ${m.estreito ? 16 : 22}px Heros, sans-serif`; c.fillText(m.estreito && q.curto || q.nome, px, y - alto * 0.62 + g * 1.05); c.shadowBlur = 0; c.textAlign = 'center';
+      const nome = m.estreito && q.curto || q.nome, corpoNome = `700 ${m.estreito ? 16 : 22}px Heros, sans-serif`; c.font = corpoNome; const largo = c.measureText(nome).width; c.fillStyle = 'rgba(13,38,21,.82)'; c.beginPath(); c.roundRect(px - 9, y - alto * 0.62 + g * 1.05 + 5 - 16, largo + 18, 31, 4); c.fill();
+      sombra(); c.fillStyle = q.forte ? AMARELO : GIZ; c.font = `700 ${g * 1.25}px Bonum, serif`; c.fillText(q.valor, px, y - alto * 0.62); c.fillStyle = GIZ; c.font = corpoNome; c.fillText(nome, px, y - alto * 0.62 + g * 1.05 + 5); c.shadowBlur = 0; c.textAlign = 'center';
     });
     { // o que falta: acertar todos os pares
       const [x, y] = m.projetar(xDe(100), linhas[2]); c.globalAlpha = forca; c.textAlign = 'right'; c.fillStyle = GIZ; c.shadowColor = 'rgba(4,20,9,.9)'; c.shadowBlur = 7; c.font = `700 ${m.estreito ? 15 : 22}px Heros, sans-serif`; c.fillText('todos os pares', x - 10, y); c.shadowBlur = 0; c.globalAlpha = forca * 0.45; c.strokeStyle = AMARELO; c.lineWidth = 4; c.setLineDash([4, 13]); const [x7] = m.projetar(xDe(foi), linhas[2]); c.beginPath(); c.moveTo(x7, y + 3); c.lineTo(x, y + 3); c.stroke(); c.setLineDash([]);

@@ -13,9 +13,9 @@ export function criarAnos(m, no, anos, parado) {
   const media = a => { const q = anos[Math.max(2, a) - 1]; return { valor: q.soma / (q.ano - 1), faixa: q.faixa / (q.ano - 1) }; };
 
   function medir() {
-    const s = m.estreito ? m.W / 47 : m.W / 100, chaoTela = m.H - $('.rodape').offsetHeight - 4; cima = Math.max($('.cabeca').offsetHeight + (m.estreito ? 10 : 14), chaoTela - 50 * s); vista = m.deCima({ s, topo: cima });
+    const s = m.estreito ? m.W / 50 : m.W / 100, chaoTela = m.H - $('.rodape').offsetHeight - 4; cima = Math.max($('.cabeca').offsetHeight + (m.estreito ? 10 : 14), chaoTela - 50 * s); vista = m.deCima({ s, topo: cima });
     const fundo = Math.min(cima + 50 * s, chaoTela); alto = m.estreito ? 74 : prende((fundo - cima) * 0.2, 84, 128);
-    base = fundo - (m.estreito ? 70 : 78); chao = base - alto - (m.estreito ? 14 : 20); escala = (chao - cima - 10) / 19.5; zBase = m.zEm(vista, base); folhas = criarFolhas(Math.ceil(alto * m.dpr)); escrever();
+    base = fundo - (m.estreito ? 70 : 78); chao = base - alto - (m.estreito ? 40 : 54); escala = (chao - cima - 10) / 19.5; zBase = m.zEm(vista, base); folhas = criarFolhas(Math.ceil(alto * m.dpr)); escrever();
   }
   const naTela = a => vista.sx + (a - 5) * passo() * vista.s * ((vista.h * Math.sin(vista.incl) + (52.5 - vista.cz) * Math.cos(vista.incl)) / (vista.h * Math.sin(vista.incl) + (zBase - vista.cz) * Math.cos(vista.incl)));
 
@@ -24,8 +24,8 @@ export function criarAnos(m, no, anos, parado) {
     const meia = fala.offsetWidth / 2 + 8; fala.style.transform = `translate(${prende(x, meia, m.W - meia)}px, ${base + 35}px) translateX(-50%)`;
     punho.setAttribute('aria-valuenow', ano); punho.setAttribute('aria-valuetext', `${ano}º ano: ${ano > 1 ? `mais ${Math.round(degrau(ano))} saídas em cada 100` : 'sem conta, o modelo começa no 2º'}`);
     fala.textContent = `${ano}º ano de carreira`; $('.vezes').textContent = ano > 1 ? `+${Math.round(degrau(ano))}` : '–';
-    $('.frase').textContent = ano > 1 ? `saídas em cada 100 corredores, no ${ano}º ano` : 'sem conta no ano de estreia'; const q = media(ano);
-    $('.nota').textContent = ano > 1 ? `Média até aqui: ${Math.round(q.valor)} por ano, entre ${Math.round(q.valor - q.faixa)} e ${Math.round(q.valor + q.faixa)}.` : 'O modelo começa no 2º ano.'; m.pedir();
+    $('.frase').textContent = ano > 1 ? `saídas extras em 100 corredores, no ${ano}º ano` : 'sem conta no ano de estreia'; const q = media(ano);
+    $('.nota').textContent = ano > 1 ? `Em média, ${Math.round(q.valor)} extras por ano, entre ${Math.round(q.valor - q.faixa)} e ${Math.round(q.valor + q.faixa)}.` : 'O modelo começa no 2º ano.'; m.pedir();
   }
   function por(a) { const novo = prende(Math.round(a), 1, ultimo); if (novo !== ano) { ano = novo; escrever(); } }
   const anoEm = e => 5 + (e.clientX - no.getBoundingClientRect().left - naTela(5)) / (naTela(6) - naTela(5));
@@ -46,14 +46,15 @@ export function criarAnos(m, no, anos, parado) {
     const ate = Math.max(1, aqui), x1 = xDe(1), x9 = xDe(ultimo) + L * 0.45, aparece = prende(ate - 1.5);
     if (aparece > 0) {
       const a = Math.min(ultimo - 1, Math.floor(Math.max(2, ate))), t = prende(ate - a), [p, q] = [media(a), media(a + 1)], v = p.valor + (q.valor - p.valor) * t, f = p.faixa + (q.faixa - p.faixa) * t;
-      c.globalAlpha = forca * aparece; c.fillStyle = 'rgba(251,240,220,.2)'; c.fillRect(x1, yDe(v + f), x9 - x1, 2 * f * escala);
+      c.globalAlpha = forca * aparece; c.fillStyle = 'rgba(178,236,120,.2)'; c.fillRect(x1, yDe(v + f), x9 - x1, 2 * f * escala);
       c.strokeStyle = GIZ; c.lineWidth = 3; c.setLineDash([14, 9]); c.beginPath(); c.moveTo(x1, yDe(v)); c.lineTo(x9, yDe(v)); c.stroke(); c.setLineDash([]);
       c.fillStyle = GIZ; c.font = `700 ${m.estreito ? 15 : 20}px Heros, sans-serif`; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; if (!m.estreito) c.fillText('média', x1, yDe(v) - 8);
     }
     // os anos no chão
-    c.globalAlpha = forca; c.strokeStyle = GIZ; c.lineWidth = 5; c.beginPath(); c.moveTo(x1, base); c.lineTo(x9, base); c.stroke();
+    c.globalAlpha = forca; c.strokeStyle = GIZ; c.lineWidth = 5; c.beginPath(); c.moveTo(x1 - L * 0.4, chao + 3); c.lineTo(x9, chao + 3); c.stroke();
     const corpo = m.estreito ? 17 : 24; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = GIZ;
-    for (const { ano: a } of anos) { if (Math.abs(a - aqui) < 0.6) continue; c.globalAlpha = forca * (a < ate ? 0.95 : 0.6); c.font = `700 ${corpo}px Bonum, serif`; c.fillText(`${a}º`, xDe(a), base + (m.estreito ? 22 : 27)); }
+    for (const { ano: a } of anos) { c.fillStyle = a === Math.round(aqui) ? AMARELO : GIZ; c.globalAlpha = forca * (a < ate + 0.5 ? 1 : 0.6); c.font = `700 ${corpo}px Bonum, serif`; c.fillText(`${a}º`, xDe(a), chao + (m.estreito ? 21 : 28)); }
+    c.globalAlpha = forca * 0.85; c.font = `400 ${m.estreito ? 14 : 18}px Heros, sans-serif`; for (const [i, t] of ['sem', 'conta'].entries()) c.fillText(t, xDe(1) + (m.estreito ? 0 : 4), chao - (m.estreito ? 24 : 32) + i * (m.estreito ? 15 : 20));
     // um X por saída, em fileiras de dois, sempre a partir do mesmo chão
     const fileira = escala * 2, lado = Math.min(fileira, L * 0.42), r = lado * 0.34; c.lineCap = 'round';
     for (const { ano: a } of anos) {
@@ -63,7 +64,7 @@ export function criarAnos(m, no, anos, parado) {
         c.globalAlpha = forca * g; c.beginPath(); for (const s of [1, -1]) { c.moveTo(px - q, py - s * q); c.lineTo(px + q, py + s * q); }
         c.strokeStyle = 'rgba(6,26,12,.6)'; c.lineWidth = r * 0.62 + 3; c.stroke(); c.strokeStyle = forte ? AMARELO : '#d9a21f'; c.lineWidth = r * 0.62; c.stroke();
       }
-      if (n && f >= n - 0.01) { c.globalAlpha = forca; c.fillStyle = forte ? AMARELO : GIZ; c.font = `700 ${m.estreito ? 16 : 23}px Bonum, serif`; c.fillText(`+${n}`, x, chao - fileira * Math.ceil(n / 2) - (m.estreito ? 10 : 14)); }
+      if (n && f >= n - 0.01) { c.globalAlpha = forca; c.fillStyle = forte ? AMARELO : GIZ; c.font = `700 ${m.estreito ? 16 : 23}px Bonum, serif`; c.strokeStyle = '#2b6137'; c.lineWidth = 9; c.lineJoin = 'round'; c.strokeText(`+${n}`, x, chao - fileira * Math.ceil(n / 2) - (m.estreito ? 10 : 14)); c.fillText(`+${n}`, x, chao - fileira * Math.ceil(n / 2) - (m.estreito ? 10 : 14)); }
     }
     c.lineCap = 'butt'; const x = xDe(aqui), y = base; c.globalAlpha = forca;
     if (emCena(pos, 2)) { c.save(); c.fillStyle = 'rgba(4,20,9,.5)'; c.beginPath(); c.ellipse(x, y, alto * 0.28, alto * 0.06, 0, 0, 7); c.fill(); c.restore(); }

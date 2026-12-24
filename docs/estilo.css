@@ -57,18 +57,19 @@ h1 { font-size: clamp(36px, min(5.3vw, 8.9vh), 82px); }
 .segue:hover { background: var(--amarelo); transform: translateY(2px); }
 #temporada .cabeca { padding-top: min(3.6vh, 34px); }
 #temporada h2 { font-size: clamp(30px, min(4.2vw, 6.6vh), 62px); }
-#temporada .apoio { margin-top: 8px; max-width: 32em; line-height: 1.25; }
+#temporada .apoio { margin-top: 12px; max-width: 32em; line-height: 1.25; }
 #temporada .posicoes { margin-top: min(1.6vh, 14px); }
-#temporada .conta b { font-size: clamp(76px, min(12vw, 18vh), 176px); min-width: 1.55em; }
+#temporada .conta b { font-size: clamp(70px, min(9.4vw, 15vh), 146px); min-width: 1.6em; }
+#temporada .conta { min-height: min(19vh, 172px); }
 .sinal .puxador, .jogada { position: absolute; top: 0; left: 0; }
 .puxador { width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: var(--creme); box-shadow: 0 0 0 4px var(--tinta), 0 6px 14px rgba(4, 16, 8, .7); cursor: grab; touch-action: pan-y; }
 .puxador::before { content: ''; position: absolute; inset: -9px; border-radius: 50%; }
 .puxador svg { width: 100%; height: 100%; fill: none; stroke: var(--tinta); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
-.sinal:has(.mais) .puxador { background: var(--amarelo); }
+.sinal:has(.mais) .puxador { background: var(--amarelo); } .sinal:has(.menos) .puxador { background: #a9dcea; }
 .segura .puxador { cursor: grabbing; }
 .jogada { white-space: nowrap; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.1; font-weight: 700; padding: 3px 9px 5px; border-radius: 4px; background: rgba(13, 38, 21, .82); pointer-events: none; }
 .jogada b { margin-left: 5px; font-weight: 400; color: var(--palha); }
-.jogada.mais b { color: var(--amarelo); font-weight: 700; } .jogada.menos b { color: var(--creme); font-weight: 700; }
+.jogada.mais b { color: var(--amarelo); font-weight: 700; } .jogada.menos b { color: #a9dcea; font-weight: 700; }
 .rodape { isolation: isolate; position: absolute; inset: auto var(--margem) 0; height: 78px; display: flex; align-items: center; gap: 28px; }
 .rodape .segue { position: static; }
 .rodape::before { content: ''; position: absolute; z-index: -1; inset: -16px calc(var(--margem) * -1) 0; background: linear-gradient(transparent, rgba(8, 24, 13, .86) 34px); }
@@ -82,7 +83,8 @@ h1 { font-size: clamp(36px, min(5.3vw, 8.9vh), 82px); }
 /* cenas 3, 4 e 5 */
 #temporada .cabeca, #anos .cabeca, #duelo .cabeca, #fecho .cabeca { padding-top: min(3.6vh, 34px); }
 #anos h2, #duelo h2, #fecho h2 { font-size: clamp(30px, min(4.2vw, 6.6vh), 62px); }
-#anos .apoio, #duelo .apoio, #fecho .apoio { margin-top: 10px; max-width: 32em; line-height: 1.25; }
+.apoio, .nota, .cena h2 { text-wrap: balance; }
+#anos .apoio, #duelo .apoio, #fecho .apoio { margin-top: 12px; max-width: 29em; line-height: 1.25; }
 #anos .conta b, #fecho .conta b { font-size: clamp(76px, min(12vw, 18vh), 176px); min-width: 1.35em; }
 #anos .puxador, #anos .jogada { position: absolute; top: 0; left: 0; } #anos .puxador { background: var(--amarelo); }
 #anos .legenda { flex: 1; flex-wrap: nowrap; align-items: center; line-height: 1.25; max-width: 60em; }
@@ -100,10 +102,12 @@ h1 { font-size: clamp(36px, min(5.3vw, 8.9vh), 82px); }
 .marcas span { padding: 5px 10px 6px; border-radius: 3px; font-size: 17px; font-weight: 700; line-height: 1.1; background: var(--creme); color: var(--tinta); } .marcas .modelo { background: var(--tinta); color: var(--creme); }
 .saiu .quem { color: var(--amarelo); font-weight: 700; }
 .lado .jogada { transition: transform .6s cubic-bezier(.3, .7, .3, 1); } .lado .jogada.pesou { box-shadow: inset 0 0 0 2px var(--amarelo); }
+#duelo.aberto .jogada:not(.pesou) { background: none; opacity: .72; text-shadow: 0 1px 4px #0c2413; }
 #duelo .outro, #duelo .legenda { visibility: hidden; } #duelo.aberto .legenda { visibility: visible; } #duelo.aberto .outro { visibility: visible; background: var(--amarelo); color: var(--tinta); border-color: var(--amarelo); }
 .rodape a { font-weight: 700; } .tese { min-height: 54px; display: flex; align-items: center; padding: 6px 24px 9px; border-radius: 4px; background: var(--amarelo); color: var(--tinta); font-size: 23px; text-decoration: none; transition: background .15s; } .tese:hover { background: #ffdb62; }
 
-#temporada .placar .legenda { margin-top: min(2.4vh, 20px); }
+#temporada .placar .legenda { margin-top: 6px; flex-wrap: nowrap; white-space: nowrap; gap: 20px; }
+.cena:not(#abertura) .cabeca::before { content: ''; position: absolute; z-index: -1; inset: 0 0 -10px; background: linear-gradient(90deg, rgba(23, 16, 12, .92) 0 30%, rgba(23, 16, 12, .5) 52%, rgba(23, 16, 12, .35) 58%, rgba(23, 16, 12, .72) 76%); } .cena:not(#abertura) .cabeca { isolation: isolate; }
 #temporada .posicoes span { color: var(--amarelo); font-weight: 700; } #temporada .posicoes [aria-pressed=true] { background: var(--amarelo); border-color: var(--amarelo); }
 .perfis { display: flex; align-items: center; gap: 8px; margin-right: auto; } .perfis .rotulo { font-weight: 700; margin-right: 6px; }
 .perfis button { border: 2px solid rgba(251, 240, 220, .55); border-radius: 4px; background: #1d1411; font-weight: 700; font-size: 19px; line-height: 1.05; min-height: 48px; padding: 7px 14px 9px; }
@@ -129,14 +133,14 @@ h1 { font-size: clamp(36px, min(5.3vw, 8.9vh), 82px); }
   .ponta { top: calc(var(--h) * .6); }
   #temporada h2 { font-size: clamp(27px, 7.7vw, 34px); }
   #temporada .apoio { font-size: 17px; margin-top: 6px; }
-  #temporada .placar { margin-top: 10px; } #temporada .conta b { font-size: 66px; min-width: 0; } #temporada .conta { font-size: 19px; align-items: center; } #temporada .compara { font-size: 16px; margin-top: 2px; }
+  #temporada .placar { margin-top: 10px; } #temporada .conta b { font-size: 60px; min-width: 0; } #temporada .conta { font-size: 18px; align-items: center; } #temporada .compara { font-size: 16px; margin-top: 2px; }
   #anos .placar, #duelo .placar, #fecho .placar { margin-top: 10px; } #anos .conta b, #fecho .conta b { font-size: 66px; min-width: 0; } #anos h2, #duelo h2, #fecho h2 { font-size: clamp(27px, 7.7vw, 34px); } #anos .apoio, #duelo .apoio, #fecho .apoio { font-size: 17px; margin-top: 6px; }
   #anos .conta, #duelo .conta, #fecho .conta { font-size: 19px; align-items: center; } #anos .compara, #duelo .compara, #fecho .compara { font-size: 16px; line-height: 1.2; margin-top: 2px; }
   #anos .conta b, #fecho .conta b { font-size: 84px; } #anos .conta { min-height: 92px; } #anos .compara, #fecho .compara { font-size: 17px; }
   .pontos { gap: 12px; font-size: 15px; } #duelo .pontos b { font-size: 46px; margin-bottom: 7px; } #duelo .conta { min-height: 82px; }
   .ficha { left: 12px; right: 12px; top: 0; transform: none; width: auto; padding: 0; background: none; display: grid; grid-template-columns: 1fr auto; column-gap: 8px; } .ficha h3 { font-size: 20px; } .ficha .quem { font-size: 16px; margin-top: 0; grid-column: 1; } .aposta, .marcas { grid-column: 2; grid-row: 1 / 3; margin: 0; align-self: center; } .aposta { font-size: 17px; min-height: 42px; padding: 6px 12px 8px; } .marcas { justify-content: flex-end; } .marcas span { font-size: 14px; padding: 4px 7px 5px; }
   #abertura .segue { right: auto; left: 50%; bottom: 88px; margin-left: -62px; }
-  #duelo .rodape { flex-wrap: wrap; align-content: flex-start; justify-content: flex-end; } #duelo .legenda { width: 100%; order: 3; } #duelo .legenda .so { font-weight: 400; } .rodape .outro { white-space: nowrap; }
+  #duelo .rodape { height: 108px; flex-wrap: wrap; align-content: flex-start; justify-content: flex-end; } #duelo .legenda { width: 100%; order: 3; } #duelo .legenda .so { font-weight: 400; } .rodape .outro { white-space: nowrap; }
   #duelo .jogada { font-size: 15.5px; padding: 1px 7px 3px; }
   #anos .legenda { flex-wrap: wrap; } #fecho .rodape { flex-wrap: wrap; align-content: flex-start; height: 142px; } #fecho .tese { order: -1; width: 100%; justify-content: center; } #fecho .legenda { width: 48%; } .codigo { font-size: 16px; }
   .puxador { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
@@ -144,11 +148,11 @@ h1 { font-size: clamp(36px, min(5.3vw, 8.9vh), 82px); }
   .rodape { height: 136px; align-items: flex-start; padding-top: 6px; gap: 10px; inset: auto 12px 0; }
   .legenda { font-size: 15px; line-height: 1.25; gap: 0 12px; } .legenda .so { width: 100%; } .legenda .firme::before, .legenda .leve::before { width: 20px; margin-right: 5px; }
   #temporada .rodape { height: 176px; flex-wrap: wrap; align-content: flex-start; justify-content: flex-end; gap: 8px; } .perfis { order: 2; width: 100%; gap: 8px; } .perfis .rotulo { display: none; } .perfis button { flex: 1 1 0; font-size: 15px; min-height: 42px; padding: 3px 6px 5px; } .perfis [data-perfil=medio] { flex: 0 0 70px; }
-  #temporada .cabeca { z-index: 2; } #temporada .placar .legenda { position: fixed; bottom: 128px; left: 12px; width: 210px; margin: 0; }
+  #temporada .cabeca { z-index: 2; } #temporada .conta { min-height: 96px; } #temporada .placar .legenda { position: fixed; bottom: 128px; left: 12px; width: 210px; margin: 0; flex-wrap: wrap; gap: 0 12px; }
   .rodape .zerar { font-size: 16px; min-height: 40px; padding: 6px 10px 8px; } .rodape .segue { font-size: 16px; min-height: 40px; padding: 6px 10px 8px; white-space: nowrap; }
 }
 @media (max-width: 759px) and (max-height: 790px) { /* telas curtas: fica o que se usa */
-  #duelo .apoio { display: none; } #temporada .legenda .firme, #temporada .legenda .leve { display: none; } #temporada .placar .legenda { width: 190px; bottom: 140px; } .sinal .puxador { width: 36px; height: 36px; margin: -18px 0 0 -18px; } .sinal .jogada { font-size: 15.5px; padding: 1px 7px 3px; } #fecho .rodape { height: 158px; } #temporada .rodape { height: 176px; } #duelo .rodape { height: 126px; }
+  #duelo .apoio { display: none; } #temporada .legenda .firme, #temporada .legenda .leve { display: none; } #temporada .placar .legenda { width: 190px; bottom: 140px; } .sinal .puxador { width: 36px; height: 36px; margin: -18px 0 0 -18px; } .sinal .jogada { font-size: 15.5px; padding: 1px 7px 3px; } #fecho .rodape { height: 158px; } #temporada .rodape { height: 176px; } #duelo .rodape { height: 104px; }
 }
 @media (max-width: 759px) and (max-height: 690px) {
   #temporada .apoio, #anos .apoio, #fecho .apoio, #duelo .legenda { display: none !important; } #temporada .rodape { height: 116px; } #temporada .perfis { display: none; } #temporada .placar .legenda { bottom: 80px; } #temporada .placar .legenda .so { display: block; } #duelo .ficha .quem { font-size: 14px; } #duelo .rodape { height: 60px; } #duelo .jogada { font-size: 14px; }

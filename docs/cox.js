@@ -14,7 +14,7 @@ export const SINAIS = {
   QB: [
     // abaixo de 7% (percentil 25) está quem quase não entrou em campo, e ali as duas medidas deixam de andar juntas
     { nome: 'team_pass_attempts_share', de: 1, ate: 0.07, passo: 0.01, firme: true, junto: { nome: 'offense_pct', a: 0.369, b: 0.633 }, texto: v => `${Math.round(v * 100)}% dos passes do time`, rotulo: 'Parte dos passes do time que ele lançou' },
-    { nome: 'passer_rating', de: 115, ate: 41, passo: 1, firme: true, texto: v => `nota de passe ${Math.round(v)}`, rotulo: 'Nota de passe, de 0 a 158' },
+    { nome: 'passer_rating', de: 115, ate: 41, passo: 1, firme: true, texto: v => `nota de passe ${Math.round(v)} de 158`, rotulo: 'Nota de passe, de 0 a 158' },
     { nome: 'observed_career_lag_td_pct', de: 0.063, ate: 0.024, passo: 0.001, texto: v => `${virgula(v * 100)}% de touchdowns`, rotulo: 'Passes que viraram touchdown na carreira' },
   ],
   WR: [
@@ -54,4 +54,7 @@ export function criarCox(modelo) {
 }
 
 export const vezes = r => r >= 10 ? '10+' : r < 0.1 ? '0,1' : virgula(r, r < 0.5 ? 2 : 1);
-export const porcento = w => { const r = Math.exp(w); return r >= 1.995 ? `${virgula(r)}×` : `${r >= 1 ? '+' : '−'}${Math.round(Math.abs(r - 1) * 100)}%`; };
+// o efeito de um sinal como multiplicador: ×1,63 aumenta o risco em 63%
+export const fator = w => virgula(Math.exp(w), 2);
+// o valor sozinho, para as pontas do trilho
+export const ponta = (s, v) => s.nome === 'depth_team' ? (v < 2 ? 'titular' : '2º reserva') : s.nome === 'games_missed' ? `${v}` : s.nome === 'height' ? `${virgula(v * 0.0254, 2)} m` : s.nome === 'age' ? `${v} anos` : s.texto(v).match(/[\d,]+%?/)[0];

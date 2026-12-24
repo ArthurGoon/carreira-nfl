@@ -53,8 +53,10 @@ def copiar(tese: Path):
         cru = pd.read_csv(tese / f"Inferência/Preparação Modelagem/resultados/df_cox_{p}.csv")
         for perfil, regra in PERFIS[p].items():
             g = cru.query(regra)
-            perfis += [[p, perfil, len(g), s, g[s].median()] for s in SINAIS[p]]
-    pd.DataFrame(perfis, columns=["posicao", "perfil", "temporadas", "covariavel", "mediana"]).to_csv(
+            # quem saiu ao fim da temporada, até 2022: as duas últimas ainda não dizem quem saiu de vez
+            fim = g[g.season <= 2022].event
+            perfis += [[p, perfil, len(g), len(fim), int(fim.sum()), s, g[s].median()] for s in SINAIS[p]]
+    pd.DataFrame(perfis, columns=["posicao", "perfil", "temporadas", "ate_2022", "sairam", "covariavel", "mediana"]).to_csv(
         AQUI / "perfis.csv", index=False)
     sinais[["media", "p5", "p95"]] = faixas
     sinais.to_csv(AQUI / "sinais.csv", index=False)
@@ -149,6 +151,8 @@ def montar():
              for a, s, f in zip(anos.ano, anos.soma, faixa, strict=True)]
     perfis = {p: {n: h.set_index("covariavel").mediana.round(4).to_dict() for n, h in g.groupby("perfil")}
               for p, g in pd.read_csv(AQUI / "perfis.csv").groupby("posicao")}
+    for (p, n), h in pd.read_csv(AQUI / "perfis.csv").groupby(["posicao", "perfil"]):
+        perfis[p][n]["sairam"] = round(100 * (h.sairam / h.ate_2022).iloc[0].item())
     return {"saida": saida, "cox": modelo, "perfis": perfis, "anos": aalen, "c": c, "erra_mais_de_um_ano": erra,
             "duelos": duelos}
 

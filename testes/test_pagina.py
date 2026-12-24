@@ -101,7 +101,7 @@ def test_quem_perde_a_temporada_nao_concentra_a_bola():
 
 def test_nove_sinais_firmes():
     firmes = no_node("Object.values(SINAIS).flat().filter(s => s.firme).map(s => s.junto ? 2 : 1)")
-    assert sum(firmes) == 9 and "Nove sinais vão no mesmo sentido nos três" in HTML
+    assert sum(firmes) == 9 and "Nove sinais apontam para o mesmo lado nos três" in HTML
 
 
 def test_peso_ano_a_ano():
@@ -129,6 +129,8 @@ def test_lancador_quase_sem_passes():
 def test_perfis_sao_medianas_da_base_e_ficam_na_escala():
     q = pd.read_csv(RAIZ / "dados/perfis.csv")
     assert (q.temporadas > 150).all()
+    assert {p: (v["reserva"]["sairam"], v["titular"]["sairam"]) for p, v in DADOS["perfis"].items()} == {
+        "QB": (24, 3), "RB": (40, 6), "WR": (40, 1)}
     r = no_node("Object.fromEntries(Object.entries(D.perfis).map(([p, g]) => [p, Object.fromEntries("
                 "Object.entries(g).map(([n, v]) => [n, cox.risco(p, cox.perfil(p, v))]))]))")
     for p in r:

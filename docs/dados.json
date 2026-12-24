@@ -96,13 +96,15 @@
     "passer_rating": 75.64,
     "team_pass_attempts_share": 0.0314,
     "offense_pct": 0.2538,
-    "observed_career_lag_td_pct": 0.0364
+    "observed_career_lag_td_pct": 0.0364,
+    "sairam": 24
    },
    "titular": {
     "passer_rating": 94.2,
     "team_pass_attempts_share": 0.9896,
     "offense_pct": 0.982,
-    "observed_career_lag_td_pct": 0.0484
+    "observed_career_lag_td_pct": 0.0484,
+    "sairam": 3
    }
   },
   "RB": {
@@ -110,13 +112,15 @@
     "games_missed": 12.0,
     "team_rushing_yards_share": 0.0293,
     "depth_team": 3.0,
-    "observed_career_lag_ypc": 4.1239
+    "observed_career_lag_ypc": 4.1239,
+    "sairam": 40
    },
    "titular": {
     "games_missed": 0.0,
     "team_rushing_yards_share": 0.5541,
     "depth_team": 1.0,
-    "observed_career_lag_ypc": 4.454
+    "observed_career_lag_ypc": 4.454,
+    "sairam": 6
    }
   },
   "WR": {
@@ -124,13 +128,15 @@
     "team_targets_share": 0.0145,
     "age": 24.0,
     "games_missed": 13.0,
-    "height": 73.0
+    "height": 73.0,
+    "sairam": 40
    },
    "titular": {
     "team_targets_share": 0.2614,
     "age": 25.0,
     "games_missed": 0.0,
-    "height": 73.0
+    "height": 73.0,
+    "sairam": 1
    }
   }
  },

@@ -22,11 +22,121 @@
    74
   ]
  },
- "sinais": {
-  "RB": 55,
-  "QB": -35,
-  "WR": -51
+ "cox": {
+  "QB": {
+   "observed_career_lag_td_pct": {
+    "beta": -0.46773,
+    "media": 0.04278,
+    "dp": 0.0104
+   },
+   "offense_pct": {
+    "beta": 0.53486,
+    "media": 0.70748,
+    "dp": 0.3331
+   },
+   "passer_rating": {
+    "beta": -0.43483,
+    "media": 84.69136,
+    "dp": 21.2993
+   },
+   "team_pass_attempts_share": {
+    "beta": -1.24142,
+    "media": 0.47169,
+    "dp": 0.3857
+   }
+  },
+  "RB": {
+   "depth_team": {
+    "beta": 0.15566,
+    "media": 1.93122,
+    "dp": 0.7451
+   },
+   "games_missed": {
+    "beta": 0.43663,
+    "media": 6.28336,
+    "dp": 5.1084
+   },
+   "observed_career_lag_ypc": {
+    "beta": -0.19761,
+    "media": 4.32716,
+    "dp": 0.4647
+   },
+   "team_rushing_yards_share": {
+    "beta": -0.68571,
+    "media": 0.22717,
+    "dp": 0.2166
+   }
+  },
+  "WR": {
+   "age": {
+    "beta": 0.52481,
+    "media": 25.38093,
+    "dp": 2.9984
+   },
+   "games_missed": {
+    "beta": 0.24288,
+    "media": 6.03041,
+    "dp": 5.1124
+   },
+   "height": {
+    "beta": 0.12306,
+    "media": 72.53523,
+    "dp": 2.3542
+   },
+   "team_targets_share": {
+    "beta": -1.29869,
+    "media": 0.10818,
+    "dp": 0.0917
+   }
+  }
  },
+ "anos": [
+  {
+   "ano": 1,
+   "soma": 0.0,
+   "faixa": 0.0
+  },
+  {
+   "ano": 2,
+   "soma": 13.4,
+   "faixa": 5.7
+  },
+  {
+   "ano": 3,
+   "soma": 24.6,
+   "faixa": 8.4
+  },
+  {
+   "ano": 4,
+   "soma": 35.5,
+   "faixa": 11.0
+  },
+  {
+   "ano": 5,
+   "soma": 45.3,
+   "faixa": 14.1
+  },
+  {
+   "ano": 6,
+   "soma": 53.4,
+   "faixa": 17.6
+  },
+  {
+   "ano": 7,
+   "soma": 56.8,
+   "faixa": 23.6
+  },
+  {
+   "ano": 8,
+   "soma": 65.8,
+   "faixa": 27.5
+  },
+  {
+   "ano": 9,
+   "soma": 76.4,
+   "faixa": 34.8
+  }
+ ],
  "c": {
   "QB": 0.709,
   "RB": 0.704,
@@ -39,50 +149,90 @@
  },
  "duelos": [
   {
-   "temporada": 2019,
+   "temporada": 2020,
    "posicao": "RB",
    "par": [
     {
-     "nome": "Saquon Barkley",
-     "idade": 22,
-     "anos": 2,
-     "fora": 3,
-     "campo": 83,
-     "ultima": null,
-     "risco": 0.5367
+     "nome": "Latavius Murray",
+     "idade": 30,
+     "anos": 8,
+     "valores": {
+      "depth_team": 2.0,
+      "games_missed": 1.0,
+      "observed_career_lag_ypc": 4.1098,
+      "team_rushing_yards_share": 0.268
+     },
+     "pesos": {
+      "depth_team": 0.014,
+      "games_missed": -0.452,
+      "observed_career_lag_ypc": 0.092,
+      "team_rushing_yards_share": -0.129
+     },
+     "ultima": 2023,
+     "risco": 1.107
     },
     {
-     "nome": "Adrian Peterson",
-     "idade": 34,
-     "anos": 13,
-     "fora": 1,
-     "campo": 46,
-     "ultima": 2021,
-     "risco": 1.28
+     "nome": "Nick Chubb",
+     "idade": 24,
+     "anos": 3,
+     "valores": {
+      "depth_team": 1.0,
+      "games_missed": 6.0,
+      "observed_career_lag_ypc": 5.11,
+      "team_rushing_yards_share": 0.372
+     },
+     "pesos": {
+      "depth_team": -0.195,
+      "games_missed": -0.024,
+      "observed_career_lag_ypc": -0.333,
+      "team_rushing_yards_share": -0.459
+     },
+     "ultima": null,
+     "risco": 0.7088
     }
    ]
   },
   {
-   "temporada": 2020,
+   "temporada": 2018,
    "posicao": "WR",
    "par": [
     {
-     "nome": "Marquise Brown",
-     "idade": 23,
-     "anos": 2,
-     "fora": 0,
-     "campo": 78,
-     "ultima": null,
-     "risco": 0.4493
+     "nome": "Emmanuel Sanders",
+     "idade": 31,
+     "anos": 9,
+     "valores": {
+      "age": 31.0,
+      "games_missed": 4.0,
+      "height": 71.0,
+      "team_targets_share": 0.1916
+     },
+     "pesos": {
+      "age": 0.984,
+      "games_missed": -0.096,
+      "height": -0.08,
+      "team_targets_share": -1.181
+     },
+     "ultima": 2021,
+     "risco": 0.7735
     },
     {
-     "nome": "Emmanuel Sanders",
-     "idade": 33,
-     "anos": 11,
-     "fora": 3,
-     "campo": 62,
-     "ultima": 2021,
-     "risco": 0.8366
+     "nome": "Tyler Lockett",
+     "idade": 25,
+     "anos": 4,
+     "valores": {
+      "age": 25.0,
+      "games_missed": 0.0,
+      "height": 70.0,
+      "team_targets_share": 0.2574
+     },
+     "pesos": {
+      "age": -0.067,
+      "games_missed": -0.286,
+      "height": -0.133,
+      "team_targets_share": -2.113
+     },
+     "ultima": null,
+     "risco": 0.434
     }
    ]
   },
@@ -91,20 +241,36 @@
    "posicao": "QB",
    "par": [
     {
-     "nome": "Tyrod Taylor",
-     "idade": 30,
-     "anos": 9,
-     "fora": 12,
-     "campo": 12,
+     "nome": "Gardner Minshew",
+     "idade": 23,
+     "anos": 1,
+     "valores": {
+      "observed_career_lag_td_pct": null,
+      "team_pass_attempts_share": 0.7986,
+      "passer_rating": 92.34
+     },
+     "pesos": {
+      "observed_career_lag_td_pct": 0,
+      "team_pass_attempts_share": -0.647,
+      "passer_rating": -0.156
+     },
      "ultima": null,
-     "risco": 5.303
+     "risco": 1.883
     },
     {
      "nome": "Philip Rivers",
      "idade": 37,
      "anos": 16,
-     "fora": 0,
-     "campo": 98,
+     "valores": {
+      "observed_career_lag_td_pct": 0.0546,
+      "team_pass_attempts_share": 0.9896,
+      "passer_rating": 91.51
+     },
+     "pesos": {
+      "observed_career_lag_td_pct": -0.533,
+      "team_pass_attempts_share": -1.237,
+      "passer_rating": -0.139
+     },
      "ultima": 2020,
      "risco": 1.175
     }
@@ -115,142 +281,42 @@
    "posicao": "RB",
    "par": [
     {
-     "nome": "Derrick Henry",
-     "idade": 27,
-     "anos": 6,
-     "fora": 9,
-     "campo": 71,
-     "ultima": null,
-     "risco": 0.7392
-    },
-    {
-     "nome": "David Johnson",
-     "idade": 29,
-     "anos": 7,
-     "fora": 6,
-     "campo": 42,
-     "ultima": 2022,
-     "risco": 1.112
-    }
-   ]
-  },
-  {
-   "temporada": 2021,
-   "posicao": "QB",
-   "par": [
-    {
-     "nome": "Marcus Mariota",
-     "idade": 27,
-     "anos": 7,
-     "fora": 12,
-     "campo": 3,
-     "ultima": null,
-     "risco": 7.086
-    },
-    {
-     "nome": "Ben Roethlisberger",
-     "idade": 39,
-     "anos": 18,
-     "fora": 2,
-     "campo": 99,
+     "nome": "Carlos Hyde",
+     "idade": 30,
+     "anos": 8,
+     "valores": {
+      "depth_team": 2.0,
+      "games_missed": 6.0,
+      "observed_career_lag_ypc": 4.0956,
+      "team_rushing_yards_share": 0.1468
+     },
+     "pesos": {
+      "depth_team": 0.014,
+      "games_missed": -0.024,
+      "observed_career_lag_ypc": 0.098,
+      "team_rushing_yards_share": 0.254
+     },
      "ultima": 2021,
-     "risco": 4.784
-    }
-   ]
-  },
-  {
-   "temporada": 2019,
-   "posicao": "QB",
-   "par": [
+     "risco": 1.151
+    },
     {
-     "nome": "Patrick Mahomes",
+     "nome": "Alexander Mattison",
      "idade": 23,
      "anos": 3,
-     "fora": 2,
-     "campo": 94,
+     "valores": {
+      "depth_team": 2.0,
+      "games_missed": 2.0,
+      "observed_career_lag_ypc": 4.5714,
+      "team_rushing_yards_share": 0.2452
+     },
+     "pesos": {
+      "depth_team": 0.014,
+      "games_missed": -0.366,
+      "observed_career_lag_ypc": -0.104,
+      "team_rushing_yards_share": -0.057
+     },
      "ultima": null,
-     "risco": 1.179
-    },
-    {
-     "nome": "Cam Newton",
-     "idade": 30,
-     "anos": 9,
-     "fora": 14,
-     "campo": 100,
-     "ultima": 2021,
-     "risco": 4.71
-    }
-   ]
-  },
-  {
-   "temporada": 2020,
-   "posicao": "WR",
-   "par": [
-    {
-     "nome": "Larry Fitzgerald",
-     "idade": 37,
-     "anos": 17,
-     "fora": 4,
-     "campo": 80,
-     "ultima": 2020,
-     "risco": 1.338
-    },
-    {
-     "nome": "A.J. Brown",
-     "idade": 23,
-     "anos": 2,
-     "fora": 2,
-     "campo": 81,
-     "ultima": null,
-     "risco": 0.5651
-    }
-   ]
-  },
-  {
-   "temporada": 2020,
-   "posicao": "QB",
-   "par": [
-    {
-     "nome": "Derek Carr",
-     "idade": 29,
-     "anos": 7,
-     "fora": 0,
-     "campo": 93,
-     "ultima": null,
-     "risco": 0.6583
-    },
-    {
-     "nome": "Ryan Fitzpatrick",
-     "idade": 37,
-     "anos": 16,
-     "fora": 7,
-     "campo": 84,
-     "ultima": 2021,
-     "risco": 4.076
-    }
-   ]
-  },
-  {
-   "temporada": 2019,
-   "posicao": "WR",
-   "par": [
-    {
-     "nome": "Trent Sherfield",
-     "idade": 23,
-     "anos": 2,
-     "fora": 9,
-     "campo": 51,
-     "ultima": null,
-     "risco": 0.8744
-    },
-    {
-     "nome": "Justin Hardy",
-     "idade": 27,
-     "anos": 5,
-     "fora": 5,
-     "campo": 19,
-     "ultima": 2019,
-     "risco": 0.9523
+     "risco": 0.8945
     }
    ]
   },
@@ -259,22 +325,250 @@
    "posicao": "RB",
    "par": [
     {
-     "nome": "D'Onta Foreman",
-     "idade": 24,
+     "nome": "James Conner",
+     "idade": 25,
      "anos": 4,
-     "fora": 14,
-     "campo": 4,
+     "valores": {
+      "depth_team": 1.0,
+      "games_missed": 5.0,
+      "observed_career_lag_ypc": 4.3554,
+      "team_rushing_yards_share": 0.5198
+     },
+     "pesos": {
+      "depth_team": -0.195,
+      "games_missed": -0.11,
+      "observed_career_lag_ypc": -0.012,
+      "team_rushing_yards_share": -0.926
+     },
      "ultima": null,
-     "risco": 1.88
+     "risco": 0.7164
     },
     {
-     "nome": "Todd Gurley",
-     "idade": 26,
-     "anos": 6,
-     "fora": 2,
-     "campo": 50,
+     "nome": "Devonta Freeman",
+     "idade": 28,
+     "anos": 7,
+     "valores": {
+      "depth_team": 2.0,
+      "games_missed": 12.0,
+      "observed_career_lag_ypc": 4.1867,
+      "team_rushing_yards_share": 0.0976
+     },
+     "pesos": {
+      "depth_team": 0.014,
+      "games_missed": 0.489,
+      "observed_career_lag_ypc": 0.06,
+      "team_rushing_yards_share": 0.41
+     },
+     "ultima": 2021,
+     "risco": 1.109
+    }
+   ]
+  },
+  {
+   "temporada": 2019,
+   "posicao": "WR",
+   "par": [
+    {
+     "nome": "Deebo Samuel",
+     "idade": 23,
+     "anos": 1,
+     "valores": {
+      "age": 23.0,
+      "games_missed": 1.0,
+      "height": 72.0,
+      "team_targets_share": 0.1597
+     },
+     "pesos": {
+      "age": -0.417,
+      "games_missed": -0.239,
+      "height": -0.028,
+      "team_targets_share": -0.73
+     },
+     "ultima": null,
+     "risco": 0.6741
+    },
+    {
+     "nome": "T.Y. Hilton",
+     "idade": 29,
+     "anos": 8,
+     "valores": {
+      "age": 29.0,
+      "games_missed": 6.0,
+      "height": 70.0,
+      "team_targets_share": 0.1447
+     },
+     "pesos": {
+      "age": 0.633,
+      "games_missed": -0.001,
+      "height": -0.133,
+      "team_targets_share": -0.517
+     },
+     "ultima": 2022,
+     "risco": 0.845
+    }
+   ]
+  },
+  {
+   "temporada": 2018,
+   "posicao": "QB",
+   "par": [
+    {
+     "nome": "Baker Mayfield",
+     "idade": 23,
+     "anos": 1,
+     "valores": {
+      "observed_career_lag_td_pct": null,
+      "team_pass_attempts_share": 0.8474,
+      "passer_rating": 95.52
+     },
+     "pesos": {
+      "observed_career_lag_td_pct": 0,
+      "team_pass_attempts_share": -0.798,
+      "passer_rating": -0.221
+     },
+     "ultima": null,
+     "risco": 0.5526
+    },
+    {
+     "nome": "Ryan Fitzpatrick",
+     "idade": 35,
+     "anos": 14,
+     "valores": {
+      "observed_career_lag_td_pct": 0.0472,
+      "team_pass_attempts_share": 0.4028,
+      "passer_rating": 105.47
+     },
+     "pesos": {
+      "observed_career_lag_td_pct": -0.199,
+      "team_pass_attempts_share": 0.317,
+      "passer_rating": -0.424
+     },
+     "ultima": 2021,
+     "risco": 1.736
+    }
+   ]
+  },
+  {
+   "temporada": 2019,
+   "posicao": "QB",
+   "par": [
+    {
+     "nome": "Drew Brees",
+     "idade": 40,
+     "anos": 19,
+     "valores": {
+      "observed_career_lag_td_pct": 0.0567,
+      "team_pass_attempts_share": 0.6504,
+      "passer_rating": 117.49
+     },
+     "pesos": {
+      "observed_career_lag_td_pct": -0.625,
+      "team_pass_attempts_share": -0.311,
+      "passer_rating": -0.67
+     },
      "ultima": 2020,
-     "risco": 0.6717
+     "risco": 2.11
+    },
+    {
+     "nome": "Kyle Allen",
+     "idade": 23,
+     "anos": 2,
+     "valores": {
+      "observed_career_lag_td_pct": null,
+      "team_pass_attempts_share": 0.7741,
+      "passer_rating": 82.62
+     },
+     "pesos": {
+      "observed_career_lag_td_pct": 0,
+      "team_pass_attempts_share": -0.537,
+      "passer_rating": 0.042
+     },
+     "ultima": null,
+     "risco": 2.208
+    }
+   ]
+  },
+  {
+   "temporada": 2019,
+   "posicao": "QB",
+   "par": [
+    {
+     "nome": "Eli Manning",
+     "idade": 38,
+     "anos": 16,
+     "valores": {
+      "observed_career_lag_td_pct": 0.0444,
+      "team_pass_attempts_share": 0.2411,
+      "passer_rating": 85.48
+     },
+     "pesos": {
+      "observed_career_lag_td_pct": -0.073,
+      "team_pass_attempts_share": 1.168,
+      "passer_rating": -0.016
+     },
+     "ultima": 2019,
+     "risco": 5.089
+    },
+    {
+     "nome": "Carson Wentz",
+     "idade": 26,
+     "anos": 4,
+     "valores": {
+      "observed_career_lag_td_pct": 0.0493,
+      "team_pass_attempts_share": 0.9917,
+      "passer_rating": 94.16
+     },
+     "pesos": {
+      "observed_career_lag_td_pct": -0.293,
+      "team_pass_attempts_share": -1.226,
+      "passer_rating": -0.193
+     },
+     "ultima": null,
+     "risco": 1.788
+    }
+   ]
+  },
+  {
+   "temporada": 2020,
+   "posicao": "WR",
+   "par": [
+    {
+     "nome": "Golden Tate",
+     "idade": 32,
+     "anos": 11,
+     "valores": {
+      "age": 32.0,
+      "games_missed": 4.0,
+      "height": 71.0,
+      "team_targets_share": 0.1069
+     },
+     "pesos": {
+      "age": 1.159,
+      "games_missed": -0.096,
+      "height": -0.08,
+      "team_targets_share": 0.018
+     },
+     "ultima": 2020,
+     "risco": 0.6573
+    },
+    {
+     "nome": "Lil'Jordan Humphrey",
+     "idade": 22,
+     "anos": 2,
+     "valores": {
+      "age": 22.0,
+      "games_missed": 15.0,
+      "height": 76.0,
+      "team_targets_share": 0.0019
+     },
+     "pesos": {
+      "age": -0.592,
+      "games_missed": 0.426,
+      "height": 0.181,
+      "team_targets_share": 1.505
+     },
+     "ultima": null,
+     "risco": 1.608
     }
    ]
   }

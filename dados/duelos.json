@@ -1,12 +1,12 @@
 [
- [2019, "RB", "Saquon Barkley", "Adrian Peterson"],
- [2020, "WR", "Marquise Brown", "Emmanuel Sanders"],
- [2019, "QB", "Tyrod Taylor", "Philip Rivers"],
- [2021, "RB", "Derrick Henry", "David Johnson"],
- [2021, "QB", "Marcus Mariota", "Ben Roethlisberger"],
- [2019, "QB", "Patrick Mahomes", "Cam Newton"],
- [2020, "WR", "Larry Fitzgerald", "A.J. Brown"],
- [2020, "QB", "Derek Carr", "Ryan Fitzpatrick"],
- [2019, "WR", "Trent Sherfield", "Justin Hardy"],
- [2020, "RB", "D'Onta Foreman", "Todd Gurley"]
+ [2020, "RB", "Latavius Murray", "Nick Chubb"],
+ [2018, "WR", "Emmanuel Sanders", "Tyler Lockett"],
+ [2019, "QB", "Gardner Minshew", "Philip Rivers"],
+ [2021, "RB", "Carlos Hyde", "Alexander Mattison"],
+ [2020, "RB", "James Conner", "Devonta Freeman"],
+ [2019, "WR", "Deebo Samuel", "T.Y. Hilton"],
+ [2018, "QB", "Baker Mayfield", "Ryan Fitzpatrick"],
+ [2019, "QB", "Drew Brees", "Kyle Allen"],
+ [2019, "QB", "Eli Manning", "Carson Wentz"],
+ [2020, "WR", "Golden Tate", "Lil'Jordan Humphrey"]
 ]

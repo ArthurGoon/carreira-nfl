@@ -19,76 +19,68 @@
 <link rel="preload" href="fontes/bonum.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/heros-negrito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="estadio.webp" as="image">
+<link rel="preload" href="plano.webp" as="image">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<main>
-<section class="palco" id="palco" aria-labelledby="t1">
-  <canvas id="campo" role="img" aria-label="Cem jogadores em um campo de futebol americano. Os que jogam no máximo mais uma temporada correm para o túnel."></canvas>
-  <div class="topo">
-    <div class="pergunta">
-      <p class="autor"><a href="https://github.com/ArthurGoon">Arthur Gon</a></p>
-      <h1 id="t1">Quem está perto de deixar a NFL?</h1>
-      <p class="apoio">Um modelo agrupou jogadores de futebol americano por risco.</p>
-      <div class="posicoes" id="posicoes" role="group" aria-label="Posição dos jogadores">
-        <span id="convite">Troque a posição</span>
+<main id="rolo">
+<div class="palco" id="palco">
+  <img class="chao" id="chao" src="plano.webp" alt="" width="2700" height="1296">
+  <div class="estadio" id="estadio"></div><div class="estadio" id="grama"></div>
+  <canvas id="tela" role="img" aria-label="Campo de futebol americano. Na abertura, cem jogadores: os que jogam no máximo mais uma temporada correm para o túnel."></canvas>
+  <div class="bola" id="bola">
+    <img src="bola.webp" alt="" width="1800" height="900" draggable="false">
+    <span class="ponta menor">menor <br>risco</span><span class="ponta maior">maior <br>risco</span>
+    <div class="alca" id="alca" role="slider" tabindex="0" aria-label="Grupo de risco" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M23 20 11 32l12 12M41 20l12 12-12 12"/></svg>
+      <span class="verbo">Arraste até o maior risco</span>
+    </div>
+  </div>
+
+  <section class="cena" id="abertura" aria-labelledby="t1">
+    <div class="cabeca">
+      <div class="pergunta">
+        <p class="autor"><a href="https://github.com/ArthurGoon">Arthur Gon</a></p>
+        <h1 id="t1" tabindex="-1">Quem está perto de deixar a NFL?</h1>
+        <p class="apoio">1.151 jogadores, de 2012 a 2024. Metade dos <span id="metade">corredores sai em até 5 anos</span>.</p>
+        <div class="posicoes" role="group" aria-label="Posição dos jogadores">
+        <span id="convite">Troque a posição</span><button type="button" data-posicao="QB" aria-pressed="false">Lança<small>quarterback</small></button>
+        <button type="button" data-posicao="RB" aria-pressed="true">Corre<small>running back</small></button>
+        <button type="button" data-posicao="WR" aria-pressed="false">Recebe<small>wide receiver</small></button>
+      </div>
+      </div>
+      <div class="placar" aria-live="polite">
+        <div class="conta"><b id="numero">10</b><div><p>em 100 <span id="quem">corredores</span> jogam no máximo mais uma temporada</p>
+        <p class="compara" id="compara">É o grupo de menor risco.</p></div></div>
+      </div>
+    </div>
+    <button type="button" class="segue" data-ir="1">Por quê?</button>
+  </section>
+
+  <section class="cena" id="temporada" aria-labelledby="t2">
+    <div class="cabeca">
+      <div class="pergunta">
+        <h2 id="t2" tabindex="-1">No corredor, pesa ficar fora</h2>
+        <p class="apoio">Arraste os sinais de uma temporada. As setas se somam e levam o jogador na direção do túnel.</p>
+        <div class="posicoes" role="group" aria-label="Posição dos jogadores">
         <button type="button" data-posicao="QB" aria-pressed="false">Lança<small>quarterback</small></button>
         <button type="button" data-posicao="RB" aria-pressed="true">Corre<small>running back</small></button>
         <button type="button" data-posicao="WR" aria-pressed="false">Recebe<small>wide receiver</small></button>
       </div>
+      </div>
+      <div class="placar" aria-live="polite">
+        <div class="conta"><b class="vezes">1,0</b><div><p><span class="palavra">vez</span> o risco de sair de um <span class="quem">corredor</span> médio</p>
+        <p class="compara nota">Todos os sinais na média.</p></div></div>
+      </div>
     </div>
-    <div class="placar" aria-live="polite">
-      <div class="conta"><b id="numero">10</b><div><p>em 100 <span id="quem">corredores</span> jogam no máximo mais uma temporada</p>
-      <p class="compara" id="compara">É o grupo de menor risco.</p></div></div>
+    <div class="sinais"></div>
+    <div class="rodape">
+      <p class="legenda"><span class="so">É associação, não causa.</span><span class="firme">firme nos três modelos</span><span class="leve">a acompanhar</span></p>
+      <button type="button" class="zerar">Voltar à média</button>
+      <button type="button" class="segue" data-ir="2">E com os anos?</button>
     </div>
-  </div>
-  <div class="bola" id="bola">
-    <img src="bola.webp" alt="" width="2000" height="1000" draggable="false">
-    <span class="ponta menor">menor <br>risco</span><span class="ponta maior">maior <br>risco</span>
-    <div class="alca" id="alca" role="slider" tabindex="0" aria-label="Grupo de risco" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M23 20 11 32l12 12M41 20l12 12-12 12"/></svg>
-      <span class="verbo" id="verbo">Arraste até o maior risco</span>
-    </div>
-  </div>
-</section>
-
-<section class="sinais" id="sinais" aria-labelledby="t2">
-  <div class="fala">
-    <h2 id="t2">Os sinais mudam com a posição</h2>
-    <p>O meio do campo é um jogador igual em todo o resto. À direita, mais risco; à esquerda, menos. É associação, não causa.</p>
-  </div>
-  <p class="sentido" aria-hidden="true"><span>← menos risco</span><span>mais risco →</span></p>
-  <div class="risco" id="risco">
-    <canvas id="raias" aria-hidden="true"></canvas>
-    <button type="button" class="raia direita" data-sinal="RB"><b>Corredor que perdeu cinco jogos a mais</b><em>Ver o risco dele</em></button>
-    <button type="button" class="raia" data-sinal="QB"><b>Lançador com passe mais eficiente que a média</b><em>Ver o risco dele</em></button>
-    <button type="button" class="raia" data-sinal="WR"><b>Recebedor que recebe mais passes do time</b><em>Ver o risco dele</em></button>
-  </div>
-</section>
-
-<section class="duelo" id="duelo" aria-labelledby="t3">
-  <div class="fala">
-    <h2 id="t3">Quem sai primeiro?<br>Tente ganhar do modelo</h2>
-    <p id="regra">Dois jogadores reais, mesma posição, mesma temporada. Toque em quem deixou a liga antes.</p>
-  </div>
-  <div class="mesa" id="mesa"></div>
-  <div class="veredito" id="veredito" aria-live="polite"></div>
-</section>
-
-<svg class="emenda" aria-hidden="true"><defs><pattern id="costura" width="96" height="74" patternUnits="userSpaceOnUse"><path d="M0 37h96" stroke="#1c0803" stroke-width="7"/><path d="M48 19v40" stroke="#1c0803" stroke-width="16" stroke-linecap="round" opacity=".55"/><path d="M48 16v38" stroke="#f3e8d0" stroke-width="13" stroke-linecap="round"/></pattern></defs><rect width="100%" height="74" fill="url(#costura)"/></svg>
-
-<section class="fim" id="fim" aria-labelledby="t4">
-  <h2 id="t4">O modelo acerta mais a ordem do que o prazo</h2>
-  <p class="limite">De cada dez previsões em anos, cinco ou seis erram por mais de um ano. O valor está em saber quem olhar primeiro.</p>
-  <p class="troca" id="troca" aria-live="polite">Qual <span class="costurado" id="sujeito">jogador</span> está perto de <span class="costurado" id="acao">deixar a liga</span>?</p>
-  <p class="ponte">O mesmo tipo de modelo prevê cancelamento de clientes.</p>
-  <button type="button" class="botao" id="trocar">Trocar jogador por cliente</button>
-  <canvas class="corredor" id="corredor" aria-hidden="true"></canvas>
-  <footer>
-    <p><b>Arthur Gon</b>. Trabalho de conclusão em Estatística, UFSCar. Temporadas de 2012 a 2024.</p>
-    <p><a href="https://github.com/ArthurGoon/TCC_NFL">Tese, dados e código</a><a href="https://github.com/ArthurGoon/carreira-nfl">Código desta página</a></p>
-  </footer>
-</section>
+  </section>
+</div>
 </main>
 <script type="module" src="pagina.js"></script>
 </body>

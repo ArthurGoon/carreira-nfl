@@ -1,0 +1,151 @@
+// Cena 2: a pessoa monta a temporada de um jogador e o Cox diz para onde ele vai no campo.
+// A distância é o logaritmo do risco, então as setas somam: cada linha marcada dobra ou corta o risco pela metade.
+import { criarFolhas, carimbar, QUADROS } from './jogador.js';
+import { SINAIS, vezes, porcento } from './cox.js';
+import { prende, suave } from './mundo.js';
+
+const DOBRO = Math.log(2), LIMITE = Math.log(10), GENTE = { QB: 'lançador', RB: 'corredor', WR: 'recebedor' };
+const TITULO = { RB: 'No corredor, pesa ficar\u00a0fora', QB: 'No lançador, pesa passar\u00a0bem', WR: 'No recebedor, pesa ser o\u00a0alvo' };
+export const AMARELO = '#f7c52d', GIZ = '#fbf0dc';
+
+// régua comum às cenas 2 e 4: de log-risco para jardas, e o desenho dela no gramado
+export function criarRegua(m) {
+  const r = { jardas: () => m.estreito ? 5 : 15 }; // jardas para dobrar o risco
+  r.x = w => w / DOBRO * r.jardas();
+  r.w = (X, z) => { const [a] = m.projetar(0, z), [b] = m.projetar(10, z); return (X - a) / (b - a) * 10 / r.jardas() * DOBRO; };
+  r.vista = topo => m.deCima({ s: m.estreito ? m.W / 39 : m.W / 116, topo });
+  r.pintar = (c, forca, zNumeros, zMeio) => {
+    c.save(); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = GIZ;
+    const [, , e] = m.projetar(0, zNumeros), corpo = prende(e * 3.1, 25, 46);
+    for (const [v, texto] of [[-2, '¼'], [-1, '½'], [0, '1'], [1, '2'], [2, '4'], [3, '8']]) {
+      const [x, y] = m.projetar(v * r.jardas(), zNumeros); c.globalAlpha = forca * 0.8; c.font = `700 ${corpo}px Bonum, serif`; c.fillText(m.estreito ? texto : texto + '×', x, y);
+    }
+    if (m.estreito) for (const s of [-1, 1]) { // no celular a ponta do campo fica fora da tela: a faixa entra por cima
+      const [x] = m.projetar(s * 17.4, zMeio), g = c.createLinearGradient(x, 0, s < 0 ? 0 : m.W, 0), cor = s < 0 ? '5,20,10' : '214,120,40';
+      g.addColorStop(0, `rgba(${cor},0)`); g.addColorStop(1, `rgba(${cor},.75)`); c.globalAlpha = forca; c.fillStyle = g;
+      const [, a] = m.projetar(0, 79), [, b] = m.projetar(0, 26); c.fillRect(Math.min(x, s < 0 ? 0 : m.W), a, Math.abs((s < 0 ? 0 : m.W) - x), b - a);
+    } else for (const [x0, texto, giro] of [[-55, 'MENOS RISCO', -1], [55, 'MAIS RISCO', 1]]) {
+      const [x, y, q] = m.projetar(x0, zMeio); c.globalAlpha = forca * 0.92; c.save(); c.translate(x, y); c.rotate(giro * Math.PI / 2); c.font = `700 ${Math.min(q * 4, 50)}px Bonum, serif`; c.fillStyle = GIZ; c.fillText(texto, 0, 0); c.restore();
+    }
+    c.restore();
+  };
+  // um jogador que corre até onde o risco manda
+  r.boneco = () => {
+    let aqui = 0, antes = 0;
+    return { get w() { return aqui; }, por(w) { aqui = w; }, andar(alvo, agora, parado) {
+      const dt = Math.min(50, agora - antes); antes = agora; if (parado) { aqui = alvo; return false; }
+      const falta = alvo - aqui, passo = Math.sign(falta) * Math.min(Math.abs(falta), dt * (0.0007 + Math.abs(falta) * 0.0035)); aqui += passo; return Math.abs(falta) > 0.004;
+    } };
+  };
+  r.jogador = (c, folhas, x, y, alto, anda, paraTras, agora) => {
+    c.save(); c.fillStyle = 'rgba(4,20,9,.5)'; c.beginPath(); c.ellipse(x, y, alto * 0.28, alto * 0.06, 0, 0, 7); c.fill(); c.restore();
+    if (anda) carimbar(c, folhas.lado, Math.floor(agora / 55) % QUADROS, x, y, alto, paraTras); else carimbar(c, folhas.frente[3], null, x, y, alto);
+  };
+  return r;
+}
+
+export function criarTemporada(m, no, cox, parado, aoTrocar) {
+  const $ = s => no.querySelector(s), regua = criarRegua(m), boneco = regua.boneco(), folha = $('.sinais');
+  let p = 'RB', estado = cox.media(p), estados = {}, linhas = [], folhas, altoJogador = 100, zNumeros, zPista, zMeio, vista, visto = false, mexeu = false, demo = 0;
+
+  function montar() {
+    folha.innerHTML = SINAIS[p].map((s, i) => `<div class="sinal${s.firme ? '' : ' leve'}" data-i="${i}"><p class="jogada"><span></span> <b></b></p><div class="puxador" role="slider" tabindex="0" aria-label="${s.rotulo}" aria-valuemin="${Math.min(s.de, s.ate)}" aria-valuemax="${Math.max(s.de, s.ate)}"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M23 20 11 32l12 12M41 20l12 12-12 12"/></svg></div></div>`).join('');
+    linhas = SINAIS[p].map((s, i) => ({ s, no: folha.children[i], punho: folha.children[i].querySelector('.puxador'), fala: folha.children[i].querySelector('.jogada') }));
+    linhas.forEach(ligar); $('h2').textContent = TITULO[p]; $('.quem').textContent = GENTE[p];
+    if (vista) arrumar();
+  }
+
+  function medir() {
+    const cima = $('.cabeca').offsetHeight + (m.estreito ? 8 : 14); vista = regua.vista(cima);
+    const alto = 50 * vista.s, fundo = Math.min(cima + alto, m.H - $('.rodape').offsetHeight - 6);
+    const tira = m.estreito ? 34 : 48, pista = prende((fundo - cima) * 0.26, 96, 180);
+    zNumeros = m.zEm(vista, cima + tira * 0.62); const passo = (fundo - cima - tira - pista) / 4;
+    medir.y = i => cima + tira + passo * (i + 0.5) * (4 / linhas.length) + (m.estreito ? 14 : 4); medir.pista = fundo - 14; altoJogador = pista - 30;
+    zPista = m.zEm(vista, medir.pista); zMeio = m.zEm(vista, (cima + fundo) / 2); folhas = criarFolhas(Math.ceil(altoJogador * m.dpr)); medir.fundo = fundo;
+    arrumar();
+  }
+
+  function arrumar() { // a pista de cada sinal: z no chão e as duas pontas, em log-risco
+    linhas.forEach((l, i) => { l.z = m.zEm(vista, medir.y(i)); l.a = cox.peso(p, l.s, l.s.de); l.b = cox.peso(p, l.s, l.s.ate); });
+    escrever();
+  }
+
+  const naTela = (w, z) => vista.sx + (m.estreito ? m.W / 39 : m.W / 116) * regua.x(w) * escala(z);
+  const escala = z => { const c = Math.cos(vista.incl), s = Math.sin(vista.incl), d = q => vista.h * s + (q - vista.cz) * c; return d(52.5) / d(z); };
+
+  function escrever() {
+    if (!vista) return;
+    for (const l of linhas) {
+      const v = estado[l.s.nome], w = cox.peso(p, l.s, v), x = naTela(w, l.z), y = medir.y(linhas.indexOf(l));
+      l.w = w; l.punho.style.transform = `translate(${x}px, ${y}px)`;
+      const [texto, efeito] = l.fala.children; texto.textContent = l.s.texto(v); efeito.textContent = Math.abs(w) < 0.02 ? 'na média' : porcento(w);
+      l.fala.className = `jogada ${Math.abs(w) < 0.02 ? '' : w > 0 ? 'mais' : 'menos'}`;
+      const largo = l.fala.offsetWidth, meia = largo / 2 + 10; // no celular a fala fica em cima do punho; na tela larga, do lado de fora da seta
+      const lado = w < 0 && x - 34 - largo > 8 ? x - 34 - largo : x + 34;
+      l.fala.style.transform = m.estreito ? `translate(${prende(x, meia, m.W - meia) - largo / 2}px, ${y - 22}px) translateY(-100%)` : `translate(${lado}px, ${y}px) translateY(-52%)`;
+      l.punho.setAttribute('aria-valuenow', +v.toFixed(3)); l.punho.setAttribute('aria-valuetext', `${l.s.texto(v)}: ${porcento(w)} de risco`);
+    }
+    const r = cox.risco(p, estado), q = Math.abs(Math.log(r)) < 0.03 ? 1 : r; $('.vezes').textContent = vezes(q);
+    $('.palavra').textContent = q > 1 && q < 1.95 || q === 1 || q < 1 ? 'vez' : 'vezes';
+    $('.nota').textContent = q === 1 ? 'Todos os sinais na média.' : q >= 10 || q < 0.1 ? 'Além disso, a base quase não mostra.' : q >= 1.95 ? 'Corre para o túnel.' : `${Math.round(Math.abs(q - 1) * 100)}% ${q > 1 ? 'mais' : 'menos'} risco.`;
+    m.pedir();
+  }
+
+  function achar(s, w) { // o valor que tem aquele peso, na grade de cada sinal
+    let a = 0, b = 1; for (let i = 0; i < 24; i++) { const t = (a + b) / 2; if (cox.peso(p, s, s.de + (s.ate - s.de) * t) < w) a = t; else b = t; }
+    return arredondar(s, s.de + (s.ate - s.de) * a);
+  }
+  const arredondar = (s, v) => Math.round(v / s.passo) * s.passo;
+  function por(s, v) { estado = cox.mudar(p, estado, s, v); escrever(); }
+  function assumir() { cancelAnimationFrame(demo); demo = 0; mexeu = true; no.classList.add('mexeu'); }
+
+  function ligar(l) {
+    let preso = false;
+    const mover = e => por(l.s, achar(l.s, regua.w(e.clientX - no.getBoundingClientRect().left, l.z)));
+    l.punho.addEventListener('pointerdown', e => { if (e.button) return; assumir(); preso = true; l.punho.setPointerCapture(e.pointerId); l.no.classList.add('segura'); });
+    l.punho.addEventListener('pointermove', e => { if (preso) mover(e); });
+    for (const t of ['pointerup', 'pointercancel']) l.punho.addEventListener(t, () => { preso = false; l.no.classList.remove('segura'); });
+    l.punho.addEventListener('keydown', e => {
+      const s = l.s, rumo = Math.sign(s.ate - s.de), v = arredondar(s, estado[s.nome]);
+      const novo = { ArrowRight: v + rumo * s.passo, ArrowUp: v + rumo * s.passo, ArrowLeft: v - rumo * s.passo, ArrowDown: v - rumo * s.passo, Home: s.de, End: s.ate }[e.key];
+      if (novo === undefined) return; e.preventDefault(); assumir(); por(s, novo);
+    });
+  }
+
+  function demonstrar() { // cinco jogos perdidos a mais, o exemplo da tese: 55% mais risco
+    if (visto || mexeu) return; visto = true; const s = SINAIS.RB[0], de = estado.games_missed, ate = 11; let t0 = 0;
+    if (parado()) return por(s, 11);
+    const passo = t => { t0 ||= t + 500; const f = prende((t - t0) / 1100); por(s, f < 1 ? de + (ate - de) * f * f * (3 - 2 * f) : 11); demo = f < 1 ? requestAnimationFrame(passo) : 0; };
+    demo = requestAnimationFrame(passo);
+  }
+
+  function seta(c, l, y, x0, x1, forca) {
+    const cor = l.w > 0 ? AMARELO : GIZ, s = Math.sign(x1 - x0); if (Math.abs(x1 - x0) < 6) return;
+    c.globalAlpha = forca; c.strokeStyle = 'rgba(6,26,12,.55)'; c.lineCap = 'butt'; c.lineWidth = 16; c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke();
+    c.strokeStyle = cor; c.lineWidth = 11; c.beginPath(); c.moveTo(x0 + s * 2, y); c.lineTo(x1, y); c.stroke();
+  }
+
+  function pintar(pos, agora) {
+    const forca = suave(0.62, 0.95, pos) * (1 - suave(1.05, 1.35, pos)); if (forca <= 0) return false; if (pos > 0.97 && pos < 1.03) demonstrar();
+    const c = m.c; regua.pintar(c, forca, zNumeros, zMeio);
+    for (const l of linhas) {
+      const [x0, y] = m.projetar(0, l.z), [xa] = m.projetar(regua.x(l.a), l.z), [xb] = m.projetar(regua.x(l.b), l.z), [x1] = m.projetar(regua.x(l.w), l.z);
+      c.globalAlpha = forca * 0.75; c.strokeStyle = GIZ; c.lineWidth = 3; c.lineCap = 'butt'; c.setLineDash(l.s.firme ? [] : [7, 8]); c.beginPath(); c.moveTo(xa, y); c.lineTo(xb, y); c.stroke(); c.setLineDash([]);
+      c.beginPath(); for (const x of [xa, xb]) { c.moveTo(x, y - 9); c.lineTo(x, y + 9); } c.stroke();
+      seta(c, l, y, x0, x1, forca); c.globalAlpha = forca; c.fillStyle = GIZ; c.beginPath(); c.arc(x0, y, 6, 0, 7); c.fill();
+    }
+    // o jogador vai para onde as setas somadas mandam
+    const alvo = prende(Math.log(cox.risco(p, estado)), -LIMITE, LIMITE), anda = boneco.andar(alvo, agora, parado());
+    const [x0, y] = m.projetar(0, zPista), x = prende(m.projetar(regua.x(boneco.w), zPista)[0], 40, m.W - 40), corAqui = boneco.w > 0 ? AMARELO : GIZ;
+    c.globalAlpha = forca * 0.9; c.strokeStyle = corAqui; c.lineWidth = 5; c.setLineDash([15, 10]); c.beginPath(); c.moveTo(x0, y + 5); c.lineTo(x, y + 5); c.stroke(); c.setLineDash([]);
+    c.fillStyle = GIZ; c.beginPath(); c.arc(x0, y + 5, 7, 0, 7); c.fill(); c.globalAlpha = forca;
+    regua.jogador(c, folhas, x, y, altoJogador, anda, alvo < boneco.w, agora); c.globalAlpha = 1;
+    return anda;
+  }
+
+  function trocar(q) { if (q === p) return; cancelAnimationFrame(demo); demo = 0; estados[p] = estado; p = q; estado = estados[q] || cox.media(q); montar(); medir(); }
+  no.querySelectorAll('[data-posicao]').forEach(b => b.addEventListener('click', () => { assumir(); aoTrocar(b.dataset.posicao); }));
+  $('.zerar').addEventListener('click', () => { assumir(); estado = cox.media(p); escrever(); });
+  montar();
+  return { n: 1, medir, vista: () => vista, pintar, trocar };
+}

@@ -2,7 +2,10 @@
 
 Os pares têm a mesma posição e a mesma temporada, e só um deles sai primeiro.
 O sorteio é refeito até o modelo acertar 7 dos 10, a taxa dele em todos os
-pares. O quarto lançador é sempre Philip Rivers em 2019, o erro discutido na tese.
+pares. Um dos lançadores é sempre Philip Rivers em 2019, o erro discutido na tese.
+
+A aposta do modelo de previsão tem que ir no mesmo sentido dos sinais que a página
+mostra, para a pessoa ver o que pesou.
 
 Quem deixa a liga em cada par sai de CONFERIDOS: a última temporada foi checada
 fora da base, que às vezes perde o último ano de reservas com um ou dois jogos.
@@ -14,6 +17,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+import extrair
+
 AQUI = Path(__file__).resolve().parent
 QUANTOS = {"QB": 4, "RB": 3, "WR": 3}
 CONFERIDOS = {
@@ -22,54 +27,57 @@ CONFERIDOS = {
     "Frank Gore", "Adrian Peterson", "Mark Ingram", "Todd Gurley", "David Johnson", "Devonta Freeman", "Carlos Hyde",
     "Latavius Murray", "Dion Lewis", "Jonathan Stewart", "Peyton Barber", "Sony Michel",
     "Larry Fitzgerald", "Julian Edelman", "Emmanuel Sanders", "Danny Amendola", "Jordy Nelson", "Golden Tate",
-    "Julio Jones", "Randall Cobb", "Jarvis Landry", "T.Y. Hilton", "Ted Ginn", "Justin Hardy",
+    "Julio Jones", "Randall Cobb", "Jarvis Landry", "T.Y. Hilton", "Ted Ginn",
 }
-# mortes, processos e casos de saúde não viram jogo
+# mortes, processos, casos de saúde, base em conflito (Hardy) e quem trocou de posição (Patterson)
 FORA = {"Dwayne Haskins", "Henry Ruggs", "Antonio Brown", "Demaryius Thomas", "Alex Smith", "Taysom Hill",
         "Kareem Hunt", "Joe Mixon", "Deshaun Watson", "Tyreek Hill", "Robert Foster", "Ryan Shazier", "Josh Gordon",
-        "Calvin Ridley", "Damar Hamlin", "Andrew Luck", "Doug Baldwin", "Jameis Winston", "Cody Latimer",
+        "Calvin Ridley", "Damar Hamlin", "Andrew Luck", "Doug Baldwin", "Jameis Winston", "Cody Latimer", "Justin Hardy", "Cordarrelle Patterson",
         "Rashee Rice", "Zay Jones", "Alvin Kamara", "Jordan Addison"}
 
 
-def sortear(pr, rng):
-    pares, usados = [], set(FORA)
+def pares_validos(pr, modelo):
+    """Todos os pares que podem virar duelo: a sai primeiro, b fica mais."""
+    pr = pr[~pr.jogador.isin(FORA)].assign(
+        soma=[sum(extrair.pesos(j, modelo).values()) for j in pr[~pr.jogador.isin(FORA)].itertuples()])
+    colunas = ["posicao", "temporada", "jogador", "tempo", "saiu", "risco", "soma", "age", "games_missed"]
+    m = pr[colunas].merge(pr[colunas], on=["posicao", "temporada"], suffixes=("_a", "_b"))
+    conferido = m.jogador_a.isin(CONFERIDOS) & (m.saiu_a == 1) & ((m.saiu_b == 0) | m.jogador_b.isin(CONFERIDOS))
+    diferentes = ((m.age_a - m.age_b).abs() >= 2) & ((m.games_missed_a - m.games_missed_b).abs() >= 2)
+    claro = ((m.soma_a - m.soma_b).abs() > 0.3) & ((m.soma_a > m.soma_b) == (m.risco_a > m.risco_b))
+    return m[conferido & diferentes & claro & (m.tempo_b > m.tempo_a)].assign(acerta=lambda x: x.risco_a > x.risco_b)
+
+
+def sortear(validos, rng):
+    pares, usados = [], set()
     for posicao, n in QUANTOS.items():
-        while n:
-            g = pr[(pr.posicao == posicao) & (pr.temporada == rng.integers(2018, 2022))]
-            a, b = (g.iloc[i] for i in rng.choice(len(g), 2, replace=False))
-            if posicao == "QB" and n == 1:
-                g = pr[(pr.posicao == "QB") & (pr.temporada == 2019)]
-                a, b = g[g.jogador == "Philip Rivers"].iloc[0], g.iloc[rng.integers(len(g))]
-            if a.tempo > b.tempo:
-                a, b = b, a
-            comparavel = a.jogador in CONFERIDOS and a.saiu and (not b.saiu or b.jogador in CONFERIDOS) and b.tempo > a.tempo
-            diferentes = abs(a.age - b.age) >= 2 and abs(a.games_missed - b.games_missed) >= 2
-            if not comparavel or not diferentes or a.jogador in usados or b.jogador in usados:
-                continue
-            usados |= {a.jogador, b.jogador}
-            pares.append((a, b))
-            n -= 1
+        for k in range(n):
+            g = validos[(validos.posicao == posicao) & ~validos.jogador_a.isin(usados) & ~validos.jogador_b.isin(usados)]
+            rivers = (g.jogador_a == "Philip Rivers") & (g.temporada == 2019)
+            if posicao == "QB":
+                g = g[rivers & ~g.acerta] if k == 0 else g[g.jogador_a != "Philip Rivers"]
+            par = g.iloc[rng.integers(len(g))]
+            usados |= {par.jogador_a, par.jogador_b}
+            pares.append(par)
     return pares
 
 
 def main():
-    pr = pd.read_csv(AQUI / "previsoes.csv")
-    for semente in range(5000):
+    validos = pares_validos(pd.read_csv(AQUI / "previsoes.csv"), extrair.cox())
+    for semente in range(2000):
         rng = np.random.default_rng(semente)
-        pares = sortear(pr, rng)
-        acertos = [a.risco > b.risco for a, b in pares]
-        if sum(acertos) == 7 and not acertos[3]:
+        pares = sortear(validos, rng)
+        if sum(p.acerta for p in pares) == 7:
             break
-    # os três primeiros: um de cada posição, com o erro do Rivers por último
-    ordem = [next(i for i in range(4, 7) if acertos[i]), next(i for i in range(7, 10) if acertos[i]), 3]
+    # os três primeiros: um corredor, um recebedor e o erro do Rivers
+    ordem = [next(i for i, p in enumerate(pares) if p.posicao == q and p.acerta) for q in ("RB", "WR")] + [0]
     ordem += [int(i) for i in rng.permutation(10) if i not in ordem]
     saida = []
-    for i in ordem:
-        a, b = pares[i]
-        nomes = [a.jogador, b.jogador] if rng.random() < 0.5 else [b.jogador, a.jogador]
-        saida.append([int(a.temporada), a.posicao, *nomes])
+    for p in (pares[i] for i in ordem):
+        nomes = [p.jogador_a, p.jogador_b] if rng.random() < 0.5 else [p.jogador_b, p.jogador_a]
+        saida.append([int(p.temporada), p.posicao, *nomes])
     (AQUI / "duelos.json").write_text("[\n " + ",\n ".join(json.dumps(x, ensure_ascii=False) for x in saida) + "\n]\n")
-    print("semente", semente)
+    print("semente", semente, "pares possíveis", len(validos))
 
 
 if __name__ == "__main__":

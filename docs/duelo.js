@@ -10,9 +10,9 @@ import { emCena } from './passagem.js';
 const SINAIS = { ...TODOS, WR: TODOS.WR.filter(s => s.nome !== 'age') };
 const POSICAO = { QB: 'Lançador', RB: 'Corredor', WR: 'Recebedor' }, SEM = { QB: 'até 50 passes antes', RB: 'poucas corridas antes' };
 
-// "4,1 jardas por corrida, contra 5,1": a unidade aparece uma vez quando é a mesma
+// "4,1 jardas por corrida, contra 5,1": o que é igual dos dois lados do número aparece uma vez
 function contra(a, b) {
-  const [x, y] = [a, b].map(t => t.match(/^([\d,]+%?) (.+)$/)); return x && y && x[2] === y[2] ? `${a}, contra ${y[1]}` : `${a}, contra ${b}`;
+  const [x, y] = [a, b].map(t => t.match(/^(\D*)([\d,]+%?) (.+)$/)); return x && y && x[1] === y[1] && x[3] === y[3] ? `${a}, contra ${y[2]}` : `${a}, contra ${b}`;
 }
 
 export function criarDuelo(m, no, duelos, parado) {
@@ -28,13 +28,14 @@ export function criarDuelo(m, no, duelos, parado) {
       const j = d.par[k]; l.className = 'lado'; l.querySelector('h3').textContent = `${POSICAO[d.posicao]} ${'AB'[k]}`; l.querySelector('.quem').textContent = `${j.idade} anos, ${j.anos}º ano na liga`;
       l.querySelector('.fatos').innerHTML = SINAIS[d.posicao].map(s => `<p class="jogada"><span>${curto(texto(d, j, s))}</span> <b></b></p>`).join(''); l.querySelector('.aposta').hidden = false; l.querySelector('.marcas').textContent = '';
     });
-    $('.frase').textContent = `Quem saiu primeiro?`; $('.nota').textContent = `Duelo ${i + 1} de ${duelos.length}, temporada de ${d.temporada}.`; if (vista) arrumar();
+    $('.so').textContent = d.posicao === 'QB' ? 'Barras: o peso de cada sinal (em passes, conta o tempo em campo). O modelo usa mais sinais e acerta 7 destes 10.' : 'Barras: o peso de cada sinal. Para apostar, o modelo de previsão usa mais sinais e acerta 7 destes 10.';
+    $('.frase').textContent = 'Quem saiu primeiro?'; $('.nota').textContent = `Duelo ${i + 1} de ${duelos.length}, temporada de ${d.temporada}.`; if (vista) arrumar();
   }
 
   function medir() {
     const cima = $('.cabeca').offsetHeight + (m.estreito ? 8 : 14); vista = regua.vista(cima); vista.sx = m.W * (m.estreito ? 0.42 : 0.57);
     const fundo = Math.min(cima + 50 * vista.s, m.H - $('.rodape').offsetHeight - 4), tira = m.estreito ? 30 : 44, cada = (fundo - cima - tira) / 2;
-    zNumeros = m.zEm(vista, cima + tira * 0.6); zMeio = m.zEm(vista, (cima + fundo) / 2); alto = prende(Math.min(cada * (m.estreito ? 0.36 : 0.42), cada - 138), 44, 118); grande = prende((cada - (m.estreito ? 40 : 0)) * 0.84, 60, 230);
+    zNumeros = m.zEm(vista, cima + tira * 0.6); zMeio = m.zEm(vista, (cima + fundo) / 2); medir.altura = fundo - cima; alto = prende(Math.min(cada * (m.estreito ? 0.36 : 0.42), cada - 138), 44, 118); grande = prende((cada - (m.estreito ? 40 : 0)) * 0.84, 60, 230);
     folhas = [criarFolhas(Math.ceil(grande * m.dpr)), criarVisitante(Math.ceil(grande * m.dpr))];
     faixas = [0, 1].map(k => { const topo = cima + tira + cada * k, chao = topo + cada - 12, cabeca = m.estreito ? 44 : 4; return { topo, chao, z: m.zEm(vista, chao), linha: n => {
       const q = SINAIS[duelos[resposta ? resposta.i : i].posicao].length; if (resposta) return topo + cabeca + (cada - alto - 26 - cabeca) * (n + 0.5) / q;
@@ -57,9 +58,9 @@ export function criarDuelo(m, no, duelos, parado) {
     voce += eu; modelo += ele; const [a, b] = [d.par[aposta], d.par[1 - aposta]];
     const pesou = SINAIS[d.posicao].reduce((q, s) => a.pesos[s.nome] - b.pesos[s.nome] > a.pesos[q.nome] - b.pesos[q.nome] ? s : q); resposta = { i, certo, aposta }; t0 = performance.now();
     lados.forEach((l, q) => {
-      const j = d.par[q]; l.classList.add(q === certo ? 'saiu' : 'ficou'); l.querySelector('h3').textContent = j.nome; l.querySelector('.quem').textContent = j.ultima ? `Última temporada na base: ${j.ultima}` : 'Ainda jogava em 2024';
+      const j = d.par[q]; l.classList.add(q === certo ? 'saiu' : 'ficou'); l.querySelector('h3').textContent = j.nome; l.classList.toggle('longo', j.nome.length > 20); l.querySelector('.quem').textContent = j.ultima ? `Última temporada na base: ${j.ultima}` : 'Ainda jogava em 2024';
       l.querySelector('.aposta').hidden = true; l.querySelector('.marcas').innerHTML = q === k && q === aposta ? '<span>Aposta dos dois</span>' : q === k ? '<span>Sua aposta</span>' : q === aposta ? '<span class="modelo">Aposta do modelo</span>' : '';
-      l.querySelectorAll('.jogada').forEach((f, n) => { const s = SINAIS[d.posicao][n], w = j.pesos[s.nome]; f.classList.add(w > 0.02 ? 'mais' : 'menos'); f.classList.toggle('pesou', s === pesou); f.querySelector('b').textContent = j.valores[s.nome] === null ? 'fora da conta' : Math.abs(w) < 0.02 ? 'na média' : `×${fator(w)}`; });
+      l.querySelectorAll('.jogada').forEach((f, n) => { const s = SINAIS[d.posicao][n], w = j.pesos[s.nome]; if (Math.abs(w) >= 0.02 && j.valores[s.nome] !== null) f.classList.add(w > 0 ? 'mais' : 'menos'); f.classList.toggle('pesou', s === pesou); f.querySelector('b').textContent = j.valores[s.nome] === null ? 'fora da conta' : Math.abs(w) < 0.02 ? 'na média' : `×${fator(w)}`; });
     });
     $('#voce').textContent = voce; $('#modelo').textContent = modelo; no.classList.add('aberto');
     $('.frase').textContent = eu && ele ? 'Você acertou. O modelo também.' : eu ? 'Você ganhou do modelo.' : ele ? 'O modelo acertou. Você, não.' : 'Você e o modelo erraram.';
@@ -73,7 +74,7 @@ export function criarDuelo(m, no, duelos, parado) {
   const viaja = () => resposta ? 1 - resposta.certo : 0; // quem ficou na liga segue para a próxima cena
   function pintar(pos, agora) {
     const forca = suave(2.66, 2.96, pos) * (1 - suave(3.04, 3.3, pos)); if (forca <= 0) return false;
-    const c = m.c, d = duelos[resposta ? resposta.i : i]; let vivo = false; if (resposta) regua.pintar(c, forca * prende((agora - t0) / 400), zNumeros, zMeio, false); c.save();
+    const c = m.c, d = duelos[resposta ? resposta.i : i]; let vivo = false; if (resposta) regua.pintar(c, forca * prende((agora - t0) / 400), zNumeros, zMeio, medir.altura, false); c.save();
     const cresce = resposta ? parado() ? 1 : suave(0, 600, agora - t0) : 0; vivo ||= resposta && cresce < 1; const tam = grande + (alto - grande) * cresce;
     lados.forEach((l, k) => {
       const j = d.par[k], q = faixas[k], [x0] = m.projetar(0, q.z);

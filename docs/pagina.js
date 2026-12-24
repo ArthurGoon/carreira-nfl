@@ -46,7 +46,7 @@ function contar(ate) {
 function mostrar(g, conta = true) {
   grupo = g; const saida = dados.saida[posicao], n = saida[g], menor = saida[0];
   if (conta) contar(n); risco.mudar(n); $('#quem').textContent = NOMES[posicao]; $('#metade').textContent = `${NOMES[posicao]} sai em até ${METADE[posicao]} anos`;
-  $('#compara').textContent = g === 0 ? 'Grupo de menor risco, de 2020 a 2022. Cada X é um deles.' : `Cada X é um deles. No grupo de menor risco, ${menor === 0 ? 'nenhum' : `são\u00a0${menor}`}.`;
+  $('#compara').textContent = g === 0 ? `Grupo de menor risco, de 2020 a 2022.${n ? ' Cada X é um deles.' : ''}` : `Cada X é um deles. No grupo de menor risco, ${menor === 0 ? 'nenhum' : `são\u00a0${menor}`}.`;
   alca.setAttribute('aria-valuenow', g + 1); alca.setAttribute('aria-valuetext', `Grupo ${g + 1} de 5, do menor ao maior risco: ${n} em 100`);
   if (g === 4 && palco.classList.contains('mexeu')) { palco.classList.add('chegou'); $('#convite').textContent = 'Agora troque a posição'; }
 }
@@ -104,7 +104,18 @@ document.querySelectorAll('[data-ir]').forEach(b => b.addEventListener('click', 
   setTimeout(() => cenas[k].querySelector('h1,h2')?.focus({ preventScroll: true }), parado() ? 60 : 1100);
 }));
 
-mundo.medir(); porAlca(0); mostrar(0); rolar(); addEventListener('scroll', rolar, { passive: true });
+mundo.medir(); porAlca(0); mostrar(0); rolar();
+// leitor de tela: ouve o placar da cena só quando os números param de mudar
+let calma = 0;
+const avisar = new MutationObserver(() => {
+  clearTimeout(calma);
+  calma = setTimeout(() => {
+    const texto = cenas.find(no => !no.inert)?.querySelector('.conta')?.innerText.replace(/\s+/g, ' ').trim();
+    if (texto && !espera.length && texto !== $('#aviso').textContent) $('#aviso').textContent = texto;
+  }, 700);
+});
+document.querySelectorAll('.placar').forEach(no => avisar.observe(no, { childList: true, characterData: true, subtree: true }));
+ addEventListener('scroll', rolar, { passive: true });
 let largura = innerWidth, altura = innerHeight;
 addEventListener('resize', () => { // no celular, a barra do navegador muda só a altura: não redesenha por isso
   if (innerWidth === largura && Math.abs(innerHeight - altura) < 120) return; largura = innerWidth; altura = innerHeight; mundo.medir(); rolar();

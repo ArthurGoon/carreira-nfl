@@ -40,6 +40,8 @@ export function criarMundo(palco, { chao, estadio, grama, tela }) {
   m.projetar = (x, z, v = m.cam) => { const w = z - v.cz, d = v.h * v.sen + w * v.cos; return [v.sx + v.f * (x - v.cx) / d, v.py - v.f * (w * v.sen - v.h * v.cos) / d, v.f / d]; };
   m.naVista = (vista, x, z) => m.projetar(x, z, camera(vista, vista, 0));
   m.vistaDe = n => vistas[n];
+  // refaz uma cena só, quando o cabeçalho dela muda de altura
+  m.refazer = n => { const cena = cenas.find(q => q.n === n); cena.medir(); vistas[n] = cena.vista(); sujo = true; pedir(); };
   // z do chão que aparece na altura Y da tela, na vista de uma cena
   m.zEm = (vista, Y) => { const v = camera(vista, vista, 0), q = (v.py - Y) / v.f; return v.cz + (v.h * v.cos + q * v.h * v.sen) / (v.sen - q * v.cos); };
 

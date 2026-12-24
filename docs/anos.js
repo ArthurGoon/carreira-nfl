@@ -44,13 +44,13 @@ export function criarAnos(m, no, anos, parado) {
     if (!preso && Math.abs(ano - aqui) > 0.002) { anda = !parado(); aqui = parado() ? ano : aqui + Math.sign(ano - aqui) * Math.min(Math.abs(ano - aqui), dt * 0.0026); escrever(); }
     const c = m.c, L = xDe(3) - xDe(2); c.save(); c.globalAlpha = forca;
     // a média por ano, com a incerteza dela, que diminui conforme os anos entram
-    const ate = aqui, x1 = xDe(1) - L * (m.estreito ? 0.75 : 0.4), x9 = xDe(ultimo) + L * 0.45;
+    const ate = aqui, x1 = xDe(1) - L * (m.estreito ? 0.9 : 0.4), x9 = xDe(ultimo) + L * 0.45;
     {
       const a = Math.min(ultimo - 1, Math.floor(ate)), t = prende(ate - a), [p, q] = [media(a), media(a + 1)], v = p.valor + (q.valor - p.valor) * t, f = p.faixa + (q.faixa - p.faixa) * t;
       c.globalAlpha = forca; c.fillStyle = 'rgba(178,236,120,.2)'; c.fillRect(x1, yDe(v + f), x9 - x1, 2 * f * escala);
       c.strokeStyle = GIZ; c.lineWidth = 3; c.setLineDash([14, 9]); c.beginPath(); c.moveTo(x1, yDe(v)); c.lineTo(x9, yDe(v)); c.stroke(); c.setLineDash([]);
       c.fillStyle = GIZ; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; const lx = x1 + (m.estreito ? 4 : 10);
-      c.font = `700 ${m.estreito ? 14 : 20}px Heros, sans-serif`; c.fillText('média', lx, yDe(v) - 8); c.font = `400 ${m.estreito ? 14 : 18}px Heros, sans-serif`; for (const [i, t] of (m.estreito ? ['margem'] : ['margem', 'de erro']).entries()) c.fillText(t, lx, yDe(v) + (m.estreito ? 18 : 24) + i * 20);
+      c.font = `700 ${m.estreito ? 14 : 20}px Heros, sans-serif`; c.fillText('média', lx, yDe(v) - 8); c.font = `400 ${m.estreito ? 13.5 : 18}px Heros, sans-serif`; for (const [i, t] of (m.estreito ? ['margem'] : ['margem', 'de erro']).entries()) c.fillText(t, lx, yDe(v) + (m.estreito ? 18 : 24) + i * 20);
     }
     // os anos no chão
     c.globalAlpha = forca; c.strokeStyle = GIZ; c.lineWidth = 5; c.beginPath(); c.moveTo(x1, chao + 3); c.lineTo(x9, chao + 3); c.stroke();

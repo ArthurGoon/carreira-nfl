@@ -6,8 +6,9 @@ import { criarAnos } from './anos.js';
 import { criarDuelo } from './duelo.js';
 import { criarFecho } from './fecho.js';
 import { criarPassagem } from './passagem.js';
+import { baixar } from './baixar.js';
 
-const $ = s => document.querySelector(s), dados = await (await fetch('dados.json')).json(); await document.fonts.ready;
+const $ = s => document.querySelector(s), dados = await baixar('dados.json'); await document.fonts.ready;
 const quieto = matchMedia('(prefers-reduced-motion: reduce)'), parado = () => quieto.matches;
 const NOMES = { QB: 'lançadores', RB: 'corredores', WR: 'recebedores' }, METADE = { QB: 7, RB: 5, WR: 5 }; // mediana de experiência até a saída
 // celular deitado: a cena inteira encolhe para caber, em vez de cortar
